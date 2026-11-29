@@ -1,0 +1,22 @@
+﻿Outcome,"Weighted prevalence, % Severe difficulty","Weighted prevalence, % No or some difficulty","TMLE, 95% CI (influence function) ATE, pp","TMLE, 95% CI (influence function) ATT, pp","TMLE, 95% CI (influence function) Risk ratio","Logistic regression, 95% CI (bootstrap) ATE, pp","Logistic regression, 95% CI (bootstrap) ATT, pp"
+Diet,"","","","","","",""
+Fruit daily,36.1,34.5,5.9 (−0.6 to 12.3),5.0 (−0.2 to 10.2),"",5.6 (0.3–11.1),5.5 (0.3–10.6)
+Vegetables or salad daily,34.0,34.4,−1.7 (−7.7 to 4.3),3.5 (−1.6 to 8.5),"",2.7 (−2.1 to 7.6),2.6 (−2.1 to 7.3)
+Neither fruit nor vegetables daily,58.1,59.2,−5.4 (−11.9 to 1.0),−5.3 (−10.6 to −0.1),"",−5.3 (−10.3 to 0.2),−5.2 (−10.1 to 0.1)
+Red meat ≥4 times/week,18.6,22.9,−4.0 (−9.1 to 1.1),0.1 (−4.0 to 4.3),"",−0.4 (−4.7 to 4.1),−0.4 (−4.2 to 3.7)
+Care and unmet needs,"","","","","","",""
+Informal care at least weekly,32.4,11.1,6.0 (2.2–9.8),9.9 (5.0–14.7),1.46 (1.18–1.80),6.8 (3.8–10.3),10.1 (5.6–14.9)
+"Unmet need, personal care",31.7,6.6,8.1 (5.1–11.1),13.6 (8.9–18.4),"",7.6 (4.8–10.5),13.3 (8.5–17.8)
+"Unmet need, household activities",44.8,19.2,6.5 (2.1–11.0),10.1 (4.8–15.3),"",7.7 (3.5–11.9),10.1 (4.7–15.1)
+Health services,"","","","","","",""
+"Dental visit, past 12 months",23.2,32.8,−2.1 (−8.2 to 4.0),−6.2 (−10.9 to −1.5),0.94 (0.76–1.14),−6.0 (−11.0 to −0.8),−5.6 (−10.2 to −0.7)
+"GP or specialist, past 4 weeks",74.8,74.7,0.0 (−5.6 to 5.7),−1.2 (−5.9 to 3.6),"",−2.6 (−7.4 to 1.9),−2.4 (−6.9 to 1.9)
+"Rehabilitation, past 12 months",9.1,8.8,−1.3 (−4.6 to 2.1),−2.6 (−5.9 to 0.8),"",−1.4 (−4.1 to 1.3),−1.7 (−4.9 to 1.4)
+Well-being,"","","","","","",""
+Low well-being (WHO-5 ≤50),52.1,27.8,6.1 (0.1–12.2),5.6 (0.5–10.6),"",4.8 (0.3–9.5),5.4 (0.3–10.4)
+"Primary outcomes, 95% CI (bootstrap)","","","","","","",""
+"Informal care at least weekly, bootstrap interval","","",6.0 (3.0–10.9),9.9 (4.7–15.3),1.46 (1.22–1.86),"",""
+"Dental visit, past 12 months, bootstrap interval","","",−2.1 (−8.9 to 4.1),−6.2 (−11.1 to −1.5),0.94 (0.73–1.13),"",""
+"ATE, average adjusted risk difference standardized to the covariate distribution of adults aged ≥65 years; ATT, adjusted risk difference among adults with severe chewing difficulty; pp, percentage points. Adjustment set L1. Influence-function intervals sum person-level contributions within households; 1000 household bootstrap replicates for the primary outcomes and 1000 for the logistic comparator."
+"Effective sample size of the inverse-probability weights among the 564 adults with severe chewing difficulty: 240 (largest weight 10 times the mean). Bootstrap bias of the primary-outcome ATE (mean of replicates minus estimate): informal care 0.7 pp, dental visit −0.4 pp; bias-corrected percentile intervals: 6.0 (1.8–9.5) and −2.1 (−8.2 to 4.4) pp."
+"TMLE, targeted maximum likelihood estimation with Super Learner (Table S3). Risk ratios are reported for the primary outcomes only. Associations are cross-sectional and adjusted; they are not causal effects."

@@ -1,0 +1,11 @@
+﻿Item,"Blank, n","Blank by skip rule, n","Item missing, n",Skip rule
+FAZLAYARDIMALMA_KISSLBAKM_R,2593,2593,0,Not asked if all five personal care items were coded 1 (no difficulty)
+FAZLAYARD_HNEHALKIFALIYET_R,1456,1456,0,Not asked if all seven household activity items were coded 1 (no difficulty)
+AILE_PRTS_HEK_HIZALMKERE,–,562,<20,Not asked if AILE_PRTS_HEK_HIZALMDRM = 5 or 15 (no visit in the past 12 months or never)
+UZMAN_HEK_HIZALMA_KERE,662,662,0,Not asked if UZMAN_HEK_HIZALMADRM = 5 or 15 (no visit in the past 12 months or never)
+PROFESYONEL_BAKIM_ALMA_SAAT,3201,3201,0,Not asked if PROFESYONEL_BAKIM_ALMA = 2 (no professional care)
+GORMEDE_ZORLUK,–,<20,0,Not asked if GOZLUK_KULLANMA = 3 (cannot see at all)
+DUYMA_SESSIZLIK,–,<20,0,Not asked if ISITME_CIHAZI_KULLANMA = 4 (cannot hear at all; the manual states code 3)
+RESMIOLMYYRD_YAKINLIK,3183,3183,0,Not asked if RESMIOLMYYRD_DURUM = 2 (provides no informal care)
+RESMIOLMYYRD_SAAT,3183,3183,0,Not asked if RESMIOLMYYRD_DURUM = 2 (provides no informal care)
+"Items not listed had no blank values among adults aged ≥65 years. <20, fewer than 20 older adults (not shown); –, total not shown so that a count below 20 cannot be derived by subtraction. Derived variables had no missing values after the skip rules were applied, so no observations were excluded."
