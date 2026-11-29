@@ -71,7 +71,7 @@ Code: MIT License (see `LICENSE`). Figures and aggregated result tables: Creativ
 
 ## Citation
 
-Yılmaz S, Günal AM. Chewing difficulty, diet, informal care and dental visits among older adults in Türkiye (Türkiye Health Survey 2025): analysis code and aggregated results. Zenodo. DOI: to be assigned at the first release.
+Yılmaz S, Günal AM. Chewing difficulty, diet, informal care and dental visits among older adults in Türkiye (Türkiye Health Survey 2025): analysis code and aggregated results. Zenodo. DOI: https://doi.org/10.5281/zenodo.24662640
 
 See also `CITATION.cff`.
 
