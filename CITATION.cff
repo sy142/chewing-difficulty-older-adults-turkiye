@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Chewing difficulty, diet, informal care and dental visits among older adults in Türkiye (Türkiye Health Survey 2025): analysis code and aggregated results"
+type: software
+version: "1.0.0"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/sy142/chewing-difficulty-older-adults-turkiye"
+authors:
+  - family-names: "Yılmaz"
+    given-names: "Salim"
+    affiliation: "Department of Healthcare Management, Faculty of Health Sciences, Acıbadem Mehmet Ali Aydınlar University, Istanbul, Türkiye"
+    email: "salim.yilmaz@acibadem.edu.tr"
+  - family-names: "Günal"
+    given-names: "Ahmet Murat"
+    affiliation: "Department of Nutrition and Dietetics, Faculty of Health Sciences, Haliç University, Istanbul, Türkiye"
+keywords:
+  - chewing difficulty
+  - older adults
+  - informal care
+  - dental care utilization
+  - diet
+  - targeted maximum likelihood estimation
+  - causal forest
+  - concentration index
+  - Türkiye Health Survey

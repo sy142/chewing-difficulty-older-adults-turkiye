@@ -1,0 +1,9 @@
+TSA2025_MIKROVERI.csv
+*.parquet
+*.rds
+R_Data ve Python Data/
+turkiye-saglik-arastirmasi_*.pdf
+Results/denetim/
+Results/log/
+*.docx
+__pycache__/
