@@ -1,0 +1,230 @@
+{
+  "cigneme4": {
+    "1": "No difficulty",
+    "2": "Some difficulty",
+    "3": "A lot of difficulty",
+    "4": "Cannot do at all"
+  },
+  "cigneme3": {
+    "1": "No difficulty",
+    "2": "Some difficulty",
+    "3": "Severe difficulty"
+  },
+  "maruziyet": "Severe chewing difficulty",
+  "maruziyet_soru": "Do you have difficulty biting and chewing on hard foods such as a firm apple? (a lot of difficulty or cannot do at all)",
+  "gelir5": {
+    "1": "Q1 (lowest)",
+    "2": "Q2",
+    "3": "Q3",
+    "4": "Q4",
+    "5": "Q5 (highest)"
+  },
+  "gelir5_kisa": {
+    "1": "Q1",
+    "2": "Q2",
+    "3": "Q3",
+    "4": "Q4",
+    "5": "Q5"
+  },
+  "yas_cins": {
+    "1_0": "Men 65–74",
+    "1_1": "Women 65–74",
+    "2_0": "Men ≥75",
+    "2_1": "Women ≥75"
+  },
+  "sonuclar": {
+    "bakim_aile": {
+      "etiket": "Informal (unpaid) care received at least weekly",
+      "kisa": "Informal care at least weekly",
+      "blok": "care"
+    },
+    "karsilanmamis_adl": {
+      "etiket": "Unmet need for help with personal care",
+      "kisa": "Unmet need, personal care",
+      "blok": "care"
+    },
+    "karsilanmamis_iadl": {
+      "etiket": "Unmet need for help with household activities",
+      "kisa": "Unmet need, household activities",
+      "blok": "care"
+    },
+    "dis12": {
+      "etiket": "Dental visit in the past 12 months",
+      "kisa": "Dental visit, past 12 months",
+      "blok": "services"
+    },
+    "bb_temas4": {
+      "etiket": "GP/family physician or specialist contact in the past 4 weeks",
+      "kisa": "GP or specialist, past 4 weeks",
+      "blok": "services"
+    },
+    "rehab12": {
+      "etiket": "Rehabilitation contact in the past 12 months",
+      "kisa": "Rehabilitation, past 12 months",
+      "blok": "services"
+    },
+    "meyve_gunluk": {
+      "etiket": "Daily fruit consumption",
+      "kisa": "Fruit daily",
+      "blok": "diet"
+    },
+    "sebze_gunluk": {
+      "etiket": "Daily vegetable or salad consumption",
+      "kisa": "Vegetables or salad daily",
+      "blok": "diet"
+    },
+    "ms_hicbiri_gunluk": {
+      "etiket": "Neither fruit nor vegetables daily",
+      "kisa": "Neither fruit nor vegetables daily",
+      "blok": "diet"
+    },
+    "kirmizi_et_4": {
+      "etiket": "Red meat at least 4 times per week",
+      "kisa": "Red meat ≥4 times/week",
+      "blok": "diet"
+    },
+    "islenmis_et_1": {
+      "etiket": "Processed meat at least once per week",
+      "kisa": "Processed meat ≥1 time/week",
+      "blok": "diet"
+    },
+    "seker_icecek_4": {
+      "etiket": "Sugar-sweetened beverages at least 4 times per week",
+      "kisa": "Sugar-sweetened beverages ≥4 times/week",
+      "blok": "diet"
+    },
+    "who5_dusuk": {
+      "etiket": "Low well-being (WHO-5 score ≤50)",
+      "kisa": "Low well-being (WHO-5 ≤50)",
+      "blok": "wellbeing"
+    },
+    "bki_dusuk": {
+      "etiket": "Body mass index <22 kg/m^{2}",
+      "kisa": "Body mass index <22 kg/m^{2}",
+      "blok": "diet"
+    },
+    "karsilanmamis_adl_b": {
+      "etiket": "Unmet need for help with personal care, excluding feeding",
+      "kisa": "Unmet need, personal care (excluding feeding)",
+      "blok": "care"
+    }
+  },
+  "bloklar": {
+    "diet": "Diet",
+    "care": "Care and unmet needs",
+    "services": "Health services",
+    "wellbeing": "Well-being"
+  },
+  "esitlik": {
+    "cig_ciddi": "Severe chewing difficulty",
+    "dis12": "Dental visit in the past 12 months",
+    "dis_acik": "Severe chewing difficulty without a dental visit in the past 12 months"
+  },
+  "degistiriciler": {
+    "yas75": {
+      "ad": "Age group",
+      "0": "65–74 years",
+      "1": "≥75 years"
+    },
+    "kadin": {
+      "ad": "Sex",
+      "0": "Men",
+      "1": "Women"
+    },
+    "egitim_dusuk": {
+      "ad": "Education",
+      "0": "Completed primary or higher",
+      "1": "No completed schooling"
+    },
+    "gelir_dusuk": {
+      "ad": "Income",
+      "0": "Quintiles 3–5",
+      "1": "Quintiles 1–2"
+    },
+    "yalniz": {
+      "ad": "Living alone",
+      "0": "No",
+      "1": "Yes"
+    },
+    "kronik2": {
+      "ad": "Conditions reported",
+      "0": "0–1",
+      "1": "≥2"
+    },
+    "ic_kisit2": {
+      "ad": "Other limitations",
+      "0": "0–1",
+      "1": "≥2"
+    },
+    "sgk": {
+      "ad": "SGK coverage",
+      "0": "Not covered",
+      "1": "Covered"
+    }
+  },
+  "eksen": {
+    "yuzde_dagilim": "Weighted percentage of older adults",
+    "yuzde": "Weighted percentage (95% CI)",
+    "kumulatif_nufus": "Cumulative % of older adults,\nranked by equivalized income",
+    "kumulatif_sonuc": "Cumulative % of outcome",
+    "esitlik_cizgisi": "Line of equality",
+    "risk_farki": "Adjusted risk difference, percentage points (95% CI)",
+    "toc_x": "Older adults prioritized, %",
+    "toc_y": "TOC(q), percentage points",
+    "fazla_1000": "Excess recipients of informal care\nper 1000 older adults (95% CI)",
+    "deger_1000": "Annual value,\nTRY per older adult\n(95% UI)",
+    "gelir_besdebir": "Equivalized household income quintile",
+    "yas_cinsiyet": "Age group and sex",
+    "egilim": "Estimated propensity score for severe chewing difficulty",
+    "yogunluk": "Weighted density",
+    "tornado_x": "Annual amount, TRY billion (2026 prices)",
+    "psa_y": "Share of PSA draws",
+    "psa_x": "Annual amount,\nTRY billion (2026 prices)",
+    "tornado_x_dis": "Amount for one round of care, TRY billion (2026 prices)",
+    "psa_x_dis": "Amount for one round of care,\nTRY billion (2026 prices)",
+    "yogunluk_ayna": "Weighted density"
+  },
+  "lejant": {
+    "tmle": "TMLE",
+    "glm": "Logistic regression with marginal standardization",
+    "maruz": "Severe chewing difficulty",
+    "maruz_degil": "No or some difficulty",
+    "dis": "No dental visit in the past 12 months (severe difficulty)",
+    "bakim": "Excess informal care",
+    "parametre_alt": "Lower parameter value",
+    "parametre_ust": "Upper parameter value",
+    "psa_temel": "Base case",
+    "psa_ortalama": "PSA mean",
+    "psa_ui": "95% uncertainty interval"
+  },
+  "toc_etiket": {
+    "bakim_aile": "Informal care at least weekly",
+    "dis12": "No dental visit, past 12 months\n(all older adults; reversed scale)"
+  },
+  "para": {
+    "birim": "TRY",
+    "ppp": "international dollars (PPP)",
+    "fiyat_yili": "2026"
+  },
+  "aralik": {
+    "bootstrap": "95% CI (bootstrap)",
+    "if": "95% CI (influence function)",
+    "psa": "95% uncertainty interval"
+  },
+  "kalemler": {
+    "dis": "Needs-based full-coverage scenario, dental care: total amount at SUT prices",
+    "dis_sgk": "Needs-based full-coverage scenario, dental care: amount paid by SGK for SGK-covered older adults",
+    "bakim": "Excess informal care: annual replacement value"
+  },
+  "figur": {
+    "agir_baslik": "Difficulty biting and chewing hard foods",
+    "ciddi_yuzde": "Severe, %",
+    "n_kucuk": "n < 20",
+    "tabloda": "see {}"
+  },
+  "esitlik_kisa": {
+    "cig_ciddi": "Severe chewing difficulty",
+    "dis12": "Dental visit in the past 12 months",
+    "dis_acik": "No dental visit in the past 12 months (severe difficulty)"
+  }
+}
