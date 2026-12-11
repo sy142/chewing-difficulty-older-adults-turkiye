@@ -11,7 +11,7 @@ sb <- function(x, d = 0) {
   s <- formatC(abs(r), format = "f", digits = d)
   tam <- sub("\\..*$", "", s)
   kes <- ifelse(grepl("\\.", s), sub("^[^.]*", "", s), "")
-  uzun <- nchar(tam) >= 5
+  uzun <- nchar(tam) >= 4  # APA 7: dört basamakta da binlik virgül (v1.1, K98)
   tam[uzun] <- gsub("(\\d)(?=(\\d{3})+$)", "\\1,", tam[uzun], perl = TRUE)
   out[ok] <- paste0(ifelse(r < 0, eksi, ""), tam, kes)
   out
@@ -104,7 +104,7 @@ hane_kat <- function(hh, V, tohum) {
 }
 
 kume_basla <- function(n_isci) {
-  cl <- parallel::makePSOCKcluster(n_isci)
+  cl <- parallel::makePSOCKcluster(n_isci, master = "127.0.0.1")  # Wi-Fi yeniden bağlanınca küme düşmesin
   parallel::clusterEvalQ(cl, {
     Sys.setenv(OMP_NUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1", MKL_NUM_THREADS = "1")
     suppressPackageStartupMessages({

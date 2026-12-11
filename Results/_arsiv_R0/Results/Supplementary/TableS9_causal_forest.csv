@@ -1,0 +1,60 @@
+﻿Quantity,Informal care at least weekly,"Dental visit, past 12 months"
+"Average adjusted risk difference, pp","",""
+ATE (causal forest),8.6 (4.8–12.4),−2.8 (−8.1 to 2.5)
+ATT (causal forest),10.5 (5.8–15.2),−6.4 (−11.1 to −1.8)
+"Calibration test, coefficient","",""
+Mean forest prediction,1.12 (0.65–1.59),1.04 (0.07–2.00)
+Differential forest prediction,−0.48 (−1.68 to 0.71); P = 0.786,0.61 (−0.27 to 1.48); P = 0.086
+"Best linear projection of the conditional risk difference, pp","",""
+Intercept,−9.6 (−26.3 to 7.2),28.5 (−11.9 to 68.8)
+Age ≥75 years,2.2 (−7.1 to 11.4),−10.7 (−21.9 to 0.4)
+Women,3.6 (−5.5 to 12.7),0.9 (−10.3 to 12.0)
+No completed schooling,1.8 (−9.7 to 13.3),1.4 (−12.4 to 15.2)
+Income quintiles 1–2,−0.9 (−8.7 to 7.0),−7.5 (−18.1 to 3.1)
+Living alone,1.4 (−8.1 to 11.0),−2.9 (−14.7 to 8.9)
+≥2 conditions,−2.1 (−9.8 to 5.7),−0.5 (−12.7 to 11.7)
+≥2 other limitations,6.0 (−2.4 to 14.4),2.6 (−9.5 to 14.6)
+SGK coverage,13.3 (−2.3 to 29.0),−26.6 (−63.7 to 10.5)
+"Subgroup average adjusted risk difference (ATE), pp","",""
+Age group: 65–74 years (n = 2102; 244 with severe difficulty),7.1 (2.3–11.9),1.0 (−6.3 to 8.4)
+Age group: ≥75 years (n = 1193; 320 with severe difficulty),11.1 (4.5–17.8),−9.4 (−16.3 to −2.5)
+Sex: Men (n = 1525; 216 with severe difficulty),5.7 (0.8–10.5),−3.0 (−11.3 to 5.3)
+Sex: Women (n = 1770; 348 with severe difficulty),10.9 (5.0–16.8),−2.7 (−9.3 to 3.9)
+Education: Completed primary or higher (n = 2333; 295 with severe difficulty),7.3 (3.2–11.5),−2.4 (−8.7 to 3.9)
+Education: No completed schooling (n = 962; 269 with severe difficulty),11.6 (2.7–20.5),−3.8 (−13.1 to 5.5)
+Income: Quintiles 3–5 (n = 1900; 266 with severe difficulty),8.4 (3.5–13.2),0.0 (−7.4 to 7.4)
+Income: Quintiles 1–2 (n = 1395; 298 with severe difficulty),8.9 (2.7–15.2),−6.9 (−14.0 to 0.2)
+Living alone: No (n = 2625; 417 with severe difficulty),7.9 (3.5–12.2),−1.8 (−8.0 to 4.4)
+Living alone: Yes (n = 670; 147 with severe difficulty),11.1 (3.0–19.1),−6.5 (−16.2 to 3.3)
+Conditions reported: 0–1 (n = 1001; 78 with severe difficulty),7.8 (1.9–13.7)c,−1.9 (−11.0 to 7.3)
+Conditions reported: ≥2 (n = 2294; 486 with severe difficulty),8.9 (4.1–13.8),−3.2 (−9.6 to 3.1)
+Other limitations: 0–1 (n = 1381; 90 with severe difficulty),4.6 (−0.8 to 9.9)c,−2.1 (−11.0 to 6.9)
+Other limitations: ≥2 (n = 1914; 474 with severe difficulty),11.6 (6.2–17.0),−3.4 (−9.6 to 2.8)
+SGK coverage: Not covered (n = 109; 27 with severe difficulty),−3.3 (−17.8 to 11.2)ac,19.7 (−15.7 to 55.1)ac
+SGK coverage: Covered (n = 3186; 537 with severe difficulty),9.0 (5.1–12.9),−3.6 (−8.9 to 1.7)
+"Subgroup adjusted risk difference among older adults with severe chewing difficulty (ATT), pp","",""
+"Age group: 65–74 years (10.9% with severe difficulty, weighted)",8.9 (2.6–15.2),−2.0 (−9.2 to 5.2)
+"Age group: ≥75 years (26.4% with severe difficulty, weighted)",11.6 (4.6–18.6),−9.4 (−15.6 to −3.3)
+"Sex: Men (13.7% with severe difficulty, weighted)",9.4 (2.6–16.1),−7.5 (−14.6 to −0.4)
+"Sex: Women (18.9% with severe difficulty, weighted)",11.2 (4.6–17.7),−5.8 (−11.7 to 0.2)
+"Education: Completed primary or higher (12.4% with severe difficulty, weighted)",10.9 (5.1–16.8),−6.6 (−12.7 to −0.6)
+"Education: No completed schooling (26.9% with severe difficulty, weighted)",9.4 (1.2–17.7),−5.5 (−12.7 to 1.7)
+"Income: Quintiles 3–5 (13.9% with severe difficulty, weighted)",12.6 (5.9–19.4),−5.7 (−12.1 to 0.8)
+"Income: Quintiles 1–2 (20.5% with severe difficulty, weighted)",8.5 (1.8–15.1),−7.3 (−14.0 to −0.5)
+"Living alone: No (15.3% with severe difficulty, weighted)",8.5 (3.1–14.0),−5.0 (−10.7 to 0.6)
+"Living alone: Yes (21.0% with severe difficulty, weighted)",15.5 (6.1–25.0),−9.9 (−18.0 to −1.9)
+"Conditions reported: 0–1 (7.2% with severe difficulty, weighted)",8.8 (−0.2 to 17.8)c,−5.0 (−15.2 to 5.1)
+"Conditions reported: ≥2 (20.8% with severe difficulty, weighted)",10.5 (5.1–15.9),−6.7 (−11.9 to −1.5)
+"Other limitations: 0–1 (6.3% with severe difficulty, weighted)",2.6 (−4.9 to 10.1)c,−7.1 (−16.6 to 2.4)
+"Other limitations: ≥2 (24.2% with severe difficulty, weighted)",11.9 (6.3–17.5),−6.3 (−11.5 to −1.0)
+"SGK coverage: Not covered (23.4% with severe difficulty, weighted)",−8.5 (−31.1 to 14.1)ac,10.9 (−14.9 to 36.6)ac
+"SGK coverage: Covered (16.3% with severe difficulty, weighted)",11.4 (6.6–16.3),−7.1 (−11.9 to −2.4)
+"Prioritization by forest predictions from the eight characteristics (RATE), pp","",""
+AUTOCb,3.1 (−1.1 to 7.3),−2.3 (−6.5 to 2.0)
+QINIb,0.67 (−0.49 to 1.82),−0.55 (−1.80 to 0.70)
+"Sensitivity analysis: prioritization by forest predictions from all adjustment covariates (RATE), pp","",""
+AUTOCb,−0.9 (−4.8 to 3.0),3.1 (−1.0 to 7.2)
+QINIb,−0.25 (−1.38 to 0.89),1.30 (−0.18 to 2.77)
+"Causal forest with 4000 honest trees on all adjustment covariates (single-year age and pseudonymized region included), normalized person weights and household clusters; the forest estimated its own propensity score. Intervals are 95% CI from forest standard errors (household-clustered). pp, percentage points. The forest averages (ATE 8.6, ATT 10.5 pp for informal care) differ from TMLE (6.0 and 9.9; Table S7); subgroup estimates are causal forest estimates and, weighted by the subgroup shares, do not average exactly to the national TMLE estimate of the adjusted excess risk in Table 2."
+"Calibration: a coefficient of 1 for the mean forest prediction indicates a well-calibrated average; a differential forest prediction coefficient above 0 indicates detectable heterogeneity (one-sided P value for a coefficient greater than 0, as reported by grf). a20–50 older adults with severe chewing difficulty in the subgroup; cfewer than 20 older adults with severe chewing difficulty in the subgroup had the outcome (informal care at least weekly or a dental visit in the past 12 months; descriptive only). Secondary outcomes and subgroups were not corrected for multiple comparisons."
+"Prioritization (RATE, the rank-weighted average treatment effect method of grf; method name, estimates are adjusted associations): households were split at random into two halves; priorities in one half came from forests fitted in the other half, and the halves were swapped; the two estimates were averaged. Priorities came from forests fitted on the eight characteristics listed above; in a sensitivity analysis, from forests on all adjustment covariates (single-year age and pseudonymized region included); the evaluation forests were the same and used all adjustment covariates. The eight-characteristic priorities were made the main analysis after the main results were seen. Intervals are 95% CI from the grf half-sample bootstrap (500 replicates), assuming independent halves; with a conservative standard error (mean of the two half-sample standard errors) the main AUTOC intervals are 3.1 (−2.8 to 9.1) and −2.3 (−8.3 to 3.7). bFor dental visits, priorities, AUTOC and QINI are on a reversed scale (no dental visit in the past 12 months, all older adults; defined after the main results were seen), so positive values indicate larger adjusted differences in no dental visit among higher-priority older adults. AUTOC, area under the targeting operator characteristic curve; QINI, Qini coefficient."

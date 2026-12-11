@@ -1,0 +1,20 @@
+﻿Outcome or component,"Weighted mean, %",Ranked by equivalized income C (95% CI),Ranked by equivalized income E (95% CI),Ranked by income band E (95% CI)
+Concentration indices,"","","",""
+Severe chewing difficulty,16.6,−0.140 (−0.189 to −0.092),−0.093 (−0.127 to −0.060),−0.086 (−0.120 to −0.053)
+Dental visit in the past 12 months,31.2,0.020 (−0.013 to 0.056),0.025 (−0.016 to 0.069),0.029 (−0.012 to 0.074)
+Severe chewing difficulty without a dental visit in the past 12 months,12.7,−0.152 (−0.207 to −0.097),−0.077 (−0.107 to −0.049),−0.077 (−0.109 to −0.047)
+"Horizontal inequity index, HI (linear probability model)","","",0.021 (−0.021 to 0.067),0.025 (−0.019 to 0.072)
+"Horizontal inequity index, HI (logistic model)","","",0.021 (−0.022 to 0.066),0.025 (−0.019 to 0.072)
+Decomposition of E for dental visit in the past 12 months (contributions),"","","",""
+Need: age group × sex,"","",0.007 (0.000–0.015),0.006 (−0.002 to 0.014)
+Need: level of chewing difficulty,"","",0.003 (−0.005 to 0.013),0.003 (−0.005 to 0.011)
+Need: condition of teeth and gums,"","",−0.006 (−0.013 to 0.001),−0.005 (−0.010 to 0.000)
+Need: number of conditions,"","",−0.001 (−0.007 to 0.005),−0.001 (−0.005 to 0.004)
+Non-need: equivalized income,"","",0.013 (−0.030 to 0.059),0.011 (−0.026 to 0.051)
+Non-need: education,"","",0.020 (0.001–0.044),0.014 (0.000–0.031)
+Non-need: living alone,"","",0.001 (−0.003 to 0.005),0.003 (−0.014 to 0.020)
+Non-need: SGK coverage,"","",0.005 (−0.001 to 0.010),0.003 (−0.001 to 0.007)
+Non-need: region,"","",−0.019 (−0.035 to −0.003),−0.007 (−0.022 to 0.007)
+Residual,"","",0.002 (−0.007 to 0.010),0.000 (−0.017 to 0.017)
+"C, concentration index; E, Erreygers-corrected concentration index (positive values: concentration among higher-income older adults); HI, E of observed minus E of need-predicted dental visits (indirect standardization)."
+"Need variables: age group × sex, level of chewing difficulty, condition of teeth and gums and number of conditions; non-need variables held at their means: equivalized income (log), education, living alone, SGK coverage and region. Contributions sum to E. 95% CI (bootstrap), 1,000 household replicates."

@@ -1,0 +1,19 @@
+﻿Outcome,"ATE, pp (95% CI)","ATT, pp (95% CI)"
+Care,"",""
+Weekly informal care,6.8 (3.8–10.3),10.1 (5.6–14.9)
+"Unmet need, personal carea",7.2 (4.4–10.0),12.7 (8.0–17.2)
+"Unmet need, household activities",7.7 (3.5–11.9),10.1 (4.7–15.1)
+"Unmet need, personal care (including feeding)b",7.6 (4.8–10.5),13.3 (8.5–17.8)
+Services,"",""
+"Dental visit, past 12 months",−6.0 (−11.0 to −0.8),−5.6 (−10.2 to −0.7)
+"GP or specialist, past 4 weeks",−2.6 (−7.4 to 1.9),−2.4 (−6.9 to 1.9)
+"Rehabilitation, past 12 months",−1.4 (−4.1 to 1.3),−1.7 (−4.9 to 1.4)
+Nutrition,"",""
+Fruit daily,5.6 (0.3–11.1),5.5 (0.3–10.6)
+Vegetables or salad daily,2.7 (−2.1 to 7.6),2.6 (−2.1 to 7.3)
+Neither fruit nor vegetables daily,−5.3 (−10.3 to 0.2),−5.2 (−10.1 to 0.1)
+Red meat ≥4 times/week,−0.4 (−4.7 to 4.1),−0.4 (−4.2 to 3.7)
+Body mass index <22 kg/m2a,4.7 (1.4–8.0),5.1 (1.5–8.4)
+Well-being,"",""
+Low well-being (WHO-5 ≤50),4.8 (0.3–9.5),5.4 (0.3–10.4)
+"95% CI (bootstrap), 1,000 household replicates. a,bSee above."

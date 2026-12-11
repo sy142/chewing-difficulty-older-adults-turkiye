@@ -1,0 +1,17 @@
+sonuc,olcu,tahmin,se,alt,ust,aralik_turu,en_kucuk_hucre_20_ve_uzeri
+bakim_aile,isaretlenen,0.165845441735933,,0.152487543392383,0.180124794766855,"95% CI (survey-weighted proportion, logit; as for the descriptive prevalence estimates)",TRUE
+bakim_aile,duyarlilik,0.366454717406932,0.0222392486858224,0.321050195606377,0.408593555139137,"95% CI (household bootstrap, 1000 replicates; single question)",TRUE
+bakim_aile,ozgulluk,0.868662045545513,0.00681119122786332,0.854938190206304,0.881349974619481,"95% CI (household bootstrap, 1000 replicates; single question)",TRUE
+bakim_aile,ppd,0.324299659685005,0.0219203678927325,0.282803836558774,0.368753609038306,"95% CI (survey-weighted proportion, logit; as for the descriptive prevalence estimates)",TRUE
+bakim_aile,npd,0.888529271014388,0.00700297115072256,0.874038334441317,0.901540928137321,"95% CI (survey-weighted proportion, logit; as for the descriptive prevalence estimates)",TRUE
+karsilanmamis_adl_b,isaretlenen,0.165845441735933,,0.152487543392383,0.180124794766855,"95% CI (survey-weighted proportion, logit; as for the descriptive prevalence estimates)",TRUE
+karsilanmamis_adl_b,duyarlilik,0.493333594950365,0.0275880871829149,0.439671083055532,0.544576692395171,"95% CI (household bootstrap, 1000 replicates; single question)",TRUE
+karsilanmamis_adl_b,ozgulluk,0.871835080908512,0.00645378790165257,0.859330928010088,0.883964333411509,"95% CI (household bootstrap, 1000 replicates; single question)",TRUE
+karsilanmamis_adl_b,ppd,0.306944975433841,0.0216708145911605,0.26608794201803,0.351074503723892,"95% CI (survey-weighted proportion, logit; as for the descriptive prevalence estimates)",TRUE
+karsilanmamis_adl_b,npd,0.937324335076095,0.00511468623656244,0.926512952963475,0.94663676127829,"95% CI (survey-weighted proportion, logit; as for the descriptive prevalence estimates)",TRUE
+bakim_aile,onsel,0.146767436554512,0.00745871236536314,0.132736268975619,0.162004737870219,"95% CI (survey-weighted proportion, logit; as for the descriptive prevalence estimates)",TRUE
+bakim_aile,lr_pozitif,2.79016617038847,0.221670608856714,2.37383558903863,3.23875924068341,"95% CI (household bootstrap, 1000 replicates; single question)",TRUE
+bakim_aile,lr_negatif,0.729334596626939,0.026203604653212,0.680129357376297,0.783345624657208,"95% CI (household bootstrap, 1000 replicates; single question)",TRUE
+karsilanmamis_adl_b,onsel,0.103186616279646,0.00592501303527839,0.0921333034464459,0.115397449404397,"95% CI (survey-weighted proportion, logit; as for the descriptive prevalence estimates)",TRUE
+karsilanmamis_adl_b,lr_pozitif,3.84920927229867,0.289550957934548,3.33086766171549,4.45717293206216,"95% CI (household bootstrap, 1000 replicates; single question)",TRUE
+karsilanmamis_adl_b,lr_negatif,0.581149366599993,0.0318700472772096,0.521046619508264,0.644515058760674,"95% CI (household bootstrap, 1000 replicates; single question)",TRUE

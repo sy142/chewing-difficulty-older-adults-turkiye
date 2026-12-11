@@ -88,7 +88,10 @@ degisken_kur <- function(d, hane_gelir, yas_alt = 65L) {
   u[]
 }
 
-w_tasarim <- function(u, kume = c("L1", "L0", "L2"), yas_ns = FALSE) {
+# Kümeler: M1 = Model 1 (sosyodemografik: yaş, cinsiyet, eğitim, gelir, medeni durum, yalnız yaşama, SGK, bölge; v1.1, K98);
+# L1 = Model 2 (M1 + kronik durum sayısı + dört kısıtlılık; ana küme); L0 = Model 2'den dört kısıtlılık çıkarılmış; L2 = Model 2 + BKİ, iştah, diş durumu.
+# L kümelerinin sütun sırası v1.1 öncesiyle aynı (önbellek anahtarlarında W matrisi var).
+w_tasarim <- function(u, kume = c("L1", "L0", "L2", "M1"), yas_ns = FALSE) {
   kume <- match.arg(kume)
   kukla <- function(f, ad, ref = 1L) {
     lv <- levels(f)
@@ -97,6 +100,8 @@ w_tasarim <- function(u, kume = c("L1", "L0", "L2"), yas_ns = FALSE) {
     colnames(m) <- paste0(ad, lv[-ref])
     m
   }
+  if (kume == "M1") return(as.data.frame(cbind(yas = as.numeric(u$yas), kadin = u$kadin, kukla(u$egitim4, "egitim"), kukla(u$gelir5, "gelir"), evli = u$evli, yalniz = u$yalniz,
+                                                sgk = u$sgk, kukla(u$ibbs1, "ibbs"))))
   W <- cbind(yas = as.numeric(u$yas), kadin = u$kadin, kukla(u$egitim4, "egitim"), kukla(u$gelir5, "gelir"), evli = u$evli, yalniz = u$yalniz,
              kukla(u$kronik4, "kronik"), sgk = u$sgk, kukla(u$ibbs1, "ibbs"))
   if (kume != "L0") W <- cbind(W, kis_hareket = u$kis_hareket, kis_bilis = u$kis_bilis, kis_psiko = u$kis_psiko, kis_duyusal = u$kis_duyusal)
@@ -104,10 +109,17 @@ w_tasarim <- function(u, kume = c("L1", "L0", "L2"), yas_ns = FALSE) {
   as.data.frame(W)
 }
 
+# glm_formul'ün gövdesi üç bootstrap önbelleğinin anahtarında (boot_glm, boot_doz, boot_doz_diyet); Model 2 sonuçları yeniden koşulmasın diye
+# değiştirilmedi. Model 1 formülü (lojistik karşılaştırıcı yalnız Model 2'de) glm_formul_m1() ile verilir (v1.1, K98).
 glm_formul <- function(y, a, kume = c("L1", "L0", "L2")) {
   kume <- match.arg(kume)
   sag <- c("splines::ns(yas, df = 3)", "kadin", "egitim4", "gelir5", "evli", "yalniz", "kronik4", "sgk", "ibbs1")
   if (kume != "L0") sag <- c(sag, "kis_hareket", "kis_bilis", "kis_psiko", "kis_duyusal")
   if (kume == "L2") sag <- c(sag, "bki3", "istahsiz", "dis_durum")
+  stats::as.formula(paste(y, "~", paste(c(a, sag), collapse = " + ")))
+}
+
+glm_formul_m1 <- function(y, a) {
+  sag <- c("splines::ns(yas, df = 3)", "kadin", "egitim4", "gelir5", "evli", "yalniz", "sgk", "ibbs1")
   stats::as.formula(paste(y, "~", paste(c(a, sag), collapse = " + ")))
 }

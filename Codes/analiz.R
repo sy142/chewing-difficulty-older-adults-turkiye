@@ -14,7 +14,6 @@ suppressPackageStartupMessages({
   library(earth)
   library(ranger)
   library(xgboost)
-  library(grf)
   library(EValue)
 })
 veri_dir <- "R_Data ve Python Data"
@@ -26,6 +25,7 @@ source("Codes/r_kilavuz.R", encoding = "UTF-8")
 source("Codes/r_degiskenler.R", encoding = "UTF-8")
 source("Codes/r_sl.R", encoding = "UTF-8")
 source("Codes/r_if.R", encoding = "UTF-8")
+source("Codes/r_boot.R", encoding = "UTF-8")
 kosu_kimlik <- format(t_bas, "%Y-%m-%d %H:%M")
 log_baglanti <- file(file.path("Results", "log", "analiz_log.txt"), open = "wt", encoding = "UTF-8")
 sink(log_baglanti, split = TRUE)
@@ -36,6 +36,8 @@ py <- Sys.getenv("PY_YORUMLAYICI", "python")
 iplik <- as.integer(Sys.getenv("ANALIZ_ISCI", "14"))  # paralel işçi ve grf iş parçacığı; önbellekli koşuda sonuçları değiştirmez (önbellek anahtarlarında yok)
 if (is.na(iplik) || iplik < 1L || iplik > 14L) stop("ANALIZ_ISCI 1 ile 14 arasında olmalı")
 ilerleme(sprintf("İşçi sayısı: %d", iplik))
+cf_calistir <- FALSE  # v1.1 (K100): causal forest ve RATE çıktı setinden çıkarıldı; kod korunur, v1.0 çıktıları Results/_arsiv_R0/ altında
+if (cf_calistir) suppressPackageStartupMessages(library(grf))  # v1.1 (K110): grf yalnız bayrak açıkken yüklenir
 tohum_genel <- 20261124L
 set.seed(tohum_genel)
 say <- list(kosu = list(baslangic = kosu_kimlik))
@@ -248,6 +250,10 @@ eksik_tanim <- u[, lapply(.SD, function(x) sum(is.na(x))), .SDcols = c("cig4", "
 eksik_tanim <- melt(eksik_tanim, measure.vars = names(eksik_tanim), variable.name = "degisken", value.name = "eksik")
 fwrite(eksik_tanim, "Results/denetim/turetilmis_eksik.csv")
 say$turetilmis_eksik <- setNames(as.list(eksik_tanim$eksik), eksik_tanim$degisken)
+# v1.1 (K102; sonuç sonrası): kendi kendine yemek yeme maddesi hariç tanım ana tanım oldu; sütun TMLE'den önce kurulur
+adl_guc_b <- as.integer(rowSums(as.matrix(u[, lapply(.SD, function(v) suppressWarnings(as.integer(v))), .SDcols = setdiff(adl_maddeleri, "ZORLUKCEKME_BESLENME")]) >= 2L) > 0L)
+u[, karsilanmamis_adl_b := fifelse(adl_guc_b == 0L, 0L, fifelse(FAZLAYARDIMALMA_KISSLBAKM_R == "1", 1L, fifelse(FAZLAYARDIMALMA_KISSLBAKM_R == "2", 0L, NA_integer_)))]
+if (anyNA(u$karsilanmamis_adl_b)) stop("karsilanmamis_adl_b eksik değer içeriyor")
 saveRDS(u, file.path(veri_dir, "analiz_cercevesi.rds"))
 arrow::write_parquet(u[, !c("w_", "yas_"), with = FALSE], file.path(veri_dir, "analiz_cercevesi.parquet"))
 ilerleme(sprintf("Değişken kurulumu: %d kişi, %d hane; eşdeğer gelir kesimleri %s", nrow(u), uniqueN(u$hh), paste(round(gelir_kesim), collapse = " / ")))
@@ -341,7 +347,7 @@ fig1a <- rbind(
   u[, .(grup_deg = "gelir5", n = .N, w = sum(w)), keyby = .(grup = as.character(gelir5), cig3 = as.character(cig3))],
   u[, .(grup_deg = "yas_cins", n = .N, w = sum(w)), keyby = .(grup = paste0(yas_grup, "_", kadin), cig3 = as.character(cig3))])
 fig1a[, `:=`(yuzde = 100 * w / sum(w), grup_n = sum(n)), by = .(grup_deg, grup)]
-if (fig1a[, any(n < 20L)]) stop("Figure 1(a): 20'den az kişili dilim var")
+if (fig1a[, any(n < 20L)]) stop("Figure 2(a): 20'den az kişili dilim var")
 fwrite(fig1a[, .(grup_deg, grup, cig3, n, grup_n, yuzde)], file.path(fv_dir, "fig1a_cigneme_dagilimi.csv"))
 fig1c <- diyet_dagilim[cig4 %in% c("1", "2", "ciddi")][, cig3 := fifelse(cig4 == "ciddi", "3", cig4)]
 fwrite(fig1c, file.path(fv_dir, "fig1c_diyet.csv"))
@@ -576,6 +582,7 @@ glm_boot <- onbellek("boot_glm", anahtar(u[, c("hh", "w", "cig_ciddi", sonuclar_
 })
 sure_ekle("GLM standardizasyon bootstrap", t0)
 
+if (cf_calistir) {  # v1.1 (K100): varsayılan koşuda çalışmaz
 t0 <- Sys.time()
 X_cf <- as.matrix(W1)
 X_mod <- data.table(yas75 = as.integer(u$yas_grup == "2"), kadin = u$kadin, egitim_dusuk = as.integer(u$egitim4 == "1"), gelir_dusuk = as.integer(u$gelir5 %in% c("1", "2")),
@@ -701,6 +708,7 @@ ilerleme(sprintf("Causal forest: AUTOC bakim_aile %.4f (SE %.4f); dis12 %.4f (SE
                  rate_tab[sonuc == "bakim_aile" & hedef == "AUTOC" & yari == "ortalama", se], rate_tab[sonuc == "dis12" & hedef == "AUTOC" & yari == "ortalama", tahmin],
                  rate_tab[sonuc == "dis12" & hedef == "AUTOC" & yari == "ortalama", se]))
 sure_ekle("causal forest ve RATE", t0)
+}
 
 t0 <- Sys.time()
 u60 <- degisken_kur(d, hane_gelir, 60L)
@@ -766,28 +774,7 @@ parallel::stopCluster(cl)
 sure_ekle("duyarlılık analizleri: uyumlar", t0)
 
 t0 <- Sys.time()
-boot_tekrar <- function(b, veri, W, carpan, hh_idx, sonuc_ad, gbound, V, tohum_kat, tohum_sl, klasor) {
-  dosya <- file.path(klasor, sprintf("b%04d.rds", b))
-  if (file.exists(dosya)) return(readRDS(dosya))
-  t_b <- Sys.time()
-  m <- carpan[hh_idx, b]
-  s <- which(m > 0L)
-  xs <- veri[s]
-  ww <- xs$w * m[s]
-  wn <- length(s) * ww / sum(ww)
-  Ws <- W[s, , drop = FALSE]
-  kt <- hane_kat(xs$hh, V, tohum_kat + b)
-  g <- sl_capraz(xs$cig_ciddi, Ws, wn, kt, tohum = tohum_sl + 100L * b)
-  r <- list(b = b, N_toplam = sum(ww), N_maruz = sum(ww * xs$cig_ciddi), N_acik = sum(ww * xs$dis_acik), g_coef = g$coef, g_hata = sum(g$hata))
-  for (y in sonuc_ad) {
-    f <- tmle_kur(xs[[y]], xs$cig_ciddi, Ws, wn, xs$hh, kt, gbound, tohum_sl + 100L * b, g_hazir = g)
-    r[[y]] <- c(ATE = f$ATE, ATT = f$ATT, EY1 = f$EY1, EY0 = f$EY0, RR = f$RR, ATE_se = f$ATE_se, ATT_se = f$ATT_se)
-    r[[paste0(y, "_q_hata")]] <- sum(f$q$hata)
-  }
-  r$saniye <- as.numeric(difftime(Sys.time(), t_b, units = "secs"))
-  saveRDS(r, dosya)
-  r
-}
+# boot_tekrar() Codes/r_boot.R'de (v1.1'de taşındı, gövde aynı)
 boot_x <- u[, c("hh", "w", "cig_ciddi", "dis_acik", sonuc_birincil), with = FALSE]
 boot_anahtar <- anahtar(boot_x, W1, carpan, gbound, V_kat, tohum_kat, tohum_sl, sl_anahtar, deparse(boot_tekrar))
 boot_klasor <- file.path(onb_dir, paste0("boot_tmle_", boot_anahtar))
@@ -814,12 +801,14 @@ if (!file.exists(pilot_yol)) {
   pilot$bootstrap_14_tekrar_14_isci <- as.numeric(difftime(Sys.time(), tp, units = "secs"))
   parallel::stopCluster(cl)
   unlink(pilot_klasor, recursive = TRUE)
-  tp <- Sys.time()
-  invisible(grf::causal_forest(as.matrix(W1), u$bakim_aile, A, sample.weights = w_norm, clusters = hh_idx, num.trees = 4000, honesty = TRUE, seed = 1L, num.threads = iplik))
-  pilot$causal_forest_4000_agac_14_iplik <- as.numeric(difftime(Sys.time(), tp, units = "secs"))
+  if (cf_calistir) {  # v1.1 (K110): pilotun causal forest adımı da bayrağın arkasında
+    tp <- Sys.time()
+    invisible(grf::causal_forest(as.matrix(W1), u$bakim_aile, A, sample.weights = w_norm, clusters = hh_idx, num.trees = 4000, honesty = TRUE, seed = 1L, num.threads = iplik))
+    pilot$causal_forest_4000_agac_14_iplik <- as.numeric(difftime(Sys.time(), tp, units = "secs"))
+  }
   pilot_tab <- data.table(adim = names(pilot), saniye = round(unlist(pilot), 1))
-  pilot_tab <- rbind(pilot_tab, data.table(adim = c("tahmin: 1000 bootstrap tekrarı (14 işçi), dakika", "tahmin: 10 causal forest (ana + RATE yarıları), dakika"),
-                                           saniye = c(round(1000 * pilot$bootstrap_14_tekrar_14_isci / 14 / 60, 1), round(10 * pilot$causal_forest_4000_agac_14_iplik / 60, 1))))
+  pilot_tab <- rbind(pilot_tab, data.table(adim = "tahmin: 1000 bootstrap tekrarı (14 işçi), dakika", saniye = round(1000 * pilot$bootstrap_14_tekrar_14_isci / 14 / 60, 1)),
+                     if (cf_calistir) data.table(adim = "tahmin: 10 causal forest (ana + RATE yarıları), dakika", saniye = round(10 * pilot$causal_forest_4000_agac_14_iplik / 60, 1)))
   fwrite(pilot_tab, pilot_yol)
   ilerleme(paste("Pilot:", paste(pilot_tab$adim, pilot_tab$saniye, collapse = "; ")))
 }
@@ -973,7 +962,6 @@ setorder(duy_L, sonuc, buyukluk)
 adl_besl <- suppressWarnings(as.integer(u$ZORLUKCEKME_BESLENME))
 adl_diger <- as.matrix(u[, lapply(.SD, function(v) suppressWarnings(as.integer(v))), .SDcols = setdiff(adl_maddeleri, "ZORLUKCEKME_BESLENME")])
 adl_guc_b <- as.integer(rowSums(adl_diger >= 2L) > 0L)
-u[, karsilanmamis_adl_b := fifelse(adl_guc_b == 0L, 0L, fifelse(FAZLAYARDIMALMA_KISSLBAKM_R == "1", 1L, fifelse(FAZLAYARDIMALMA_KISSLBAKM_R == "2", 0L, NA_integer_)))]
 yalniz_besl <- adl_besl >= 2L & adl_guc_b == 0L
 besl_ozet <- data.table(beslenmede_guclugu_olan = sum(adl_besl >= 2L), yalniz_beslenmede_guclugu_olan = sum(yalniz_besl),
                         yalniz_beslenme_ek_yardim_isteyen = sum(yalniz_besl & u$FAZLAYARDIMALMA_KISSLBAKM_R %chin% "1"),
@@ -1008,6 +996,7 @@ duy_json <- copy(duyarlilik)[, sira_no := seq_len(.N), by = .(kod, sonuc, buyukl
 say$duyarlilik <- lapply(split(duy_json, by = c("anahtar", "sonuc", "buyukluk")), function(x) as.list(x[, .(analiz, tahmin, alt, ust, n, n_maruz)]))
 say$karsilanmamis_adl_beslenme <- as.list(besl_yaz)
 sure_ekle("sonuç sonrası ek analizler (Ek B 4a, 4b)", t0)
+source("Codes/analiz_r1.R", encoding = "UTF-8")  # v1.1: Model 1, yeni ikincil sonuçlar, ek ayırt edicilik (K98–)
 
 t0 <- Sys.time()
 senaryo_yol <- file.path("Girdi", "senaryo_parametreleri.csv")
@@ -1202,6 +1191,7 @@ if (!parasal_hazir) {
   fwrite(tornado, file.path(fv_dir, "tornado.csv"))
   fwrite(tornado, "Results/Supplementary/tornado.csv")
   bakim_carpan_tem <- P_tem[["bakim_haftalik_saat"]] * P_tem[["hafta_yil"]] * P_tem[["bakim_saatlik_ucret_tl"]]
+  if (cf_calistir) {  # alt grup değeri causal forest'a dayanır (v1.1, K100)
   set.seed(tohum_psa + 1L)
   ag_psa <- rbindlist(lapply(seq_len(nrow(heterojenlik[sonuc == "bakim_aile"])), function(i) {
     h <- heterojenlik[sonuc == "bakim_aile"][i]
@@ -1211,6 +1201,7 @@ if (!parasal_hazir) {
   }))
   heterojenlik <- merge(heterojenlik, ag_psa[, .(sonuc = "bakim_aile", degistirici, duzey, deger_1000, deger_1000_alt, deger_1000_ust)], by = c("sonuc", "degistirici", "duzey"), all.x = TRUE, sort = FALSE)
   fwrite(kucuk_grup_gizle(heterojenlik, "n_maruz_olay", c("sonuc", "degistirici")), "Results/heterojenlik.csv")
+  }
   saat_capa <- d[yas_ >= 15L & RESMIOLMYYRD_DURUM == "1", .(n = .N, w = sum(w_)), keyby = .(bant = RESMIOLMYYRD_SAAT)]
   saat_capa[, pay := w / sum(w)]
   saat_capa[, etiket := c("1" = "<5 h/week", "2" = "5–10 h/week", "3" = "10–20 h/week", "4" = "20–30 h/week", "5" = "30–40 h/week", "6" = "≥40 h/week")[bant]]
@@ -1232,7 +1223,7 @@ source("Codes/r_tablolar.R", encoding = "UTF-8")
 source("Codes/r_tanimlar.R", encoding = "UTF-8")
 etk_sonuc <- function(y) etk$sonuclar[[y]]$etiket
 etk_kisa <- function(y) etk$sonuclar[[y]]$kisa
-blok_sira <- c("diet", "care", "services", "wellbeing")
+blok_sira <- c("care", "services", "diet", "wellbeing")  # v1.1: Care, Services, Nutrition, Well-being
 sonuc_sirali <- unlist(lapply(blok_sira, function(b) sonuclar_tmle[vapply(sonuclar_tmle, function(y) etk$sonuclar[[y]]$blok == b, NA)]))
 degisken_tanimlari <- degisken_tanimlari_kur()
 degisken_tanimlari[, soru_en := vapply(strsplit(kaynak_maddeler, ",\\s*|;\\s*"), function(v) {
@@ -1268,51 +1259,85 @@ disp <- rbindlist(disp)
 setnames(disp, c("Characteristic", paste0(names(sut_ad), " (n = ", sb(sut_n[match(names(sut_ad), sutun), n]), ")")))
 tablo_cikar(disp, "Table1", "Table 1. Characteristics of adults aged 65 years and older, by self-reported difficulty biting and chewing hard foods.",
             notlar = c("Values are unweighted n (weighted %); percentages are weighted with the person weight. Severe difficulty: a lot of difficulty or cannot do at all in response to \"Do you have difficulty biting and chewing on hard foods such as a firm apple?\"",
-                       "Other self-reported limitations: at least some difficulty walking 500 m or climbing 12 steps (locomotor), remembering or concentrating (cognitive), seeing or hearing in a quiet room (sensory); PHQ-2, two-item Patient Health Questionnaire. SGK, Social Security Institution. Consumption frequencies by level of chewing difficulty are shown in Figure 1c.",
+                       paste0("Other self-reported limitations: at least some difficulty walking 500 m or climbing 12 steps (locomotor), remembering or concentrating (cognitive), seeing or hearing in a quiet room (sensory); PHQ-2, two-item Patient Health Questionnaire. SGK, Social Security Institution. Consumption frequencies by level of chewing difficulty are shown in ", ek_fig("tuketim"), "."),
                        paste0(if (any(table1_veri$n < 20L)) "<20, fewer than 20 unweighted observations (not shown); " else "", "^{a}20–50 unweighted observations. Categories of self-rated condition of teeth and gums were combined so that no cell has fewer than 20 observations.")),
             grup_satir = grup_satir, girinti = girinti)
 
-prev_maruz <- rbindlist(lapply(sonuc_sirali, function(y) data.table(sonuc = y, p1 = 100 * wmean(u[[y]][A == 1L], u$w[A == 1L]), p0 = 100 * wmean(u[[y]][A == 0L], u$w[A == 0L]))))
-s4 <- rbindlist(lapply(sonuc_sirali, function(y) {
-  f <- tmle_ana[[y]]
-  gb <- glm_boot[sonuc == y]
-  data.table(blok = etk$sonuclar[[y]]$blok, Outcome = etk_kisa(y), Severe = sb(prev_maruz[sonuc == y, p1], 1), Other = sb(prev_maruz[sonuc == y, p0], 1),
-             ATE = sb_ga(100 * f$ATE, 100 * f$ATE_ci[1], 100 * f$ATE_ci[2], 1), ATT = sb_ga(100 * f$ATT, 100 * f$ATT_ci[1], 100 * f$ATT_ci[2], 1),
-             RR = if (y %chin% sonuc_birincil) sb_ga(f$RR, f$RR_ci[1], f$RR_ci[2], 2) else "",
-             GATE = sb_ga(100 * glm_nokta[[y]][["ATE"]], 100 * quantile(gb$ATE, 0.025), 100 * quantile(gb$ATE, 0.975), 1),
-             GATT = sb_ga(100 * glm_nokta[[y]][["ATT"]], 100 * quantile(gb$ATT, 0.025), 100 * quantile(gb$ATT, 0.975), 1))
-}))
+prev_maruz <- function(y) c(p1 = 100 * wmean(u[[y]][A == 1L], u$w[A == 1L]), p0 = 100 * wmean(u[[y]][A == 0L], u$w[A == 0L]))
+# v1.1: Model 1 ve Model 2 yan yana; bloklar Care, Services, Nutrition, Well-being; eski kişisel bakım tanımı Care bloğunun son satırı (duyarlılık)
+tablo_sonuc <- list(care = c("bakim_aile", "karsilanmamis_adl_b", "karsilanmamis_iadl", "karsilanmamis_adl"), services = c("dis12", "bb_temas4", "rehab12"),
+                    diet = c("meyve_gunluk", "sebze_gunluk", "ms_hicbiri_gunluk", "kirmizi_et_4", "bki_dusuk"), wellbeing = "who5_dusuk")
+if (!setequal(unlist(tablo_sonuc), sonuclar_m1)) stop("v1.1: Table S (tmle) sonuç listesi Model 1 sonuçlarıyla aynı değil")
+sonradan_sonuc <- c("karsilanmamis_adl_b", "bki_dusuk")
+tablo_etiket <- function(y) paste0(etk_kisa(y), if (y %chin% sonradan_sonuc) "^{a}" else if (y == "karsilanmamis_adl") "^{b}" else "")  # v1.1: dipnot harfleri a'dan
+s4 <- rbindlist(lapply(names(tablo_sonuc), function(b) rbindlist(lapply(tablo_sonuc[[b]], function(y) {
+  f1 <- tmle_m1[[y]]
+  f2 <- tmle_m2[[y]]
+  pr <- prev_maruz(y)
+  data.table(blok = b, Outcome = tablo_etiket(y), Severe = sb(pr[["p1"]], 1), Other = sb(pr[["p0"]], 1),
+             M1ATE = sb_ga(100 * f1$ATE, 100 * f1$ATE_ci[1], 100 * f1$ATE_ci[2], 1), M1ATT = sb_ga(100 * f1$ATT, 100 * f1$ATT_ci[1], 100 * f1$ATT_ci[2], 1),
+             M2ATE = sb_ga(100 * f2$ATE, 100 * f2$ATE_ci[1], 100 * f2$ATE_ci[2], 1), M2ATT = sb_ga(100 * f2$ATT, 100 * f2$ATT_ci[1], 100 * f2$ATT_ci[2], 1))
+}))))
+bos_satir <- function(etiket) data.table(Outcome = etiket, Severe = "", Other = "", M1ATE = "", M1ATT = "", M2ATE = "", M2ATT = "")
 disp <- list()
 grup_satir <- integer(0)
-girinti <- integer(0)
-for (b in blok_sira) {
-  x <- s4[blok == b]
-  if (!nrow(x)) next
-  disp[[length(disp) + 1L]] <- data.table(Outcome = etk$bloklar[[b]], Severe = "", Other = "", ATE = "", ATT = "", RR = "", GATE = "", GATT = "")
+for (b in names(tablo_sonuc)) {
+  disp[[length(disp) + 1L]] <- bos_satir(etk$bloklar[[b]])
   grup_satir <- c(grup_satir, sum(vapply(disp, nrow, 0L)))
-  disp[[length(disp) + 1L]] <- x[, !"blok"]
+  disp[[length(disp) + 1L]] <- s4[blok == b, !"blok"]
 }
+bt_hucre <- function(f, bt, v) sb_ga(100 * f[[v]], 100 * bt[buyukluk == v, yuzdelik_alt], 100 * bt[buyukluk == v, yuzdelik_ust], 1)
+bt_satir <- rbindlist(lapply(sonuc_birincil, function(y) {
+  b1 <- boot_tani_m1[sonuc == y]
+  b2 <- boot_tani[sonuc == y]
+  data.table(Outcome = etk_kisa(y), Severe = "", Other = "",
+             M1ATE = if (m1_boot_tamam) bt_hucre(tmle_m1[[y]], b1, "ATE") else "bootstrap pending", M1ATT = if (m1_boot_tamam) bt_hucre(tmle_m1[[y]], b1, "ATT") else "bootstrap pending",
+             M2ATE = bt_hucre(tmle_ana[[y]], b2, "ATE"), M2ATT = bt_hucre(tmle_ana[[y]], b2, "ATT"))
+}))
+disp[[length(disp) + 1L]] <- bos_satir(paste0("Primary outcomes, 95% CI (bootstrap, ", sb(B_tmle), " household replicates)"))
+grup_satir <- c(grup_satir, sum(vapply(disp, nrow, 0L)))
+disp[[length(disp) + 1L]] <- bt_satir
 disp <- rbindlist(disp)
 girinti <- setdiff(seq_len(nrow(disp)), grup_satir)
-bt_satir <- rbindlist(lapply(sonuc_birincil, function(y) data.table(Outcome = paste0(etk_kisa(y), ", bootstrap interval"), Severe = "", Other = "",
-                                                                     ATE = sb_ga(100 * tmle_ana[[y]]$ATE, 100 * quantile(boot_tmle[[paste0(y, "_ATE")]], 0.025), 100 * quantile(boot_tmle[[paste0(y, "_ATE")]], 0.975), 1),
-                                                                     ATT = sb_ga(100 * tmle_ana[[y]]$ATT, 100 * quantile(boot_tmle[[paste0(y, "_ATT")]], 0.025), 100 * quantile(boot_tmle[[paste0(y, "_ATT")]], 0.975), 1),
-                                                                     RR = sb_ga(tmle_ana[[y]]$RR, quantile(boot_tmle[[paste0(y, "_RR")]], 0.025), quantile(boot_tmle[[paste0(y, "_RR")]], 0.975), 2), GATE = "", GATT = "")))
-disp <- rbind(disp, data.table(Outcome = "Primary outcomes, 95% CI (bootstrap)", Severe = "", Other = "", ATE = "", ATT = "", RR = "", GATE = "", GATT = ""), bt_satir)
-grup_satir <- c(grup_satir, nrow(disp) - nrow(bt_satir))
-girinti <- setdiff(seq_len(nrow(disp)), grup_satir)
-setnames(disp, c("Outcome", "Severe difficulty", "No or some difficulty", "ATE, pp", "ATT, pp", "Risk ratio", "ATE, pp ", "ATT, pp "))
-tablo_cikar(disp, ek_ad("tmle"), paste0(ek("tmle"), ". Adjusted risk differences and risk ratios for severe chewing difficulty, by outcome: TMLE and logistic regression with marginal standardization."),
-            ust = list(degerler = c("", "Weighted prevalence, %", "TMLE, 95% CI (influence function)", "Logistic regression, 95% CI (bootstrap)"), genislik = c(1, 2, 3, 2)),
-            notlar = c(paste0("ATE, average adjusted risk difference standardized to the covariate distribution of adults aged ≥65 years; ATT, adjusted risk difference among adults with severe chewing difficulty; pp, percentage points. Adjustment set L1. Influence-function intervals sum person-level contributions within households; ",
-                              B_tmle, " household bootstrap replicates for the primary outcomes and ", B_boot, " for the logistic comparator."),
-                       paste0("Effective sample size of the inverse-probability weights among the ", sum(A), " adults with severe chewing difficulty: ", round(tmle_tani$ess_maruz[1]),
-                              " (largest weight ", round(tmle_tani$en_buyuk_agirlik_maruz_ortalamaya_gore[1]), " times the mean). Bootstrap bias of the primary-outcome ATE (mean of replicates minus estimate): informal care ",
-                              sb(100 * boot_tani[sonuc == "bakim_aile" & buyukluk == "ATE", sapma], 1), " pp, dental visit ", sb(100 * boot_tani[sonuc == "dis12" & buyukluk == "ATE", sapma], 1),
-                              " pp; bias-corrected percentile intervals: ", sb_ga(100 * tmle_ana$bakim_aile$ATE, 100 * boot_tani[sonuc == "bakim_aile" & buyukluk == "ATE", bc_alt], 100 * boot_tani[sonuc == "bakim_aile" & buyukluk == "ATE", bc_ust], 1),
-                              " and ", sb_ga(100 * tmle_ana$dis12$ATE, 100 * boot_tani[sonuc == "dis12" & buyukluk == "ATE", bc_alt], 100 * boot_tani[sonuc == "dis12" & buyukluk == "ATE", bc_ust], 1), " pp."),
-                       paste0("TMLE, targeted maximum likelihood estimation with Super Learner (", ek("superlearner"), "). Risk ratios are reported for the primary outcomes only. Associations are cross-sectional and adjusted; they are not causal effects.")),
-            grup_satir = grup_satir, girinti = girinti, yatay = TRUE, genislik = c(1.95, 0.7, 0.7, 1.2, 1.25, 1.1, 1.25, 1.25))
+setnames(disp, c("Outcome", "Severe difficulty", "No or some difficulty", "ATE, pp", "ATT, pp", "ATE, pp ", "ATT, pp "))
+ev_satir <- rbindlist(lapply(sonuc_birincil, function(y) rbindlist(lapply(c("Model 1", "Model 2"), function(m) {
+  ev <- if (m == "Model 1") evalue_m1[sonuc == y] else evalue[sonuc == y]
+  bt <- if (m == "Model 1") boot_tani_m1[sonuc == y & buyukluk == "ATE"] else boot_tani[sonuc == y & buyukluk == "ATE"]
+  f <- if (m == "Model 1") tmle_m1[[y]] else tmle_ana[[y]]
+  data.table(Outcome = etk_kisa(y), Model = m, RR = sb_ga(ev$RR, ev$RR_alt, ev$RR_ust, 2), En = sb(ev$E_nokta, 2), Es = sb(ev$E_sinir, 2),
+             Sapma = if (is.na(bt$sapma)) "–" else sb(100 * bt$sapma, 1), BC = if (is.na(bt$bc_alt)) "–" else sb_ga(100 * f$ATE, 100 * bt$bc_alt, 100 * bt$bc_ust, 1))
+}))))
+setnames(ev_satir, c("Outcome", "Adjustment", "Risk ratio (95% CI, bootstrap)", "E-value, point estimate", "E-value, confidence limit", "Bootstrap bias of ATE, pp", "ATE, pp (bias-corrected 95% CI)"))
+glm_disp <- list()
+glm_gs <- integer(0)
+for (b in names(tablo_sonuc)) {
+  glm_disp[[length(glm_disp) + 1L]] <- data.table(Outcome = etk$bloklar[[b]], ATE = "", ATT = "")
+  glm_gs <- c(glm_gs, sum(vapply(glm_disp, nrow, 0L)))
+  glm_disp[[length(glm_disp) + 1L]] <- rbindlist(lapply(tablo_sonuc[[b]], function(y) {
+    gb <- glm_boot_m2[sonuc == y]
+    data.table(Outcome = tablo_etiket(y), ATE = sb_ga(100 * glm_nokta_m2[[y]][["ATE"]], 100 * quantile(gb$ATE, 0.025), 100 * quantile(gb$ATE, 0.975), 1),
+               ATT = sb_ga(100 * glm_nokta_m2[[y]][["ATT"]], 100 * quantile(gb$ATT, 0.025), 100 * quantile(gb$ATT, 0.975), 1))
+  }))
+}
+glm_disp <- rbindlist(glm_disp)
+setnames(glm_disp, c("Outcome", "ATE, pp (95% CI)", "ATT, pp (95% CI)"))
+ess_metin <- function(e) paste0(sb(e[["ess_maruz"]]), " (largest weight ", sb(e[["en_buyuk_agirlik_maruz_ortalamaya_gore"]]), " times the mean)")
+ess_att_metin <- function(e) paste0(sb(e[["ess_att_maruz_degil"]]), " (largest weight ", sb(e[["en_buyuk_agirlik_att_maruz_degil_ortalamaya_gore"]]), " times the mean)")  # v1.1 (K112)
+tablo_cikar(disp, ek_ad("tmle"), paste0(ek("tmle"), ". Adjusted risk differences associated with severe chewing difficulty, by outcome: Model 1 (sociodemographic factors) and Model 2 (Model 1 + health status), TMLE."),
+            ust = list(degerler = c("", "Weighted prevalence, %", "Model 1, 95% CI (influence function)", "Model 2, 95% CI (influence function)"), genislik = c(1, 2, 2, 2)),
+            notlar = c(paste0("ATE, average adjusted risk difference standardized to the covariate distribution of adults aged ≥65 years; ATT, adjusted risk difference among adults with severe chewing difficulty; pp, percentage points. Model 1 adjusts for age, sex, education, income quintile, marital status, living alone, coverage by the Social Security Institution (SGK) and region; Model 2 also adjusts for the number of conditions reported for the past 12 months and self-reported locomotor, cognitive, psychological and sensory limitations. Influence-function intervals sum person-level contributions within households."),
+                       "Model 1 adjusts for sociodemographic factors only; its estimate includes confounding by health status and any part of the association shared with or operating through health status. Model 2 answers the central question but over-adjusts if part of health status follows from, or occurs together with, chewing difficulty.",  # v1.1 (K125)
+                       paste0("Effective sample size of the inverse-probability weights among the ", sb(sum(A)), " adults with severe chewing difficulty: Model 1, ", ess_metin(ess_m1), "; Model 2, ", ess_metin(ess_m2),
+                              ". For the ATT, effective sample size of the odds weights among the ", sb(sum(A == 0L)), " adults without severe chewing difficulty: Model 1, ", ess_att_metin(ess_m1), "; Model 2, ", ess_att_metin(ess_m2), "."),
+                       "^{a}Outcome redefined or added after the results of an earlier version of the analysis were seen: unmet need for help with personal care now excludes difficulty feeding oneself, and low body mass index (<22 kg/m^{2}), one phenotypic criterion of malnutrition in GLIM, not a diagnosis (self-reported height and weight), was added as a nutrition-pathway outcome. ^{b}Earlier definition, including difficulty feeding oneself (sensitivity analysis).",
+                       paste0("TMLE, targeted maximum likelihood estimation with Super Learner (", ek("superlearner"), "). Associations are cross-sectional and adjusted; they are not causal effects.")),
+            grup_satir = grup_satir, girinti = girinti, yatay = TRUE, genislik = c(2.3, 0.75, 0.75, 1.3, 1.3, 1.3, 1.3),
+            ekler = list(list(disp = ev_satir, baslik = paste0(ek("tmle"), " (continued). Risk ratios, E-values and bootstrap diagnostics for the primary outcomes."),
+                              notlar = c(paste0("Percentile intervals from ", sb(B_tmle), " household bootstrap replicates of the full TMLE procedure; bias, mean of the replicates minus the estimate. E-value: minimum strength of association, on the risk ratio scale, that an unmeasured confounder would need with both severe chewing difficulty and the outcome to fully explain away the observed risk ratio; the confidence limit uses the bound closest to 1 of the percentile bootstrap interval.")),
+                              genislik = c(2.0, 0.85, 1.45, 0.9, 0.95, 0.95, 1.5)),
+                         list(disp = glm_disp, baslik = paste0(ek("tmle"), " (continued). Logistic regression with marginal standardization, Model 2 (comparator)."),
+                              notlar = c(paste0("95% CI (bootstrap), ", sb(B_boot), " household replicates. ^{a,b}See above.")),
+                              grup_satir = glm_gs, girinti = setdiff(seq_len(nrow(glm_disp)), glm_gs), genislik = c(2.6, 1.6, 1.6))))
 glm_satir <- rbindlist(lapply(sonuclar_tmle, function(y) {
   gb <- glm_boot[sonuc == y]
   rbindlist(lapply(c("ATE", "ATT"), function(b) data.table(sonuc = y, kestirici = "GLM (marginal standardization)", buyukluk = b, tahmin = glm_nokta[[y]][[b]], se = sd(gb[[b]]),
@@ -1324,30 +1349,39 @@ boot_satir <- rbindlist(lapply(sonuc_birincil, function(y) rbindlist(lapply(c("A
              alt = unname(quantile(v, 0.025)), ust = unname(quantile(v, 0.975)))
 }))))
 tmle_yaz <- merge(rbind(tmle_sonuclari, boot_satir, glm_satir), olay_tablo[, .(sonuc, n, olay)], by = "sonuc", sort = FALSE)
-fwrite(tmle_yaz[order(match(sonuc, sonuclar_tmle), match(kestirici, c("TMLE", "TMLE (household bootstrap)", "GLM (marginal standardization)")))], "Results/tmle_sonuclari.csv")
+tmle_yaz <- rbind(data.table(model = "Model 2", tmle_yaz), r1_tmle_yaz, use.names = TRUE)
+fwrite(tmle_yaz[order(match(model, c("Model 1", "Model 2")), match(sonuc, sonuclar_m1), match(kestirici, c("TMLE", "TMLE (household bootstrap)", "GLM (marginal standardization)")))], "Results/tmle_sonuclari.csv")
+if (cf_calistir) {
+  fwrite(rate_tab[hedef == "AUTOC" & yari == "ortalama", .(sonuc, tahmin, se, alt, ust)], file.path(fv_dir, "fig3a_autoc.csv"))
+  altgrup <- heterojenlik[sonuc == "bakim_aile", .(degistirici, duzey, n, n_maruz, isaret, az_olay = n_maruz_olay < 20L, maruz_payi, ATT, ATT_se, fazla_1000, fazla_1000_alt = fazla_1000 - 1.959964 * fazla_1000_se, fazla_1000_ust = fazla_1000 + 1.959964 * fazla_1000_se)]
+  fwrite(altgrup, file.path(fv_dir, "altgrup_fazla_yuk.csv"))
+}
 
-fig2 <- rbind(
-  rbindlist(lapply(sonuc_sirali, function(y) data.table(sonuc = y, blok = etk$sonuclar[[y]]$blok, sira = match(y, sonuc_sirali), kestirici = "TMLE", tahmin = 100 * tmle_ana[[y]]$ATE,
-                                                       alt = 100 * if (y %chin% sonuc_birincil) boot_tani[sonuc == y & buyukluk == "ATE", yuzdelik_alt] else tmle_ana[[y]]$ATE_ci[1],
-                                                       ust = 100 * if (y %chin% sonuc_birincil) boot_tani[sonuc == y & buyukluk == "ATE", yuzdelik_ust] else tmle_ana[[y]]$ATE_ci[2],
-                                                       aralik_turu = if (y %chin% sonuc_birincil) "95% CI (bootstrap)" else "95% CI (influence function)", birincil = y %chin% sonuc_birincil))),
-  rbindlist(lapply(sonuc_sirali, function(y) data.table(sonuc = y, blok = etk$sonuclar[[y]]$blok, sira = match(y, sonuc_sirali), kestirici = "GLM", tahmin = 100 * glm_nokta[[y]][["ATE"]],
-                                                       alt = 100 * quantile(glm_boot[sonuc == y, ATE], 0.025, names = FALSE), ust = 100 * quantile(glm_boot[sonuc == y, ATE], 0.975, names = FALSE), aralik_turu = "95% CI (bootstrap)", birincil = y %chin% sonuc_birincil))))
-fwrite(fig2, file.path(fv_dir, "fig2_risk_farki.csv"))
-fwrite(rate_tab[hedef == "AUTOC" & yari == "ortalama", .(sonuc, tahmin, se, alt, ust)], file.path(fv_dir, "fig3a_autoc.csv"))
-altgrup <- heterojenlik[sonuc == "bakim_aile", .(degistirici, duzey, n, n_maruz, isaret, az_olay = n_maruz_olay < 20L, maruz_payi, ATT, ATT_se, fazla_1000, fazla_1000_alt = fazla_1000 - 1.959964 * fazla_1000_se, fazla_1000_ust = fazla_1000 + 1.959964 * fazla_1000_se)]
-fwrite(altgrup, file.path(fv_dir, "altgrup_fazla_yuk.csv"))
-
-sl_genis <- dcast(sl_agirliklari[, .(model, ogrenici, agirlik)], model ~ ogrenici, value.var = "agirlik")
-sl_genis <- sl_genis[match(c("g (severe chewing difficulty)", paste0("Q (", sonuc_sirali, ")")), model)]
 ogr_ad <- c(SL.mean = "Mean", SL.glm.ns = "GLM", SL.glm.int.scr = "GLM, interactions", SL.glmnet.5 = "Lasso", SL.gam = "GAM", SL.earth.u = "MARS", SL.ranger.t = "Random forest", SL.xgb = "XGBoost")
-disp <- data.table(Model = c("Propensity score (severe chewing difficulty)", vapply(sonuc_sirali, function(y) paste0("Outcome: ", etk_kisa(y)), "")))
-for (o in names(ogr_ad)) disp[[ogr_ad[[o]]]] <- sb(sl_genis[[o]], 2)
-tablo_cikar(disp, ek_ad("superlearner"), paste0(ek("superlearner"), ". Super Learner library and ensemble weights for the propensity score and outcome regressions."),
+sl_tum <- rbind(sl_agirliklari_m1[, .(kume = "Model 1", model, ogrenici, agirlik)], sl_agirliklari[, .(kume = "Model 2", model, ogrenici, agirlik)], sl_agirliklari_m2ek[, .(kume = "Model 2", model, ogrenici, agirlik)])
+sl_genis <- dcast(sl_tum, kume + model ~ ogrenici, value.var = "agirlik")
+sl_sira <- c("g (severe chewing difficulty)", paste0("Q (", unlist(tablo_sonuc), ")"))
+disp <- list()
+gs <- integer(0)
+for (m in c("Model 1", "Model 2")) {
+  x <- sl_genis[kume == m][match(sl_sira, model)]
+  if (anyNA(x$model)) stop("v1.1: Super Learner ağırlıkları eksik (", m, ")")
+  disp[[length(disp) + 1L]] <- data.table(Model = paste0(m, if (m == "Model 1") ": sociodemographic factors" else ": Model 1 + health status"))
+  gs <- c(gs, sum(vapply(disp, nrow, 0L)))
+  dd <- data.table(Model = c("Propensity score (severe chewing difficulty)", vapply(unlist(tablo_sonuc), function(y) paste0("Outcome: ", tablo_etiket(y)), "")))
+  for (o in names(ogr_ad)) dd[[ogr_ad[[o]]]] <- sb(x[[o]], 2)
+  disp[[length(disp) + 1L]] <- dd
+}
+disp <- rbindlist(disp, fill = TRUE)
+for (o in ogr_ad) disp[is.na(get(o)), (o) := ""]
+alt_n <- function(p, g) { x <- p[grup == g, alt_sinir_alti]; if (is.na(x) || (x > 0 && x < 20L)) "fewer than 20" else sb(x) }
+tablo_cikar(disp, ek_ad("superlearner"), paste0(ek("superlearner"), ". Super Learner library and ensemble weights for the propensity score and outcome regressions, Model 1 and Model 2."),
             notlar = c(paste0("Weights from non-negative least squares on 10-fold cross-validated (household-level folds) predictions, weighted with normalized person weights. Propensity scores were truncated at ", gbound, " and ", 1 - gbound,
-                              "; ", if (pozitiflik[grup == "maruz", alt_sinir_alti] < 20L) "fewer than 20" else pozitiflik[grup == "maruz", alt_sinir_alti], " of ", sum(A), " exposed and ", pozitiflik[grup == "maruz değil", alt_sinir_alti], " of ", sum(A == 0L), " unexposed older adults had estimated scores below ", gbound, " (", ek("pozitiflik"), ")."),
-                       "GLM, logistic regression with a natural spline for age; GLM, interactions, all pairwise interactions among the 10 covariates most correlated with the outcome; Lasso, L1-penalized logistic regression; GAM, generalized additive model; MARS, multivariate adaptive regression splines (unweighted); XGBoost, gradient-boosted trees."),
-            yatay = TRUE)
+                              "; estimated scores below ", gbound, ": Model 1, ", alt_n(pozitiflik_m1, "maruz"), " of ", sb(sum(A)), " exposed and ", alt_n(pozitiflik_m1, "maruz değil"), " of ", sb(sum(A == 0L)), " unexposed older adults; Model 2, ",
+                              alt_n(pozitiflik, "maruz"), " and ", alt_n(pozitiflik, "maruz değil"), " (", ek_fig("pozitiflik"), ")."),
+                       paste0("GLM, logistic regression with a natural spline for age; GLM, interactions, all pairwise interactions among the 10 covariates most correlated with the outcome; Lasso, L1-penalized logistic regression; GAM, generalized additive model; MARS, multivariate adaptive regression splines (unweighted); XGBoost, gradient-boosted trees. ^{a,b}See the notes to ", ek("tmle"), ".")),
+            grup_satir = gs, girinti = setdiff(seq_len(nrow(disp)), gs), yatay = TRUE)
+source("Codes/tablolar_r1.R", encoding = "UTF-8")  # v1.1: Table 2 (ek ayırt edicilik) ve ek tablosu
 
 esi_sat <- function(k, sira = "esdeger_gelir", d = 3, carp = 1) { x <- esitlik_ozet[olcu == k & siralama == sira]; sb_ga(carp * x$tahmin, carp * x$alt, carp * x$ust, d) }
 s5 <- rbindlist(lapply(c("cig_ciddi", "dis12", "dis_acik"), function(v) data.table(Outcome = etk$esitlik[[v]], Mean = sb(100 * esitlik_nokta[[paste0("ort_", v)]], 1),
@@ -1364,7 +1398,7 @@ setnames(disp, c("Outcome or component", "Weighted mean, %", "C (95% CI)", "E (9
 tablo_cikar(disp, ek_ad("esitlik"), paste0(ek("esitlik"), ". Income-related inequality in severe chewing difficulty and dental visits, need-standardized horizontal inequity and its decomposition."),
             ust = list(degerler = c("", "", "Ranked by equivalized income", "Ranked by income band"), genislik = c(1, 1, 2, 1)),
             notlar = c("C, concentration index; E, Erreygers-corrected concentration index (positive values: concentration among higher-income older adults); HI, E of observed minus E of need-predicted dental visits (indirect standardization).",
-                       paste0("Need variables: age group × sex, level of chewing difficulty, condition of teeth and gums and number of conditions; non-need variables held at their means: equivalized income (log), education, living alone, SGK coverage and region. Contributions sum to E. 95% CI (bootstrap), ", B_boot, " household replicates.")),
+                       paste0("Need variables: age group × sex, level of chewing difficulty, condition of teeth and gums and number of conditions; non-need variables held at their means: equivalized income (log), education, living alone, SGK coverage and region. Contributions sum to E. 95% CI (bootstrap), ", sb(B_boot), " household replicates.")),
             grup_satir = gs, girinti = setdiff(seq_len(nrow(disp)), gs), yatay = TRUE)
 
 dg_gruplar <- list(acik = u$dis_acik == 1L, ciddi_dis = u$cig_ciddi == 1L & u$dis12 == 1L, ciddi_degil = u$cig_ciddi == 0L, toplam = rep(TRUE, nrow(u)))
@@ -1397,7 +1431,8 @@ tablo_cikar(disp, ek_ad("dis_grubu"), paste0(ek("dis_grubu"), ". Self-rated cond
             notlar = c("Values are unweighted n (weighted %). ^{a}20–50 unweighted observations; –, not applicable by definition of the group. Categories of self-rated condition of teeth and gums were combined so that no cell has fewer than 20 observations. Last dental visit: data codes 1, 2, 5 and 15 (manual code 3 appears as 5 in the data)."),
             grup_satir = gs, girinti = setdiff(seq_len(nrow(disp)), gs), yatay = TRUE, ilk_gen = 2.1)
 pp <- function(e, s) sb_ga(100 * e, 100 * (e - 1.959964 * s), 100 * (e + 1.959964 * s), 1)
-p_yaz <- function(p) if (p < 0.001) "P < 0.001" else paste0("P = ", sb(p, 3))
+p_yaz <- function(p) if (p < 0.001) "*{p} < 0.001" else paste0("*{p} = ", sb(p, 3))  # v1.1
+if (cf_calistir) {  # Table S (causal forest) v1.1'de çıktı setinden çıktı (K100)
 s8 <- list()
 s8[[1]] <- data.table(Row = "Average adjusted risk difference, pp", c1 = "", c2 = "")
 for (bk in c("ATE", "ATT")) s8[[length(s8) + 1L]] <- data.table(Row = paste0(bk, " (causal forest)"), c1 = pp(cf_ozet[sonuc == "bakim_aile" & buyukluk == bk, tahmin], cf_ozet[sonuc == "bakim_aile" & buyukluk == bk, se]),
@@ -1439,7 +1474,7 @@ for (on in c("", "_L1")) {
 }
 disp <- rbindlist(s8)
 gs <- which(disp$c1 == "" & disp$c2 == "")
-setnames(disp, c("Quantity", "Informal care at least weekly", "Dental visit, past 12 months"))
+setnames(disp, c("Quantity", "Weekly informal care", "Dental visit, past 12 months"))
 r_t <- rate_tab[hedef == "AUTOC" & yari == "ortalama"]
 tablo_cikar(disp, ek_ad("causal_forest"), paste0(ek("causal_forest"), ". Causal forest diagnostics: average estimates, calibration test, best linear projection, subgroup estimates and prioritization."),
             notlar = c(paste0("Causal forest with ", cf_agac, " honest trees on all adjustment covariates (single-year age and pseudonymized region included), normalized person weights and household clusters; the forest estimated its own propensity score. Intervals are 95% CI from forest standard errors (household-clustered). pp, percentage points. The forest averages (ATE ", sb(100 * cf_ozet[sonuc == "bakim_aile" & buyukluk == "ATE", tahmin], 1), ", ATT ", sb(100 * cf_ozet[sonuc == "bakim_aile" & buyukluk == "ATT", tahmin], 1), " pp for informal care) differ from TMLE (", sb(100 * tmle_ana$bakim_aile$ATE, 1), " and ", sb(100 * tmle_ana$bakim_aile$ATT, 1), "; ", ek("tmle"), "); subgroup estimates are causal forest estimates and, weighted by the subgroup shares, do not average exactly to the national TMLE estimate of the adjusted excess risk in Table 2."),
@@ -1449,6 +1484,7 @@ tablo_cikar(disp, ek_ad("causal_forest"), paste0(ek("causal_forest"), ". Causal 
                               sb_ga(100 * r_t[sonuc == "dis12", tahmin], 100 * r_t[sonuc == "dis12", alt_tutucu], 100 * r_t[sonuc == "dis12", ust_tutucu], 1),
                               ". ^{b}For dental visits, priorities, AUTOC and QINI are on a reversed scale (no dental visit in the past 12 months, all older adults; defined after the main results were seen), so positive values indicate larger adjusted differences in no dental visit among higher-priority older adults. AUTOC, area under the targeting operator characteristic curve; QINI, Qini coefficient.")),
             grup_satir = gs, girinti = setdiff(seq_len(nrow(disp)), gs))
+}
 
 duy_disp <- copy(duyarlilik)
 duy_disp[, d := fifelse(grepl("^E[_ ]|^HI|^C_", buyukluk), 3L, fifelse(grepl("ratio|E-value", buyukluk), 2L, fifelse(grepl(", n$", buyukluk), 0L, 1L)))]
@@ -1457,9 +1493,24 @@ duy_disp[grepl(", n$", buyukluk) & (is.na(tahmin) | tahmin < 20), Estimate := "<
 duy_disp[, Outcome := vapply(sonuc, function(y) if (!is.null(etk$sonuclar[[y]])) etk_kisa(y) else etk$esitlik[[y]], "")]
 duy_disp[, buyukluk := fifelse(buyukluk == "E", "Erreygers index, E", fifelse(buyukluk == "HI_E", "Horizontal inequity, HI", buyukluk))]
 duy_disp[buyukluk %chin% c("E_cig_ciddi", "E_dis12", "E_dis_acik"), buyukluk := "Erreygers index, E"]
+# v1.1 (K101): yalnız görüntü etiketleri değişir; duyarlilik.csv ve sayilar.json'daki Model 2 metinleri aynen kalır
+r1_analiz_ad <- c("Main analysis (L1, TMLE)" = "Main analysis (Model 2, TMLE)", "A. Adjustment set L0" = "A. Model 2 without other limitations",
+                  "B. Adjustment set L2" = "B. Model 2 plus body mass index category, appetite and condition of teeth and gums")
+duy_disp[analiz %chin% names(r1_analiz_ad), analiz := r1_analiz_ad[analiz]]
+duy_disp[, analiz := sub("(logistic model, L1;", "(logistic model, Model 2;", analiz, fixed = TRUE)]
+duy_disp[kod == "M", `:=`(analiz = "M. Unmet need for help with personal care: current definition, excluding difficulty feeding oneself, and earlier definition including it (Model 2; added after the main results were seen)",
+                          Outcome = etk_kisa("karsilanmamis_adl_b"))]
+m_ad <- c("ATE (percentage points), main definition" = "ATE (percentage points), earlier definition including feeding",
+          "ATE (percentage points), definition excluding feeding" = "ATE (percentage points), current definition excluding feeding")
+duy_disp[kod == "M" & buyukluk %chin% names(m_ad), buyukluk := m_ad[buyukluk]]
+# v1.1 (K135): görüntü harfleri boşluksuz (J→I, K→J, L→K, M→L, N→M; ek_numaralari.csv harf_eslemesi); kod sütunu aynı kalır
+duy_disp[, harf_eski := fifelse(grepl("^[A-Z][.] ", analiz), substr(analiz, 1L, 1L), NA_character_)]
+duy_disp[!is.na(harf_eski), analiz := paste0(duy_harf(harf_eski), substring(analiz, 2L))]
+duy_disp[, harf_eski := NULL]
+duy_disp[, buyukluk := gsub("n = ([0-9])([0-9]{3})[)]", "n = \\1,\\2)", buyukluk)]
 disp <- list()
 gs <- integer(0)
-sonradan_kod <- c("K", "L", "M")
+sonradan_kod <- c("K", "L", "M", "N")  # N: v1.1 (K111), yemek yemede güçlüğü olmayanlarla sınırlı
 duy_baslik <- function(a, kod) {
   a <- sub("; added after the main results were seen)", ")", sub(" (added after the main results were seen)", "", a, fixed = TRUE), fixed = TRUE)
   if (kod %chin% sonradan_kod) paste0(a, "^{a}") else a
@@ -1471,8 +1522,23 @@ for (a in unique(duy_disp$analiz)) {
 }
 disp <- rbindlist(disp)
 setnames(disp, c("Analysis and outcome", "Quantity", "Estimate (95% CI)", "Interval"))
-tablo_cikar(disp, ek_ad("duyarlilik"), paste0(ek("duyarlilik"), ". Sensitivity and additional analyses for the primary outcomes."),
-            notlar = c(paste0("ATE, average adjusted risk difference (percentage points); ATT, adjusted risk difference among older adults with the exposure (percentage points); influence-function intervals sum person-level contributions within households. L0, adjustment set without other self-reported limitations; L2, L1 plus body mass index category, the PHQ-8 appetite item and condition of teeth and gums. Levels of chewing difficulty: 1, no difficulty; 2, some difficulty; 3, a lot of difficulty; 4, cannot do at all. The Interval column gives the interval type for each row; the primary-outcome TMLE bootstrap intervals are in ", ek("tmle"), "."),
+# v1.1 (K111): M bloğu notu (soru 28, toplulaştırılmış paylar) ve N bloğu notu
+kb_yuzde <- function(x) if (is.na(x)) "fewer than 20 unweighted observations (not shown)" else paste0(sb(100 * x, 1), "%")
+duy_mn_not <- paste0("In analysis ", duy_harf("M"), ", the follow-up question on need for (more) help refers to all activities the respondent reported difficulty with and is not specific to one activity; excluding difficulty feeding oneself therefore removes the overlap with chewing difficulty only in part. Difficulty feeding oneself was reported by ",
+                     kb_yuzde(kb_paylar$besl_guc_maruz), " of older adults with severe chewing difficulty and ", kb_yuzde(kb_paylar$besl_guc_maruz_degil), " of those without; among those with unmet need under the current definition, by ",
+                     kb_yuzde(kb_paylar$olaylarda_besl_guc_maruz), " and ", kb_yuzde(kb_paylar$olaylarda_besl_guc_maruz_degil), ", respectively (weighted). Analysis ", duy_harf("N"), " is restricted to the ", sb(length(ks)), " older adults without difficulty feeding oneself (",
+                     sb(sum(ks_A)), " with severe chewing difficulty); propensity score and outcome regressions were refitted in this subsample with the same settings, with household folds and normalized weights formed within it. It was added after the main results were seen and conditions on a variable that may follow the exposure.",
+                     # v1.1 (K126): mutlak ve göreli ölçek birlikte; standart riskler sayilar.json → kisit_besl'den
+                     " In analysis ", duy_harf("N"), ", standardized risks with and without severe chewing difficulty were ", sb(100 * say$kisit_besl$tmle$`Model 2`$EY1, 1), "% and ", sb(100 * say$kisit_besl$tmle$`Model 2`$EY0, 1),
+                     "% in Model 2 (risk ratio ", sb(say$kisit_besl$tmle$`Model 2`$RR, 2), "; full sample, ", sb(100 * say$kisit_besl$tam_orneklem$`Model 2`$EY1, 1), "% and ", sb(100 * say$kisit_besl$tam_orneklem$`Model 2`$EY0, 1),
+                     "%, risk ratio ", sb(say$kisit_besl$tam_orneklem$`Model 2`$RR, 2), ") and ", sb(100 * say$kisit_besl$tmle$`Model 1`$EY1, 1), "% and ", sb(100 * say$kisit_besl$tmle$`Model 1`$EY0, 1),
+                     "% in Model 1 (", sb(say$kisit_besl$tmle$`Model 1`$RR, 2), "; full sample, ", sb(100 * say$kisit_besl$tam_orneklem$`Model 1`$EY1, 1), "% and ", sb(100 * say$kisit_besl$tam_orneklem$`Model 1`$EY0, 1),
+                     "%, ", sb(say$kisit_besl$tam_orneklem$`Model 1`$RR, 2), "). The smaller risk difference largely reflects the lower risk among older adults without severe chewing difficulty in this subsample; on the relative scale the association changed less.")
+# v1.1 (K127): J bloğu v1.1 çerçevesinde; aynı gösterge J'de maruziyet, B'de kovaryat (BKİ kategorisi), v1.1'de sonuç
+duy_j_not <- paste0("In analysis ", duy_harf("J"), ", body mass index <22 kg/m^{2} replaces severe chewing difficulty as the exposure, as in an earlier version of the analysis (another indicator of the vitality domain of intrinsic capacity); analysis B includes body mass index category as a covariate. In the analyses reported here, the same indicator is a nutrition-pathway outcome (", ek("tmle"), ").")
+tablo_cikar(disp, ek_ad("duyarlilik"), paste0(ek("duyarlilik"), ". Sensitivity and additional analyses (Model 2 unless stated otherwise)."),
+            notlar = c(paste0("ATE, average adjusted risk difference (percentage points); ATT, adjusted risk difference among older adults with the exposure (percentage points); influence-function intervals sum person-level contributions within households. Sensitivity analyses were run for Model 2 (Model 1 + number of conditions and self-reported locomotor, cognitive, psychological and sensory limitations), except analysis ", duy_harf("N"), ", which is shown for Model 1 and Model 2; analysis A removes the four limitations, analysis B adds body mass index category, the PHQ-8 appetite item and condition of teeth and gums. Levels of chewing difficulty: 1, no difficulty; 2, some difficulty; 3, a lot of difficulty; 4, cannot do at all. The Interval column gives the interval type for each row; the primary-outcome TMLE bootstrap intervals are in ", ek("tmle"), "."),
+                       duy_mn_not, duy_j_not,
                        "E-value: minimum strength of association, on the risk ratio scale, that an unmeasured confounder would need with both severe chewing difficulty and the outcome to fully explain away the observed risk ratio; the confidence limit is shown for three interval types (the use of the percentile bootstrap interval as the main one was decided after the main results were seen). ^{a}Added after the main results were seen. <20, fewer than 20 unweighted observations (not shown)."),
             grup_satir = gs, girinti = setdiff(seq_len(nrow(disp)), gs), yatay = TRUE)
 
@@ -1483,13 +1549,15 @@ tablo_cikar(s1, ek_ad("degiskenler"), paste0(ek("degiskenler"), ". Variable defi
 sayi_kucuk <- function(x) ifelse(x > 0L & x < 20L, "<20", sb(x))
 s2 <- eksik_veri[, .(Item = degisken, `Blank, n` = fifelse((atlama_ile_bos > 0L & atlama_ile_bos < 20L) | (gercek_eksik > 0L & gercek_eksik < 20L), "–", sayi_kucuk(bos_toplam)), `Blank by skip rule, n` = sayi_kucuk(atlama_ile_bos), `Item missing, n` = sayi_kucuk(gercek_eksik), `Skip rule` = atlama_kurali_en)]
 s2 <- s2[`Blank, n` != "0" | `Skip rule` != ""]
-tablo_cikar(s2, ek_ad("eksik_veri"), paste0(ek("eksik_veri"), ". Missing data and skip rules among adults aged 65 years and older (n = 3295)."),
+tablo_cikar(s2, ek_ad("eksik_veri"), paste0(ek("eksik_veri"), ". Missing data and skip rules among adults aged 65 years and older (n = ", sb(nrow(u)), ")."),
             notlar = c("Items not listed had no blank values among adults aged ≥65 years. <20, fewer than 20 older adults (not shown); –, total not shown so that a count below 20 cannot be derived by subtraction. Derived variables had no missing values after the skip rules were applied, so no observations were excluded."), yatay = TRUE, sol = 5L)
 if (parasal_hazir) {
+  if (cf_calistir) {
   altgrup <- heterojenlik[sonuc == "bakim_aile", .(degistirici, duzey, n, n_maruz, isaret, az_olay = n_maruz_olay < 20L, maruz_payi, ATT, ATT_se, fazla_1000, fazla_1000_alt = fazla_1000 - 1.959964 * fazla_1000_se,
                                                    fazla_1000_ust = fazla_1000 + 1.959964 * fazla_1000_se, deger_1000_milyon = deger_1000 / 1e6, deger_1000_milyon_alt = deger_1000_alt / 1e6,
                                                    deger_1000_milyon_ust = deger_1000_ust / 1e6)]
   fwrite(altgrup, file.path(fv_dir, "altgrup_fazla_yuk.csv"))
+  }
   pz <- function(kalem_, senaryo_, buyukluk_) parasal[kalem == kalem_ & senaryo == senaryo_ & buyukluk == buyukluk_]
   mil <- function(x) sb(x / 1e6, 1)
   t2 <- list()
@@ -1524,9 +1592,9 @@ if (parasal_hazir) {
   d <- ond(x$TRY / 1e9)
   t2_ekle("All excess recipients", sb(x$TRY / 1e9, d), "", sb_aralik(pz("bakim", "alt parametreler", "Yıllık yerine koyma değeri")$TRY / 1e9, pz("bakim", "ust parametreler", "Yıllık yerine koyma değeri")$TRY / 1e9, d),
           psa_ui("bakim", 1, x, d), sb(signif(x$bin_yasli_basina / 1e3, 3), ond(x$bin_yasli_basina / 1e3)), sb(signif(x$PPP / 1e6, 3), ond(x$PPP / 1e6)))
-  t2_sutun <- c("Quantity", "Estimate", "95% CI (bootstrap)", "Lower–upper scenarios", "PSA mean (95% uncertainty interval)", "Per 1000 older adults (counts); per older adult, TRY (amounts)", "International dollars (PPP), million")
+  t2_sutun <- c("Quantity", "Estimate", "95% CI (bootstrap)", "Lower–upper scenarios", "PSA mean (95% uncertainty interval)", "Per 1,000 older adults (counts); per older adult, TRY (amounts)", "International dollars (PPP), million")
   mc_en_buyuk <- 100 * max(psa_mc_ozet[, c(ortalama_en_buyuk_goreli_fark, alt_en_buyuk_goreli_fark, ust_en_buyuk_goreli_fark)])
-  t2_not_sayi <- paste0("Counts are weighted to the population aged ≥65 years (", sb(N65), "); 95% CI from ", B_tmle, " household bootstrap replicates of the full targeted maximum likelihood estimation procedure.")
+  t2_not_sayi <- paste0("Counts are weighted to the population aged ≥65 years (", sb(N65), "); 95% CI from ", sb(B_tmle), " household bootstrap replicates of the full targeted maximum likelihood estimation procedure.")
   t2_not_para <- c(paste0("Lower–upper scenarios: each parameter at the end of its range that lowers or raises the amount (defined after the main results were seen). PSA, probabilistic sensitivity analysis (", sb(K_psa), " draws; Monte Carlo variation ≤", sb(mc_en_buyuk, 1), "%). The ranges are driven mainly by the denture share, the number of jaws and weekly care hours, scenario assumptions without external measurement (class C; ", ek("parametreler"), ")."),
                    paste0("Dental: one round of care (examination, panoramic radiograph, acrylic dentures for a share of persons) at prices of the Health Implementation Communiqué (SUT) of the Social Security Institution (SGK), not a recurring annual budget (dentures are renewed every 4 years). Full coverage: everyone in the group, full access; other treatments and private-sector fees are excluded. The SGK amount, net of co-payments, applies only to older adults covered by SGK; the ", sb(100 * (1 - N_acik_sgk / N_acik), 1), "% (weighted) not covered are excluded. The replacement value is not the income forgone by caregivers or a health-system cost. International dollars (PPP, purchasing power parity): deflated to 2025 prices with a provisional consumer price index ratio and converted with the 2025 GDP PPP factor."))
   t2_yaz <- function(dd, ad, baslik, notlar) {
@@ -1535,15 +1603,40 @@ if (parasal_hazir) {
     ara <- setdiff(which(dd$e == ""), gs)
     tablo_cikar(setnames(dd, t2_sutun), ad, baslik, notlar = notlar, grup_satir = gs, girinti = setdiff(seq_len(nrow(dd)), gs), yatay = TRUE, italik = ara, genislik = c(2.55, 0.85, 1.25, 1.1, 1.5, 1.15, 1.0))
   }
-  parasal_tablo_yeri <- Sys.getenv("PARASAL_TABLO_YERI", "ana")
   t2_tum <- rbindlist(t2)
-  if (parasal_tablo_yeri == "ana") {
-    t2_yaz(t2_tum, "Table2", "Table 2. Severe chewing difficulty without a dental visit in the past 12 months and excess informal care: national counts and scenario valuation, adults aged 65 years and older, 2026 prices.",
-           c(t2_not_sayi, t2_not_para))
-  } else {
-    t2_yaz(t2_tum[seq_len(t2_sayi_son), .(q, e, ci, sen = "", ui = "", b1000, ppp = "")], "Table2", "Table 2. Severe chewing difficulty without a dental visit in the past 12 months and excess informal care: national counts, adults aged 65 years and older.", t2_not_sayi)
-    t2_yaz(t2_tum[(t2_sayi_son + 1L):.N], ek_ad("parasal"), paste0(ek("parasal"), ". Scenario valuation: needs-based full-coverage dental scenario and replacement value of excess informal care, 2026 prices."), c(t2_not_sayi, t2_not_para))
+  # v1.1 (K104): Table 3 = ulusal sayılar ve temel senaryo (tam erişim; PSA ortalamaları dipnotta, senaryo aralığı sütunda). Erişim düzeyleri ve PSA aralıklarıyla
+  # tam tablo Supplementary'de (ek("parasal")); tornado ve PSA figürleri Supplementary'de. Yeni hesap yok.
+  t2_yaz(t2_tum, ek_ad("parasal"), paste0(ek("parasal"), ". Severe chewing difficulty without a dental visit in the past 12 months and excess informal care: national counts and scenario valuation by level of access, with probabilistic sensitivity analysis, adults aged 65 years and older, 2026 prices."),
+         c(t2_not_sayi, t2_not_para))
+  t3 <- list()
+  alt_baslik <- NA_character_
+  for (i in seq_len(nrow(t2_tum))) {
+    r <- t2_tum[i]
+    if (i <= t2_sayi_son) {
+      t3[[length(t3) + 1L]] <- r[, .(q, e, ci, sen, b1000, ppp)]
+    } else if (substr(r$q, 2, 3) == ". " && substr(r$q, 1, 1) %chin% c("B", "C")) {
+      t3[[length(t3) + 1L]] <- r[, .(q = sub("one round of care, TRY billion", "one round of care at full access, TRY billion", q, fixed = TRUE), e, ci, sen, b1000, ppp)]
+    } else if (r$e == "") {
+      alt_baslik <- r$q
+    } else if (grepl("% access$", r$q)) {
+      if (r$q == "100% access") t3[[length(t3) + 1L]] <- r[, .(q = alt_baslik, e, ci, sen, b1000, ppp)]
+    } else {
+      t3[[length(t3) + 1L]] <- r[, .(q, e, ci, sen, b1000, ppp)]
+    }
   }
+  t3 <- rbindlist(t3)
+  if (t3[grepl("^Total amount|^Amount paid", q), .N] != 2L) stop("v1.1: Table 3'te tam erişim satırları bulunamadı")
+  psa_metin <- function(km) paste0(sb(psa_ozet[kalem == km, ortalama] / 1e9, ond(psa_ozet[kalem == km, ortalama] / 1e9)), " (",
+                                   sb_aralik(psa_ozet[kalem == km, alt] / 1e9, psa_ozet[kalem == km, ust] / 1e9, ond(psa_ozet[kalem == km, ortalama] / 1e9)), ")")
+  t3_not <- c(paste0(t2_not_sayi, " Excess informal care and its valuation are based on the Model 2 ATT (adjusted risk difference among older adults with severe chewing difficulty; ", ek("tmle"), ")."),  # v1.1
+              paste0("Lower–upper scenarios: each parameter at the end of its range that lowers or raises the amount (defined after the main results were seen); the ranges are driven mainly by the denture share, the number of jaws and weekly care hours, scenario assumptions without external measurement (class C; ", ek("parametreler"), "). ",
+                     "Probabilistic sensitivity analysis (PSA; ", sb(K_psa), " draws), mean (95% uncertainty interval), TRY billion: dental total ", psa_metin("dis_toplam"), "; amount paid by SGK ", psa_metin("dis_sgk"),
+                     "; informal care ", psa_metin("bakim"), " (", ek("parasal"), ", ", ek_fig("tornado", "psa"), ")."),
+              paste0(t2_not_para[2], " Amounts scale linearly with access; 25% and 50% access are shown in ", ek("parasal"), "."))
+  t3_sutun <- c("Quantity", "Estimate", "95% CI (bootstrap)", "Lower–upper scenarios", "Per 1,000 older adults (counts); per older adult, TRY (amounts)", "International dollars (PPP), million")
+  gs3 <- which(substr(t3$q, 2, 3) == ". " & substr(t3$q, 1, 1) %chin% c("A", "B", "C"))
+  tablo_cikar(setnames(copy(t3), t3_sutun), "Table3", "Table 3. Severe chewing difficulty without a dental visit in the past 12 months and excess informal care: national counts and base-case scenario valuation, adults aged 65 years and older, 2026 prices.",
+              notlar = t3_not, grup_satir = gs3, girinti = setdiff(seq_len(nrow(t3)), gs3), yatay = TRUE, genislik = c(3.0, 0.95, 1.35, 1.25, 1.45, 1.2))
   par_en <- c(dis_muayene_tl = "Dental examination (SUT 401010)", dis_muayene_katilim_tl = "Examination co-payment paid by the patient", panoramik_tl = "Panoramic radiograph (SUT 401080)",
               panoramik_pay = "Share of persons with a panoramic radiograph", protez_cene_tl = "Acrylic complete or partial removable denture, one jaw (SUT 404010, 404020)",
               protez_pay = "Share of persons needing new removable dentures", protez_cene_sayisi = "Mean number of jaws per denture recipient", protez_katilim_orani = "Denture co-payment rate",
@@ -1552,7 +1645,11 @@ if (parasal_hazir) {
   birim_en <- c(TRY = "TRY", oran = "proportion", "çene" = "jaws", "saat/hafta" = "hours/week", "TRY/saat" = "TRY/hour", hafta = "weeks", "TRY per international $" = "TRY per international $")
   dag_en <- function(r) if (r$psa_dagilim == "ucgen") paste0("Triangular (", r$psa_min, ", ", r$psa_mod, ", ", r$psa_max, ")") else if (r$psa_dagilim == "senaryo") "Scenario rows (PSA at 1.00)" else "Fixed at base value"
   par_ham <- fread(senaryo_yol, encoding = "UTF-8", colClasses = "character")
-  bas_d <- function(x) if (is.na(x) || !nzchar(x)) "" else sub("^-", eksi, x)
+  bas_d <- function(x) {  # APA 7 (v1.1, K98): sayısal girdiler binlik virgülle, ondalık basamak sayısı korunarak
+    if (is.na(x) || !nzchar(x)) return("")
+    if (grepl("^-?[0-9]+([.][0-9]+)?$", x)) return(sb(as.numeric(x), if (grepl(".", x, fixed = TRUE)) nchar(sub("^[^.]*[.]", "", x)) else 0L))
+    sub("^-", eksi, x)
+  }
   s6 <- rbindlist(lapply(seq_len(nrow(par_ham)), function(i) {
     r <- par_ham[i]
     data.table(Parameter = par_en[[r$kod]], Unit = if (r$kod == "tufe_2026_2025") "ratio" else unname(birim_en[r$birim]), Low = bas_d(r$alt), Base = bas_d(r$temel), High = bas_d(r$ust), PSA = dag_en(r), Class = r$sinif,
@@ -1599,10 +1696,11 @@ if (parasal_hazir) {
                                 genislik = c(2.2, 1.6, 1.2))))
 }
 yazilim <- data.table(Software = c("R", "survey", "tmle", "SuperLearner", "glmnet", "gam", "earth", "ranger", "xgboost", "nnls", "grf", "EValue", "WeightedROC", "data.table", "flextable", "officer", "openxlsx", "arrow"),
-                      Role = c("Statistical computing", "Weighted prevalence and logistic comparator (svyciprop, svyglm)", "Targeted maximum likelihood estimation", "Super Learner wrappers and NNLS ensemble weights",
+                      Role = c("Statistical computing", "Weighted prevalence, logistic comparator and design-based Wald tests (svyciprop, svyglm, regTermTest)", "Targeted maximum likelihood estimation", "Super Learner wrappers and NNLS ensemble weights",
                                "Lasso learner", "Generalized additive model learner", "Multivariate adaptive regression splines learner", "Random forest learner", "Gradient-boosted trees learner",
-                               "Non-negative least squares", "Causal forest, calibration test, best linear projection, RATE", "E-values", "Weighted AUC of the propensity score",
+                               "Non-negative least squares", "Causal forest, calibration test, best linear projection, RATE", "E-values", "Weighted AUC (propensity score; added-value models)",
                                "Data management", "Tables", "Word documents", "Spreadsheets", "Parquet files"))
+if (!cf_calistir) yazilim <- yazilim[Software != "grf"]  # v1.1 (K100)
 yazilim[, Version := vapply(Software, function(p) if (p == "R") paste(R.version$major, R.version$minor, sep = ".") else packageDescription(p)$Version, "")]
 py_s <- system2(py, c("-I", shQuote(normalizePath("Codes/python_ortam.py"))), stdout = TRUE)
 py_s <- py_s[grepl("^(Python|matplotlib|numpy|pandas|fonttools|pymupdf|colorspacious) ", py_s)]
@@ -1636,19 +1734,22 @@ say$ulke <- list(N_65 = sum(u$w), N_maruz = sum(u$w * A), N_acik = sum(u$w * u$d
                  A_fazla = tmle_ana$bakim_aile$ATT * sum(u$w * A), A_fazla_alt = quantile(boot_tmle$bakim_aile_ATT * boot_tmle$N_maruz, 0.025, names = FALSE),
                  A_fazla_ust = quantile(boot_tmle$bakim_aile_ATT * boot_tmle$N_maruz, 0.975, names = FALSE),
                  A_fazla_1000 = 1000 * tmle_ana$bakim_aile$ATT * sum(u$w * A) / sum(u$w))
+if (cf_calistir) {
 het_json <- kucuk_grup_gizle(heterojenlik, "n_maruz_olay", c("sonuc", "degistirici"))
 if (!"deger_1000" %chin% names(het_json)) het_json[, `:=`(deger_1000 = NA_real_, deger_1000_alt = NA_real_, deger_1000_ust = NA_real_)]
 say$heterojenlik <- lapply(split(het_json, by = c("sonuc", "degistirici", "duzey")), function(x) as.list(x[, .(n, n_maruz, n_maruz_olay, isaret, maruz_payi, ATE, ATE_se, ATT, ATT_se, fazla_1000, fazla_1000_se, deger_1000, deger_1000_alt, deger_1000_ust)]))
+}
 say$figur1 <- list(a_ciddi_yuzde = lapply(split(fig1a[cig3 == "3"], by = c("grup_deg", "grup")), function(x) as.list(x[, .(n, grup_n, yuzde)])),
                    c_diyet = lapply(split(fig1c, by = c("gosterge", "cig3")), function(x) as.list(x[, .(n, tahmin, alt, ust)])))
 say$sureler <- setNames(as.list(sure_kayit$saniye), sure_kayit$adim)
 say$kosu$bitis <- format(Sys.time(), "%Y-%m-%d %H:%M")
 writeLines(toJSON(say, auto_unbox = TRUE, digits = NA, pretty = TRUE, na = "null"), "Results/sayilar.json", useBytes = TRUE)
 
-paketler <- c(survey = "ağırlıklı yaygınlıklar ve lojistik karşılaştırıcı (svyciprop, svyglm)", tmle = "TMLE hedefleme ve etki fonksiyonu", SuperLearner = "öğrenici sarmalayıcıları ve NNLS ağırlıkları",
+paketler <- c(survey = "ağırlıklı yaygınlıklar, lojistik karşılaştırıcı ve tasarım tabanlı Wald testleri (svyciprop, svyglm, regTermTest)", tmle = "TMLE hedefleme ve etki fonksiyonu", SuperLearner = "öğrenici sarmalayıcıları ve NNLS ağırlıkları",
               glmnet = "Lasso öğrenicisi", gam = "GAM öğrenicisi", earth = "MARS öğrenicisi", ranger = "rastgele orman öğrenicisi", xgboost = "gradyan artırma öğrenicisi", grf = "causal forest, RATE, kalibrasyon, doğrusal izdüşüm",
-              EValue = "E-değeri", WeightedROC = "ağırlıklı AUC (eğilim skoru tanısı)", nnls = "NNLS (SuperLearner üzerinden)",
+              EValue = "E-değeri", WeightedROC = "ağırlıklı AUC (eğilim skoru tanısı; ek ayırt edicilik)", nnls = "NNLS (SuperLearner üzerinden)",
               data.table = "veri işleme (yardımcı)", arrow = "parquet (yardımcı)", flextable = "tablolar (yardımcı)", officer = "docx (yardımcı)", openxlsx = "xlsx (yardımcı)", jsonlite = "sayilar.json (yardımcı)", digest = "önbellek anahtarları (yardımcı)")
+if (!cf_calistir) paketler <- paketler[names(paketler) != "grf"]  # v1.1 (K100)
 atif <- c("R paket atıfları (citation() çıktıları). Rol: analizde doğrudan rol oynayan paketler önce, yardımcı paketler sonra.", "",
           paste0("R: ", paste(format(citation(), style = "text"), collapse = " ")), "")
 for (p in names(paketler)) atif <- c(atif, paste0("[", p, " ", as.character(packageVersion(p)), "] Rol: ", paketler[[p]]), paste(format(citation(p), style = "text"), collapse = "\n"), "")

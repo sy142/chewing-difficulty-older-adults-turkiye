@@ -12,6 +12,25 @@ ek <- function(k) {
   r
 }
 ek_ad <- function(k) paste0(gsub(" ", "", ek(k), fixed = TRUE), "_", k)
+# v1.1 (K137): tablo notlarında ek figür atıfı "Fig. S1", birden çoğu "Figs. S4 and S5" (dosya adları "Figure Sn" kalır)
+ek_fig <- function(...) {
+  n <- vapply(c(...), ek, "")
+  if (!all(startsWith(n, "Figure S"))) stop("ek_fig yalnız ek figürler için: ", paste(n, collapse = ", "))
+  s <- sub("^Figure ", "", n)
+  if (length(s) == 1L) paste0("Fig. ", s) else paste0("Figs. ", paste(s[-length(s)], collapse = ", "), " and ", s[length(s)])
+}
+# v1.1 (K135): Table S5 analiz harfleri boşluksuz (I harfi yoktu); eski harf → görüntü harfi ek_numaralari.csv'nin harf_eslemesi sütunundan.
+# Yalnız görüntü: duyarlilik.csv'deki kod/analiz metinleri ve sayilar.json aynı kalır
+duy_harf_tab <- local({
+  h <- ek_tab$harf_eslemesi[ek_tab$oge_kimligi == "duyarlilik"]
+  if (length(h) != 1L || is.na(h) || !nzchar(h)) stop("Codes/ek_numaralari.csv: duyarlilik satırında harf_eslemesi yok")
+  p <- do.call(rbind, strsplit(strsplit(h, ";", fixed = TRUE)[[1]], "=", fixed = TRUE))
+  stats::setNames(p[, 2], p[, 1])
+})
+duy_harf <- function(eski) {
+  if (!all(eski %in% c(LETTERS[1:8], names(duy_harf_tab)))) stop("duy_harf: bilinmeyen analiz harfi ", paste(eski, collapse = ", "))
+  ifelse(eski %in% names(duy_harf_tab), duy_harf_tab[eski], eski)
+}
 eski_ek_temizle <- function(ad, klasor) {
   if (!grepl("^TableS[0-9]+_", ad)) return(invisible(NULL))
   kimlik <- sub("^TableS[0-9]+_", "", ad)
@@ -22,9 +41,9 @@ eski_ek_temizle <- function(ad, klasor) {
 }
 yazi_tipi_t <- "Times New Roman"
 word_sablon <- file.path("R_Data ve Python Data", "word_bos.docx")
-simge_re <- "(_|\\^)\\{([^}]*)\\}"
+simge_re <- "(_|\\^|\\*)\\{([^}]*)\\}"  # v1.1: *{...} italik
 duz <- function(x) gsub(simge_re, "\\2", x)
-duz_csv <- function(x) gsub("\\^\\{([^}]*)\\}", "\\1", gsub("_\\{([^}]*)\\}", "\\1", x))
+duz_csv <- function(x) gsub("\\*\\{([^}]*)\\}", "\\1", gsub("\\^\\{([^}]*)\\}", "\\1", gsub("_\\{([^}]*)\\}", "\\1", x)))
 parcala <- function(s) {
   m <- gregexpr(simge_re, s, perl = TRUE)[[1]]
   bas <- c(1, m + attr(m, "match.length"))
@@ -33,7 +52,7 @@ parcala <- function(s) {
     if (m[k] > bas[k]) out[[length(out) + 1]] <- as_chunk(substr(s, bas[k], m[k] - 1))
     tok <- substr(s, m[k], m[k] + attr(m, "match.length")[k] - 1)
     ic <- sub(simge_re, "\\2", tok)
-    out[[length(out) + 1]] <- if (substr(tok, 1, 1) == "_") as_sub(ic) else as_sup(ic)
+    out[[length(out) + 1]] <- switch(substr(tok, 1, 1), "_" = as_sub(ic), "^" = as_sup(ic), "*" = as_i(ic))
   }
   if (bas[length(bas)] <= nchar(s)) out[[length(out) + 1]] <- as_chunk(substr(s, bas[length(bas)], nchar(s)))
   out

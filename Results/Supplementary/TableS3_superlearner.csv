@@ -1,0 +1,33 @@
+﻿Model,Mean,GLM,"GLM, interactions",Lasso,GAM,MARS,Random forest,XGBoost
+Model 1: sociodemographic factors,"","","","","","","",""
+Propensity score (severe chewing difficulty),0.07,0.00,0.00,0.65,0.27,0.00,0.00,0.00
+Outcome: Weekly informal care,0.00,0.00,0.00,0.62,0.08,0.00,0.29,0.00
+"Outcome: Unmet need, personal carea",0.02,0.00,0.13,0.85,0.00,0.00,0.00,0.00
+"Outcome: Unmet need, household activities",0.01,0.00,0.00,0.95,0.00,0.00,0.04,0.00
+"Outcome: Unmet need, personal care (including feeding)b",0.02,0.00,0.14,0.84,0.00,0.00,0.00,0.00
+"Outcome: Dental visit, past 12 months",0.07,0.00,0.00,0.26,0.00,0.49,0.18,0.00
+"Outcome: GP or specialist, past 4 weeks",0.00,0.00,0.04,0.46,0.00,0.33,0.17,0.00
+"Outcome: Rehabilitation, past 12 months",0.33,0.33,0.00,0.00,0.00,0.28,0.06,0.00
+Outcome: Fruit daily,0.03,0.04,0.11,0.00,0.29,0.25,0.28,0.01
+Outcome: Vegetables or salad daily,0.10,0.00,0.09,0.00,0.59,0.00,0.22,0.00
+Outcome: Neither fruit nor vegetables daily,0.06,0.28,0.00,0.00,0.30,0.00,0.36,0.00
+Outcome: Red meat ≥4 times/week,0.17,0.00,0.15,0.00,0.41,0.27,0.00,0.00
+Outcome: Body mass index <22 kg/m2a,0.20,0.00,0.00,0.35,0.45,0.00,0.00,0.00
+Outcome: Low well-being (WHO-5 ≤50),0.01,0.20,0.00,0.75,0.00,0.00,0.05,0.00
+Model 2: Model 1 + health status,"","","","","","","",""
+Propensity score (severe chewing difficulty),0.01,0.00,0.01,0.86,0.01,0.00,0.10,0.00
+Outcome: Weekly informal care,0.03,0.00,0.13,0.00,0.52,0.11,0.01,0.20
+"Outcome: Unmet need, personal carea",0.00,0.00,0.00,0.82,0.18,0.00,0.00,0.00
+"Outcome: Unmet need, household activities",0.02,0.00,0.16,0.44,0.30,0.00,0.00,0.08
+"Outcome: Unmet need, personal care (including feeding)b",0.02,0.00,0.03,0.68,0.28,0.00,0.00,0.00
+"Outcome: Dental visit, past 12 months",0.00,0.00,0.00,0.77,0.00,0.11,0.12,0.00
+"Outcome: GP or specialist, past 4 weeks",0.09,0.00,0.17,0.11,0.08,0.30,0.17,0.09
+"Outcome: Rehabilitation, past 12 months",0.15,0.05,0.05,0.65,0.08,0.02,0.00,0.00
+Outcome: Fruit daily,0.02,0.00,0.00,0.00,0.46,0.00,0.23,0.29
+Outcome: Vegetables or salad daily,0.08,0.00,0.00,0.00,0.55,0.00,0.37,0.00
+Outcome: Neither fruit nor vegetables daily,0.04,0.41,0.00,0.00,0.10,0.04,0.41,0.00
+Outcome: Red meat ≥4 times/week,0.14,0.00,0.07,0.00,0.48,0.19,0.12,0.00
+Outcome: Body mass index <22 kg/m2a,0.21,0.00,0.00,0.29,0.34,0.17,0.00,0.00
+Outcome: Low well-being (WHO-5 ≤50),0.02,0.10,0.11,0.20,0.58,0.00,0.00,0.00
+"Weights from non-negative least squares on 10-fold cross-validated (household-level folds) predictions, weighted with normalized person weights. Propensity scores were truncated at 0.025 and 0.975; estimated scores below 0.025: Model 1, 0 of 564 exposed and 0 of 2,731 unexposed older adults; Model 2, fewer than 20 and 82 (Fig. S1)."
+"GLM, logistic regression with a natural spline for age; GLM, interactions, all pairwise interactions among the 10 covariates most correlated with the outcome; Lasso, L1-penalized logistic regression; GAM, generalized additive model; MARS, multivariate adaptive regression splines (unweighted); XGBoost, gradient-boosted trees. a,bSee the notes to Table S4."

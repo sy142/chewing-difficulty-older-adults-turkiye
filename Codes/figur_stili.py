@@ -24,6 +24,12 @@ YAZI = 7.5
 YAZI_KUCUK = 7.0
 YAZI_PANEL = 9.0
 EN_KUCUK_YAZI = 7.0
+# v1.1 (K138): hedef görsel genişlikleri 90, 140 ve 190 mm (tek sütun, 1,5 sütun, tam genişlik). Figürler 160 ve 174 mm genişlikte tasarlandı (en küçük yazı 7 pt);
+# PNG ve TIFF tasarım değişmeden en küçük uygun hedef genişliğe (190 mm) ölçeklenir, dpi etiketi 600 kalır. Yazı ve çizgiler
+# aynı oranda büyür; PDF vektör olduğu için tasarım boyutunda kalır. Ölçüler Results/denetim/figur_olcu_denetimi.csv'ye yazılır.
+HEDEF_GEN_MM = (90.0, 140.0, 190.0)
+RASTER_DPI = 600
+OLCULER = []
 CIZGI = 0.8
 CIZGI_INCE = 0.5
 
@@ -54,6 +60,9 @@ ADAYLAR = {
         "ciddi": "#993404", "ciddi_degil": "#BBBBBB",
         "dis": "#004488", "dis_acik_ton": "#6699CC", "bakim": "#CC6677", "bakim_acik_ton": "#EE99AA",
         "kestirici": "#1E2124",
+        # v1.1 (K105): yol renkleri; bakım ve hizmet yolu mevcut bakım/diş renkleri. Beslenme (zeytin) ve iyi oluş (menekşe) renk körlüğü
+        # simülasyonunda beş yol/çiğneme rengiyle en küçük ΔE'yi en büyük yapan orta açıklıktaki çift (bütün çiftler ≥ 18,5; Rapor K105)
+        "beslenme": "#899603", "iyilik": "#7A6EC2", "saglik": "#555A60",
     },
 }
 SECILEN = os.environ.get("FIGUR_ADAY", "C")
@@ -75,6 +84,17 @@ RENK_KESTIRICI = S["kestirici"]
 RENK_ESITLIK = {"cig_ciddi": RENK_CIDDI, "dis12": RENK_DIS, "dis_acik": RENK_DIS_ACIK}
 CIZGI_ESITLIK = {"cig_ciddi": "-", "dis12": (0, (4, 1.6)), "dis_acik": (0, (1, 1.2))}
 ISARET_BLOK = {"diet": "o", "care": "s", "services": "D", "wellbeing": "^"}
+RENK_BESLENME = S.get("beslenme", "#899603")
+RENK_IYILIK = S.get("iyilik", "#7A6EC2")
+RENK_SAGLIK = S.get("saglik", IKINCIL)
+RENK_YOL = {"care": RENK_BAKIM, "services": RENK_DIS, "diet": RENK_BESLENME, "wellbeing": RENK_IYILIK}
+
+
+def ton(renk, oran):
+    """Rengi beyazla karıştırır (oran = rengin payı)."""
+    from matplotlib.colors import to_rgb
+    r = to_rgb(renk)
+    return tuple(oran * c + (1 - oran) * 1.0 for c in r)
 
 EKSI = "−"
 ENDASH = "–"
@@ -158,7 +178,7 @@ def sayi(x, d=0):
         r = 0.0
     s = f"{abs(r):.{d}f}"
     tam, _, kes = s.partition(".")
-    if len(tam) >= 5:
+    if len(tam) >= 4:  # APA 7: dört basamakta da binlik virgül (v1.1, K98)
         tam = f"{int(tam):,}"
     metin = tam + ("." + kes if kes else "")
     return (EKSI if r < 0 else "") + metin
@@ -214,9 +234,11 @@ def yazi_denetle(fig):
                     if id(lbl) not in cizilen:
                         cizilmeyen.add(id(lbl))
     kutular = []
+    boyutlar = []
     for t in fig.findobj(matplotlib.text.Text):
         if not t.get_visible() or not t.get_text().strip() or id(t) in cizilmeyen:
             continue
+        boyutlar.append(t.get_fontsize())
         if t.get_fontsize() < EN_KUCUK_YAZI - 1e-6:
             sorunlar.append(f"küçük yazı {t.get_fontsize()} pt: {t.get_text()[:40]}")
         bb = t.get_window_extent(rend)
@@ -244,18 +266,48 @@ def yazi_denetle(fig):
                             sorunlar.append(f"lejant eksen etiketinin üstünde: '{lbl.get_text()}'")
     if sorunlar and os.environ.get("FIGUR_DENETIM", "1") == "1":
         raise RuntimeError("; ".join(sorunlar))
+    fig._en_kucuk_yazi = min(boyutlar) if boyutlar else None
     return sorunlar
 
 
+def raster_olcu(fig):
+    """v1.1 (K138): tasarım genişliği (mm), en küçük uygun hedef genişlik (mm) ve piksel genişliğini hedef × 600 dpi yapan kayıt dpi'si."""
+    tasarim_mm = fig.get_figwidth() * 25.4
+    uygun = [g for g in HEDEF_GEN_MM if g >= tasarim_mm - 0.05]
+    if not uygun:
+        raise RuntimeError(f"figür genişliği {tasarim_mm:.1f} mm, en büyük hedef genişlikten (190 mm) fazla")
+    hedef_px = round(uygun[0] / 25.4 * RASTER_DPI)
+    return tasarim_mm, uygun[0], (hedef_px + 0.5) / fig.get_figwidth()
+
+
 def kaydet(fig, ad, klasor):
+    import io
+    from PIL import Image
     klasor = Path(klasor)
     klasor.mkdir(parents=True, exist_ok=True)
     yazi_denetle(fig)
+    tasarim_mm, _, dpi_kayit = raster_olcu(fig)
+    en_kucuk = fig._en_kucuk_yazi
     png = klasor / f"{ad}.png"
     pdf = klasor / f"{ad}.pdf"
     tif = klasor / f"{ad}.tiff"
-    fig.savefig(png, dpi=600, metadata={"Software": None})
+    fig.savefig(png, dpi=dpi_kayit, metadata={"Software": None}, pil_kwargs={"dpi": (RASTER_DPI, RASTER_DPI)})
     fig.savefig(pdf, metadata={"Creator": None, "Producer": None, "CreationDate": None})
-    fig.savefig(tif, dpi=600, pil_kwargs={"compression": "tiff_lzw"})
+    fig.savefig(tif, dpi=dpi_kayit, pil_kwargs={"compression": "tiff_lzw", "dpi": (RASTER_DPI, RASTER_DPI)})
     plt.close(fig)
-    return {str(p): None for p in (png, pdf, tif)}
+    # TIFF saydamlık kanalı olmadan (RGB): zemin opak beyaz, görünüm aynı
+    im = Image.open(io.BytesIO(tif.read_bytes()))
+    if im.mode == "RGBA":
+        if im.getchannel("A").getextrema() != (255, 255):
+            raise RuntimeError(f"{tif.name}: saydam piksel var, RGB'ye çevrilemez")
+        im.convert("RGB").save(tif, compression="tiff_lzw", dpi=(RASTER_DPI, RASTER_DPI))
+    sonuc = {str(p): None for p in (png, pdf, tif)}
+    for p in (png, tif):
+        with Image.open(p) as im:
+            gx, gy = im.size
+            dpi = float(im.info["dpi"][0])
+            OLCULER.append({"dosya": str(p), "tasarim_genislik_mm": round(tasarim_mm, 1), "genislik_px": gx, "yukseklik_px": gy, "dpi": round(dpi, 1),
+                            "genislik_mm": round(gx / dpi * 25.4, 1), "yukseklik_mm": round(gy / dpi * 25.4, 1),
+                            "sikistirma": im.info.get("compression", "png (kayıpsız)"), "renk_modu": im.mode,
+                            "en_kucuk_yazi_tasarim_pt": en_kucuk, "en_kucuk_yazi_nihai_pt": round(en_kucuk * (gx / dpi * 25.4) / tasarim_mm, 2)})
+    return sonuc

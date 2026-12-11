@@ -1,0 +1,26 @@
+﻿Software,Version,Role
+R,4.6.1,Statistical computing
+survey,4.5,"Weighted prevalence, logistic comparator and design-based Wald tests (svyciprop, svyglm, regTermTest)"
+tmle,2.1.1,Targeted maximum likelihood estimation
+SuperLearner,2.0-42,Super Learner wrappers and NNLS ensemble weights
+glmnet,5.0,Lasso learner
+gam,1.22-7,Generalized additive model learner
+earth,5.3.5,Multivariate adaptive regression splines learner
+ranger,0.18.0,Random forest learner
+xgboost,3.2.1.1,Gradient-boosted trees learner
+nnls,1.6,Non-negative least squares
+EValue,4.1.4,E-values
+WeightedROC,2026.8.27,Weighted AUC (propensity score; added-value models)
+data.table,1.18.4,Data management
+flextable,0.10.0,Tables
+officer,0.7.6,Word documents
+openxlsx,4.2.8.1,Spreadsheets
+arrow,25.0.0,Parquet files
+Python,3.13.7,Figures
+matplotlib,3.10.5,Figures
+numpy,2.2.1,Figures
+pandas,2.2.3,Figures
+fonttools,4.59.2,Font instances
+pymupdf,1.28.2,Questionnaire text extraction; font checks
+colorspacious,1.1.2,Color-vision-deficiency simulation
+"Package citations were compiled from the package metadata for the reference list."

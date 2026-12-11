@@ -1,15 +1,17 @@
-oge_kimligi,mevcut_no,nihai_no
-degiskenler,Table S1,Table S1
-eksik_veri,Table S2,Table S2
-superlearner,Table S3,Table S3
-parametreler,Table S4,Table S4
-esitlik,Table S5,Table S5
-tmle,Table S6,Table S7
-dis_grubu,Table S7,Table S8
-causal_forest,Table S8,Table S9
-duyarlilik,Table S9,Table S6
-yazilim,Table S10,Table S10
-parasal,Table S11,Table S11
-pozitiflik,Figure S1,Figure S1
-tornado,Figure S2,Figure S2
-psa,Figure S3,Figure S3
+oge_kimligi,r0_no,nihai_no,harf_eslemesi
+degiskenler,Table S1,Table S1,
+eksik_veri,Table S2,Table S2,
+superlearner,Table S3,Table S3,
+pozitiflik,Figure S1,Figure S1,
+tmle,Table S7,Table S4,
+duyarlilik,Table S6,Table S5,J=I;K=J;L=K;M=L;N=M
+tuketim,Figure 1c,Figure S2,
+ek_deger,,Table S6,
+roc,,Figure S3,
+esitlik,Table S5,Table S7,
+dis_grubu,Table S8,Table S8,
+parametreler,Table S4,Table S9,
+parasal,Table 2,Table S10,
+tornado,Figure S2,Figure S4,
+psa,Figure S3,Figure S5,
+yazilim,Table S10,Table S11,

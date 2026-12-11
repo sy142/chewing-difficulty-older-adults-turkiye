@@ -9,7 +9,7 @@ from openpyxl import load_workbook
 from openpyxl.cell.rich_text import CellRichText, TextBlock
 from openpyxl.cell.text import InlineFont
 
-KALIP = re.compile(r"(_|\^)\{([^}]*)\}")
+KALIP = re.compile(r"(_|\^|\*)\{([^}]*)\}")  # v1.1: *{...} italik
 ILISKI = re.compile(r"<Relationship\b[^>]*/>")
 BASLIK = re.compile(r"^(Table S?\d+[a-z]?\.)(.*)$", re.S)
 
@@ -37,8 +37,8 @@ def temiz_paket(dosya):
     return cikis
 
 
-def yazi(font, dikey=None, kalin=None):
-    return InlineFont(rFont=font.name, sz=font.sz, b=font.b if kalin is None else kalin, i=font.i, vertAlign=dikey)
+def yazi(font, dikey=None, kalin=None, italik=None):
+    return InlineFont(rFont=font.name, sz=font.sz, b=font.b if kalin is None else kalin, i=font.i if italik is None else italik, vertAlign=dikey)
 
 
 def parcala(metin, font, kalin=None):
@@ -47,7 +47,10 @@ def parcala(metin, font, kalin=None):
     for m in KALIP.finditer(metin):
         if m.start() > son:
             parcalar.append(TextBlock(yazi(font, kalin=kalin), metin[son:m.start()]))
-        parcalar.append(TextBlock(yazi(font, "subscript" if m.group(1) == "_" else "superscript", kalin), m.group(2)))
+        if m.group(1) == "*":
+            parcalar.append(TextBlock(yazi(font, kalin=kalin, italik=True), m.group(2)))
+        else:
+            parcalar.append(TextBlock(yazi(font, "subscript" if m.group(1) == "_" else "superscript", kalin), m.group(2)))
         son = m.end()
     if son < len(metin):
         parcalar.append(TextBlock(yazi(font, kalin=kalin), metin[son:]))

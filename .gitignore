@@ -7,3 +7,6 @@ Results/denetim/
 Results/log/
 *.docx
 __pycache__/
+*.tiff
+Figures/figur_altyazilari.md
+Figures/tasarim_adaylari/

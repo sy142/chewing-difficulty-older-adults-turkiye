@@ -1,0 +1,26 @@
+﻿Measure,Weekly informal care,Unmet need for help with personal care
+Four-level model (B1b: B0 + four levels of chewing difficulty),"",""
+AUC,0.788 (0.765–0.809),0.878 (0.859–0.896)
+"Difference in AUC, B1b − B0",0.0065 (0.0004–0.0126),0.0073 (0.0009–0.0143)
+Brier score,0.107 (0.099–0.117),0.069 (0.062–0.076)
+"Difference in Brier score, B1b − B0",−0.0006 (−0.0018 to 0.0006),−0.0024 (−0.0042 to −0.0009)
+Calibration intercept,0.00 (−0.14 to 0.13),0.00 (−0.15 to 0.14)
+Calibration slope,0.95 (0.85–1.07),0.95 (0.85–1.06)
+"Odds ratio, some difficulty vs no difficulty",1.35 (0.98–1.86),1.76 (1.18–2.61)
+"Odds ratio, a lot of difficulty vs no difficulty",2.09 (1.50–2.90),3.33 (2.21–5.02)
+"Odds ratio, cannot do at all vs no difficulty",2.21 (1.31–3.74),4.67 (2.65–8.22)
+"Design-based Wald test, 3 df",p < 0.001,p < 0.001
+Scaled Brier score (1 − Brier score / Brier score of the weighted prevalence),"",""
+Base model (B0),0.137 (0.107–0.166),0.232 (0.186–0.272)
+Extended model (B1),0.146 (0.112–0.175),0.255 (0.206–0.299)
+"Difference, B1 − B0",0.009 (−0.001 to 0.017),0.022 (0.005–0.039)
+Calibration of the base model (B0),"",""
+Calibration intercept,0.00 (−0.13 to 0.13),0.00 (−0.14 to 0.15)
+Calibration slope,0.96 (0.86–1.08),0.96 (0.85–1.07)
+"Outcome events captured in the top fifth of predicted risk, weighted %","",""
+Base model (B0),49.6 (45.0–54.0),68.4 (63.3–73.1)
+Extended model (B1),51.4 (47.0–55.9),69.9 (65.2–75.0)
+"Difference, B1 − B0, percentage points",1.9 (−0.8 to 5.0),1.5 (−1.3 to 5.2)
+"Base model (B0): weighted logistic regression with age (natural spline, 3 df), sex, number of conditions reported for the past 12 months and self-reported locomotor, cognitive, psychological and sensory limitations; difficulties with activities of daily living were not included because they define the need for care. AUC, Brier score and calibration use out-of-fold predictions from 10-fold cross-validation with household-level folds (the folds of the TMLE analysis) and person weights. Extended model (B1): B0 + severe chewing difficulty. 95% CI from 1,000 household bootstrap replicates, conditional on the fitted models (out-of-fold predictions held fixed; refitting variability not included); both models were evaluated in the same replicates (paired differences). Brier score, weighted mean squared difference between outcome and predicted probability (lower is better); a calibration intercept of 0 and slope of 1 indicate agreement between predicted and observed risks."
+"Scaled Brier score: 1 minus the Brier score divided by the Brier score of a model predicting the weighted prevalence for everyone. Top fifth of predicted risk: older adults at or above the weighted 80th percentile of the predicted probability of each model; the share of outcome events captured there is not a reclassification measure, and net reclassification indices were not calculated. Odds ratios and Wald test from a design-based logistic regression on the full sample (households as clusters)."
+"Unmet need for help with personal care: current definition, excluding difficulty feeding oneself. The added-value analysis was added after the main results were seen."

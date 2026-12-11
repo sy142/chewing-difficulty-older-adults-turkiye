@@ -34,13 +34,13 @@
   },
   "sonuclar": {
     "bakim_aile": {
-      "etiket": "Informal (unpaid) care received at least weekly",
-      "kisa": "Informal care at least weekly",
+      "etiket": "Weekly informal care",
+      "kisa": "Weekly informal care",
       "blok": "care"
     },
     "karsilanmamis_adl": {
-      "etiket": "Unmet need for help with personal care",
-      "kisa": "Unmet need, personal care",
+      "etiket": "Unmet need for help with personal care, including difficulty feeding oneself",
+      "kisa": "Unmet need, personal care (including feeding)",
       "blok": "care"
     },
     "karsilanmamis_iadl": {
@@ -104,15 +104,15 @@
       "blok": "diet"
     },
     "karsilanmamis_adl_b": {
-      "etiket": "Unmet need for help with personal care, excluding feeding",
-      "kisa": "Unmet need, personal care (excluding feeding)",
+      "etiket": "Unmet need for help with personal care",
+      "kisa": "Unmet need, personal care",
       "blok": "care"
     }
   },
   "bloklar": {
-    "diet": "Diet",
-    "care": "Care and unmet needs",
-    "services": "Health services",
+    "care": "Care",
+    "services": "Services",
+    "diet": "Nutrition",
     "wellbeing": "Well-being"
   },
   "esitlik": {
@@ -166,12 +166,12 @@
     "yuzde_dagilim": "Weighted percentage of older adults",
     "yuzde": "Weighted percentage (95% CI)",
     "kumulatif_nufus": "Cumulative % of older adults,\nranked by equivalized income",
-    "kumulatif_sonuc": "Cumulative % of outcome",
+    "kumulatif_sonuc": "Cumulative % of severe\nchewing difficulty",
     "esitlik_cizgisi": "Line of equality",
     "risk_farki": "Adjusted risk difference, percentage points (95% CI)",
     "toc_x": "Older adults prioritized, %",
     "toc_y": "TOC(q), percentage points",
-    "fazla_1000": "Excess recipients of informal care\nper 1000 older adults (95% CI)",
+    "fazla_1000": "Excess recipients of informal care\nper 1,000 older adults (95% CI)",
     "deger_1000": "Annual value,\nTRY per older adult\n(95% UI)",
     "gelir_besdebir": "Equivalized household income quintile",
     "yas_cinsiyet": "Age group and sex",
@@ -182,7 +182,9 @@
     "psa_x": "Annual amount,\nTRY billion (2026 prices)",
     "tornado_x_dis": "Amount for one round of care, TRY billion (2026 prices)",
     "psa_x_dis": "Amount for one round of care,\nTRY billion (2026 prices)",
-    "yogunluk_ayna": "Weighted density"
+    "yogunluk_ayna": "Weighted density",
+    "fpr": "1 − specificity",
+    "tpr": "Sensitivity"
   },
   "lejant": {
     "tmle": "TMLE",
@@ -195,10 +197,15 @@
     "parametre_ust": "Upper parameter value",
     "psa_temel": "Base case",
     "psa_ortalama": "PSA mean",
-    "psa_ui": "95% uncertainty interval"
+    "psa_ui": "95% uncertainty interval",
+    "model1": "Model 1: sociodemographic factors",
+    "model2": "Model 2: Model 1 + health status",
+    "roc_b0": "Base model (B0)",
+    "roc_b1": "Extended model (B1: B0 + severe chewing difficulty)",
+    "roc_esit": "Chance"
   },
   "toc_etiket": {
-    "bakim_aile": "Informal care at least weekly",
+    "bakim_aile": "Weekly informal care",
     "dis12": "No dental visit, past 12 months\n(all older adults; reversed scale)"
   },
   "para": {
@@ -226,5 +233,48 @@
     "cig_ciddi": "Severe chewing difficulty",
     "dis12": "Dental visit in the past 12 months",
     "dis_acik": "No dental visit in the past 12 months (severe difficulty)"
+  },
+  "dag": {
+    "sosyo_baslik": "Sociodemographic factors",
+    "sosyo_icerik": [
+      "Age",
+      "Sex",
+      "Education",
+      "Income",
+      "Marital status",
+      "Living alone",
+      "Health insurance",
+      "Region"
+    ],
+    "cig_baslik": "Severe chewing difficulty",
+    "cig_alt": "(vitality domain of intrinsic capacity)",
+    "saglik_baslik": "Health status",
+    "saglik_icerik": [
+      "Chronic conditions",
+      "Locomotor, cognitive, sensory and psychological limitations"
+    ],
+    "ortak_ok": "common causes or co-manifestations",
+    "bakim_baslik": "Care pathway",
+    "bakim_icerik": [
+      "Weekly informal care",
+      "Unmet need for help with personal care and household activities"
+    ],
+    "hizmet_baslik": "Service pathway",
+    "hizmet_icerik": [
+      "Dental visit",
+      "General practitioner or specialist contact",
+      "Rehabilitation contact"
+    ],
+    "beslenme_baslik": "Nutrition pathway",
+    "beslenme_icerik": [
+      "Daily fruit, daily vegetables, red meat",
+      "Body mass index <22 kg/m²"
+    ],
+    "iyilik_baslik": "Well-being",
+    "iyilik_icerik": [
+      "Low well-being (WHO-5 ≤50)"
+    ],
+    "model1": "Model 1 · Model 2",
+    "model2": "Model 2"
   }
 }

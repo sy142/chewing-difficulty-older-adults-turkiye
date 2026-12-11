@@ -1,0 +1,4129 @@
+{
+  "kosu": {
+    "baslangic": "2026-12-10 11:03",
+    "bitis": "2026-12-10 11:06"
+  },
+  "dogrulama": {
+    "kapi_sayisi": 39,
+    "kapi_tutan": 39,
+    "analist_sayisi": 9,
+    "analist_tutan": 9
+  },
+  "agirlik": {
+    "en_kucuk": 914.7913967,
+    "medyan": 2709.041552,
+    "en_buyuk": 9179.957246,
+    "toplam": 9432119.4346905,
+    "kish_deff": 1.15802382540768
+  },
+  "eksik": {
+    "gercek_eksik_degisken": "AILE_PRTS_HEK_HIZALMKERE",
+    "en_buyuk_gercek_eksik_yuzde": null,
+    "en_buyuk_gercek_eksik_n_20den_az": true
+  },
+  "hane_bilesimi": {
+    "hane": 2467,
+    "kayit_hhb_farkli": 87,
+    "gelir_hane_ici_farkli": 0
+  },
+  "olcek_hhb": {
+    "hane_kayit_hhb_farkli": 87,
+    "hane_kayit_hhb_eksik": 87,
+    "hane_kayit_hhb_fazla": 0,
+    "kisi_65_bu_hanelerde": 98,
+    "kisi_65_besdebirligi_degisen": 75,
+    "kisi_65_degisen_bu_hanelerde": 49,
+    "kisi_65_bir_alt": null,
+    "kisi_65_bir_ust": null,
+    "kisi_65_iki_ve_fazla": null,
+    "agirlikli_pay_degisen": 0.0242531296069945,
+    "kesimler_kayit": "9207 / 14975 / 19967 / 29634",
+    "kesimler_hhb": "8557 / 14780 / 19967 / 29634"
+  },
+  "turetilmis_eksik": {
+    "cig4": 0,
+    "bakim_aile": 0,
+    "dis12": 0,
+    "meyve_gunluk": 0,
+    "sebze_gunluk": 0,
+    "kirmizi_et_4": 0,
+    "islenmis_et_1": 0,
+    "seker_icecek_4": 0,
+    "bki3": 0,
+    "karsilanmamis_adl": 0,
+    "karsilanmamis_iadl": 0,
+    "who5": 0,
+    "bb_temas4": 0,
+    "rehab12": 0,
+    "egitim4": 0,
+    "gelir5": 0,
+    "kronik4": 0,
+    "kis_hareket": 0,
+    "kis_bilis": 0,
+    "kis_psiko": 0,
+    "kis_duyusal": 0,
+    "sgk": 0,
+    "ibbs1": 0,
+    "istahsiz": 0,
+    "dis_durum": 0,
+    "yas": 0,
+    "kadin": 0,
+    "evli": 0,
+    "yalniz": 0
+  },
+  "evren": {
+    "n": 3295,
+    "hane": 2467,
+    "agirlikli_n": 9432119.4346905,
+    "n_65_74": 2102,
+    "n_75": 1193,
+    "cig3_n": {
+      "yok": 1838,
+      "biraz": 893,
+      "ciddi": 564
+    },
+    "cig4_n": {
+      "duzey1": 1838,
+      "duzey2": 893,
+      "duzey3": 433,
+      "duzey4": 131
+    },
+    "ortalama_yas": 73.2670962401178,
+    "kadin_yuzde": 55.3440990999113
+  },
+  "yayginlik": {
+    "cig4": {
+      "1": {
+        "n": 1838,
+        "yuzde": 56.8468547052473,
+        "alt": 54.8741509463438,
+        "ust": 58.7980717667093
+      },
+      "2": {
+        "n": 893,
+        "yuzde": 26.568601394127,
+        "alt": 24.8866267796633,
+        "ust": 28.3213912946101
+      },
+      "3": {
+        "n": 433,
+        "yuzde": 12.6401872277943,
+        "alt": 11.4636800647092,
+        "ust": 13.9184565790991
+      },
+      "4": {
+        "n": 131,
+        "yuzde": 3.94435667303669,
+        "alt": 3.28058359912469,
+        "ust": 4.73585733026726
+      }
+    },
+    "cig_ciddi": {
+      "n": 564,
+      "yuzde": 16.5845441735933,
+      "alt": 15.2487543392383,
+      "ust": 18.0124794766855
+    },
+    "cig_ciddi_grup": {
+      "yas_grup.1": {
+        "n": 2102,
+        "olay": 244,
+        "yuzde": 10.882489062254,
+        "alt": 9.51681855533484,
+        "ust": 12.4172401807016
+      },
+      "yas_grup.2": {
+        "n": 1193,
+        "olay": 320,
+        "yuzde": 26.3867409808227,
+        "alt": 23.7403134500658,
+        "ust": 29.2151585691998
+      },
+      "kadin.0": {
+        "n": 1525,
+        "olay": 216,
+        "yuzde": 13.7473494587969,
+        "alt": 12.0181314085258,
+        "ust": 15.681029567044
+      },
+      "kadin.1": {
+        "n": 1770,
+        "olay": 348,
+        "yuzde": 18.8738118786523,
+        "alt": 17.0108826675719,
+        "ust": 20.8894042695731
+      },
+      "egitim4.1": {
+        "n": 962,
+        "olay": 269,
+        "yuzde": 26.9260532768469,
+        "alt": 23.9669554654211,
+        "ust": 30.1058364045888
+      },
+      "egitim4.2": {
+        "n": 1544,
+        "olay": 227,
+        "yuzde": 14.548125987199,
+        "alt": 12.7411779586437,
+        "ust": 16.5626934615648
+      },
+      "egitim4.3": {
+        "n": 199,
+        "olay": 25,
+        "yuzde": 11.3610891844597,
+        "alt": 7.58057038956726,
+        "ust": 16.6865845811129
+      },
+      "egitim4.4": {
+        "n": 590,
+        "olay": 43,
+        "yuzde": 7.01345804090276,
+        "alt": 5.10563089201676,
+        "ust": 9.5623474739649
+      },
+      "gelir5.1": {
+        "n": 691,
+        "olay": 194,
+        "yuzde": 26.7083389881519,
+        "alt": 23.2606374241528,
+        "ust": 30.4641943599905
+      },
+      "gelir5.2": {
+        "n": 704,
+        "olay": 104,
+        "yuzde": 14.3589036071733,
+        "alt": 11.7222923758735,
+        "ust": 17.4711806005361
+      },
+      "gelir5.3": {
+        "n": 685,
+        "olay": 113,
+        "yuzde": 16.2651899219788,
+        "alt": 13.4735082275518,
+        "ust": 19.5049114980892
+      },
+      "gelir5.4": {
+        "n": 640,
+        "olay": 78,
+        "yuzde": 12.3053764182156,
+        "alt": 9.81213643484524,
+        "ust": 15.3244954285723
+      },
+      "gelir5.5": {
+        "n": 575,
+        "olay": 75,
+        "yuzde": 13.1185762062329,
+        "alt": 10.3640206545682,
+        "ust": 16.4707135925783
+      }
+    },
+    "cig_herhangi": {
+      "yas_grup": {
+        "1": {
+          "n": 2102,
+          "olay": 749,
+          "yuzde": 34.4343428280911,
+          "alt": 32.1672157522917,
+          "ust": 36.7746299978373,
+          "etiket": "65–74"
+        },
+        "2": {
+          "n": 1193,
+          "olay": 708,
+          "yuzde": 58.141324530282,
+          "alt": 54.9795319451213,
+          "ust": 61.2376187801134,
+          "etiket": "≥75"
+        }
+      }
+    },
+    "bakim_profesyonel": {
+      "cig_ciddi": {
+        "0": {
+          "n": 2731,
+          "olay": 46,
+          "yuzde": 1.70128974896905,
+          "alt": 1.22353626930353,
+          "ust": 2.36113213823863
+        },
+        "1": {
+          "n": 564,
+          "olay": 48,
+          "yuzde": 8.96890851971917,
+          "alt": 6.65498671701379,
+          "ust": 11.9840836639386
+        }
+      }
+    },
+    "bakim_aile_aile_uyesi": {
+      "cig_ciddi": {
+        "1": {
+          "n": 168,
+          "olay": null,
+          "yuzde": 92.575042995165,
+          "alt": 86.4611293697583,
+          "ust": 96.0540272188491
+        }
+      }
+    },
+    "diger": {
+      "bakim_aile.toplam.Total": {
+        "n": 3295,
+        "olay": 462,
+        "yuzde": 14.6767436554511,
+        "alt": 13.2736268975619,
+        "ust": 16.2004737870219
+      },
+      "dis12.toplam.Total": {
+        "n": 3295,
+        "olay": 1023,
+        "yuzde": 31.2019116319316,
+        "alt": 29.3588647519792,
+        "ust": 33.1064349629328
+      },
+      "dis_acik.toplam.Total": {
+        "n": 3295,
+        "olay": 434,
+        "yuzde": 12.7436059699755,
+        "alt": 11.55228135983,
+        "ust": 14.0382861357344
+      },
+      "bakim_profesyonel.toplam.Total": {
+        "n": 3295,
+        "olay": 94,
+        "yuzde": 2.9065911076535,
+        "alt": 2.31866097340163,
+        "ust": 3.63804718420514
+      },
+      "dis_hic.toplam.Total": {
+        "n": 3295,
+        "olay": 168,
+        "yuzde": 5.09582448138533,
+        "alt": 4.30831306853173,
+        "ust": 6.01823098829468
+      },
+      "bakim_aile.cig_ciddi.0": {
+        "n": 2731,
+        "olay": 294,
+        "yuzde": 11.1470728985612,
+        "alt": 9.84590718626793,
+        "ust": 12.5961665558683
+      },
+      "bakim_aile.cig_ciddi.1": {
+        "n": 564,
+        "olay": 168,
+        "yuzde": 32.4299659685005,
+        "alt": 28.2803836558774,
+        "ust": 36.8753609038306
+      },
+      "dis12.cig_ciddi.0": {
+        "n": 2731,
+        "olay": 893,
+        "yuzde": 32.8008440888052,
+        "alt": 30.7613875129442,
+        "ust": 34.907345369246
+      },
+      "dis12.cig_ciddi.1": {
+        "n": 564,
+        "olay": 130,
+        "yuzde": 23.1597441198467,
+        "alt": 19.5132717905955,
+        "ust": 27.2568741047842
+      }
+    }
+  },
+  "porsiyon": {
+    "MEYVE_PORSIYON": {
+      "dolu": 1126,
+      "gunluk_tuketen": 1126,
+      "yedi_porsiyon": 34,
+      "tek_bolgede_en_cok": null
+    },
+    "SEBZE_SALATA_PORSIYON": {
+      "dolu": 1124,
+      "gunluk_tuketen": 1124,
+      "yedi_porsiyon": 37,
+      "tek_bolgede_en_cok": null
+    },
+    "herhangi biri 7": {
+      "dolu": null,
+      "gunluk_tuketen": null,
+      "yedi_porsiyon": 46,
+      "tek_bolgede_en_cok": 24
+    }
+  },
+  "esitlik": {
+    "esdeger_gelir.E_cig_ciddi": {
+      "tahmin": -0.09311569384104,
+      "se": 0.0168574497018381,
+      "alt": -0.127265444559941,
+      "ust": -0.0603243302357931
+    },
+    "esdeger_gelir.E_dis12": {
+      "tahmin": 0.0248131357186569,
+      "se": 0.0224215313080917,
+      "alt": -0.0158382732806178,
+      "ust": 0.0693944023267997
+    },
+    "esdeger_gelir.E_dis_acik": {
+      "tahmin": -0.0773393641883228,
+      "se": 0.0147664922637321,
+      "alt": -0.107424052657643,
+      "ust": -0.049119482159455
+    },
+    "esdeger_gelir.C_cig_ciddi": {
+      "tahmin": -0.14036517132795,
+      "se": 0.0248885157479949,
+      "alt": -0.188993295989269,
+      "ust": -0.091546331524239
+    },
+    "esdeger_gelir.C_dis12": {
+      "tahmin": 0.0198811021672209,
+      "se": 0.0180228530408462,
+      "alt": -0.0128667568637917,
+      "ust": 0.0555746210349193
+    },
+    "esdeger_gelir.C_dis_acik": {
+      "tahmin": -0.151721899536984,
+      "se": 0.0281626906695584,
+      "alt": -0.207121449000802,
+      "ust": -0.0965497325738988
+    },
+    "esdeger_gelir.ort_cig_ciddi": {
+      "tahmin": 0.165845439007593,
+      "se": 0.00715188357216775,
+      "alt": 0.152420102669235,
+      "ust": 0.179973823340904
+    },
+    "esdeger_gelir.ort_dis12": {
+      "tahmin": 0.312019116319011,
+      "se": 0.00982649065015105,
+      "alt": 0.292855973621191,
+      "ust": 0.331239002259528
+    },
+    "esdeger_gelir.ort_dis_acik": {
+      "tahmin": 0.127436059699263,
+      "se": 0.00632523148150512,
+      "alt": 0.115506647786314,
+      "ust": 0.140200655408949
+    },
+    "esdeger_gelir.HI_E_lpm": {
+      "tahmin": 0.0212335022916029,
+      "se": 0.0231651973607038,
+      "alt": -0.0211834692347744,
+      "ust": 0.0669228427208275
+    },
+    "esdeger_gelir.HI_C_lpm": {
+      "tahmin": 0.0170129818824094,
+      "se": 0.0186151197446463,
+      "alt": -0.0179785711048116,
+      "ust": 0.0532295980362684
+    },
+    "esdeger_gelir.katki_yas_cins": {
+      "tahmin": 0.00698563698172817,
+      "se": 0.00387692086738955,
+      "alt": -0.000391165478703332,
+      "ust": 0.0152467826689674
+    },
+    "esdeger_gelir.katki_factor(cig4)": {
+      "tahmin": 0.00343354166402181,
+      "se": 0.00446694546695208,
+      "alt": -0.00524897733958259,
+      "ust": 0.012761935727326
+    },
+    "esdeger_gelir.katki_dis_durum": {
+      "tahmin": -0.00572374428387679,
+      "se": 0.00354314959451227,
+      "alt": -0.0125681271437468,
+      "ust": 0.00149233086406166
+    },
+    "esdeger_gelir.katki_kronik4": {
+      "tahmin": -0.00111580093481914,
+      "se": 0.00284397545076785,
+      "alt": -0.00672701042044309,
+      "ust": 0.00466304515630612
+    },
+    "esdeger_gelir.katki_log_gelir": {
+      "tahmin": 0.0132587300943288,
+      "se": 0.0230942939275327,
+      "alt": -0.0301546855384095,
+      "ust": 0.0587026691340515
+    },
+    "esdeger_gelir.katki_egitim4": {
+      "tahmin": 0.0199148470674008,
+      "se": 0.0108208561804454,
+      "alt": 0.00087699773839738,
+      "ust": 0.0438912103595701
+    },
+    "esdeger_gelir.katki_yalniz": {
+      "tahmin": 0.000689108867418984,
+      "se": 0.00212290407022907,
+      "alt": -0.00338057935349179,
+      "ust": 0.00535827023017212
+    },
+    "esdeger_gelir.katki_sgk": {
+      "tahmin": 0.0045161700110529,
+      "se": 0.00275840340314141,
+      "alt": -0.00109910953565314,
+      "ust": 0.00993492277679224
+    },
+    "esdeger_gelir.katki_ibbs1": {
+      "tahmin": -0.0188210382713259,
+      "se": 0.00831672455232186,
+      "alt": -0.0350948689935001,
+      "ust": -0.00298569282890291
+    },
+    "esdeger_gelir.katki_artik": {
+      "tahmin": 0.00167568452272713,
+      "se": 0.00451979377799357,
+      "alt": -0.00700793815704439,
+      "ust": 0.0104488924056338
+    },
+    "esdeger_gelir.HI_E_logit": {
+      "tahmin": 0.0210701251997135,
+      "se": 0.0231387883149015,
+      "alt": -0.0217140407196792,
+      "ust": 0.0663919348621677
+    },
+    "ham_bant.E_cig_ciddi": {
+      "tahmin": -0.0862487760733312,
+      "se": 0.0173196831317184,
+      "alt": -0.119880574419184,
+      "ust": -0.0534650981951252
+    },
+    "ham_bant.E_dis12": {
+      "tahmin": 0.0287095341374811,
+      "se": 0.0222308372920016,
+      "alt": -0.012425458907317,
+      "ust": 0.0738827007022573
+    },
+    "ham_bant.E_dis_acik": {
+      "tahmin": -0.077299240387551,
+      "se": 0.0154543227829161,
+      "alt": -0.108780839119134,
+      "ust": -0.0470300224369748
+    },
+    "ham_bant.C_cig_ciddi": {
+      "tahmin": -0.13001378963063,
+      "se": 0.0260648769974411,
+      "alt": -0.178482251594275,
+      "ust": -0.0799785099297331
+    },
+    "ham_bant.C_dis12": {
+      "tahmin": 0.0230030250038657,
+      "se": 0.0177693642887442,
+      "alt": -0.0100578277777695,
+      "ust": 0.0594324189753886
+    },
+    "ham_bant.C_dis_acik": {
+      "tahmin": -0.151643185943542,
+      "se": 0.0301404240542978,
+      "alt": -0.212024948475568,
+      "ust": -0.0934152633318611
+    },
+    "ham_bant.ort_cig_ciddi": {
+      "tahmin": 0.165845439007593,
+      "se": 0.00715188357216775,
+      "alt": 0.152420102669235,
+      "ust": 0.179973823340904
+    },
+    "ham_bant.ort_dis12": {
+      "tahmin": 0.312019116319011,
+      "se": 0.00982649065015105,
+      "alt": 0.292855973621191,
+      "ust": 0.331239002259528
+    },
+    "ham_bant.ort_dis_acik": {
+      "tahmin": 0.127436059699263,
+      "se": 0.00632523148150512,
+      "alt": 0.115506647786314,
+      "ust": 0.140200655408949
+    },
+    "ham_bant.HI_E_lpm": {
+      "tahmin": 0.0248351033739891,
+      "se": 0.0230758858516097,
+      "alt": -0.0193810774364894,
+      "ust": 0.0719977396584967
+    },
+    "ham_bant.HI_C_lpm": {
+      "tahmin": 0.0198987033767167,
+      "se": 0.0184417300345015,
+      "alt": -0.0162149527357815,
+      "ust": 0.0583676814449518
+    },
+    "ham_bant.katki_yas_cins": {
+      "tahmin": 0.00602817811699541,
+      "se": 0.00417896207490016,
+      "alt": -0.00187851174478057,
+      "ust": 0.0143399895413494
+    },
+    "ham_bant.katki_factor(cig4)": {
+      "tahmin": 0.003245785739042,
+      "se": 0.00392051676705297,
+      "alt": -0.00450235495794587,
+      "ust": 0.0109033726447554
+    },
+    "ham_bant.katki_dis_durum": {
+      "tahmin": -0.00463526233569023,
+      "se": 0.00265074855044818,
+      "alt": -0.00995693540531255,
+      "ust": 0.000355692351040106
+    },
+    "ham_bant.katki_kronik4": {
+      "tahmin": -0.000764270756855173,
+      "se": 0.0022341254606631,
+      "alt": -0.00526077338811159,
+      "ust": 0.00356110287043974
+    },
+    "ham_bant.katki_log_gelir": {
+      "tahmin": 0.0114577054875992,
+      "se": 0.0199519441373907,
+      "alt": -0.025830419029007,
+      "ust": 0.0506617954545056
+    },
+    "ham_bant.katki_egitim4": {
+      "tahmin": 0.0140772184520027,
+      "se": 0.00784594101095505,
+      "alt": 7.51879477824518e-05,
+      "ust": 0.0306328968049734
+    },
+    "ham_bant.katki_yalniz": {
+      "tahmin": 0.00286811411252421,
+      "se": 0.00859084887205094,
+      "alt": -0.0138943012850977,
+      "ust": 0.0198525513636329
+    },
+    "ham_bant.katki_sgk": {
+      "tahmin": 0.00313932705057073,
+      "se": 0.00194399474394001,
+      "alt": -0.000865694824994748,
+      "ust": 0.00683987339291784
+    },
+    "ham_bant.katki_ibbs1": {
+      "tahmin": -0.00653035262400683,
+      "se": 0.00726522784794202,
+      "alt": -0.0215571316458937,
+      "ust": 0.00712997647331362
+    },
+    "ham_bant.katki_artik": {
+      "tahmin": -0.000176909104701,
+      "se": 0.00874144522812089,
+      "alt": -0.0166331065265908,
+      "ust": 0.0174115476016532
+    },
+    "ham_bant.HI_E_logit": {
+      "tahmin": 0.0248046680156048,
+      "se": 0.0230694256818889,
+      "alt": -0.0190792512655635,
+      "ust": 0.0722519064736006
+    }
+  },
+  "tmle_kurulum": {
+    "V": 10,
+    "gbound": 0.025,
+    "kutuphane": ["SL.mean", "SL.glm.ns", "SL.glm.int.scr", "SL.glmnet.5", "SL.gam", "SL.earth.u", "SL.ranger.t", "SL.xgb"],
+    "g_auc": 0.769618056370405,
+    "olay": {
+      "bakim_aile": {
+        "n": 3295,
+        "olay": 462,
+        "maruz_n": 564,
+        "maruz_olay": 168,
+        "maruz_degil_olay": 294,
+        "maruz_olay_yok": 396,
+        "tmle_kuruldu": true
+      },
+      "dis12": {
+        "n": 3295,
+        "olay": 1023,
+        "maruz_n": 564,
+        "maruz_olay": 130,
+        "maruz_degil_olay": 893,
+        "maruz_olay_yok": 434,
+        "tmle_kuruldu": true
+      },
+      "meyve_gunluk": {
+        "n": 3295,
+        "olay": 1126,
+        "maruz_n": 564,
+        "maruz_olay": 198,
+        "maruz_degil_olay": 928,
+        "maruz_olay_yok": 366,
+        "tmle_kuruldu": true
+      },
+      "sebze_gunluk": {
+        "n": 3295,
+        "olay": 1124,
+        "maruz_n": 564,
+        "maruz_olay": 190,
+        "maruz_degil_olay": 934,
+        "maruz_olay_yok": 374,
+        "tmle_kuruldu": true
+      },
+      "ms_hicbiri_gunluk": {
+        "n": 3295,
+        "olay": 1966,
+        "maruz_n": 564,
+        "maruz_olay": 331,
+        "maruz_degil_olay": 1635,
+        "maruz_olay_yok": 233,
+        "tmle_kuruldu": true
+      },
+      "kirmizi_et_4": {
+        "n": 3295,
+        "olay": 743,
+        "maruz_n": 564,
+        "maruz_olay": 100,
+        "maruz_degil_olay": 643,
+        "maruz_olay_yok": 464,
+        "tmle_kuruldu": true
+      },
+      "karsilanmamis_adl": {
+        "n": 3295,
+        "olay": 352,
+        "maruz_n": 564,
+        "maruz_olay": 172,
+        "maruz_degil_olay": 180,
+        "maruz_olay_yok": 392,
+        "tmle_kuruldu": true
+      },
+      "karsilanmamis_iadl": {
+        "n": 3295,
+        "olay": 753,
+        "maruz_n": 564,
+        "maruz_olay": 252,
+        "maruz_degil_olay": 501,
+        "maruz_olay_yok": 312,
+        "tmle_kuruldu": true
+      },
+      "who5_dusuk": {
+        "n": 3295,
+        "olay": 1040,
+        "maruz_n": 564,
+        "maruz_olay": 287,
+        "maruz_degil_olay": 753,
+        "maruz_olay_yok": 277,
+        "tmle_kuruldu": true
+      },
+      "bb_temas4": {
+        "n": 3295,
+        "olay": 2478,
+        "maruz_n": 564,
+        "maruz_olay": 425,
+        "maruz_degil_olay": 2053,
+        "maruz_olay_yok": 139,
+        "tmle_kuruldu": true
+      },
+      "rehab12": {
+        "n": 3295,
+        "olay": 302,
+        "maruz_n": 564,
+        "maruz_olay": 52,
+        "maruz_degil_olay": 250,
+        "maruz_olay_yok": 512,
+        "tmle_kuruldu": true
+      }
+    },
+    "pozitiflik": {
+      "tümü": {
+        "grup": "tümü",
+        "n": 3295,
+        "en_kucuk": 0.0134503757634784,
+        "y1": 0.0203639394083491,
+        "y5": 0.0285737963571762,
+        "medyan": 0.117050533092322,
+        "y95": 0.464308927780858,
+        "y99": 0.630262750569089,
+        "en_buyuk": 0.761823496400442,
+        "alt_sinir_alti": null,
+        "ust_sinir_ustu": 0,
+        "alt_sinir_alti_agirlikli_pay": 0.0282781573294139,
+        "gbound": 0.025
+      },
+      "maruz": {
+        "grup": "maruz",
+        "n": 564,
+        "en_kucuk": 0.0196226088014214,
+        "y1": 0.0314043359233631,
+        "y5": 0.0532514949091327,
+        "medyan": 0.262061436365295,
+        "y95": 0.597193834418352,
+        "y99": 0.704446977368868,
+        "en_buyuk": 0.761823496400442,
+        "alt_sinir_alti": null,
+        "ust_sinir_ustu": 0,
+        "alt_sinir_alti_agirlikli_pay": 0.00491535584298414,
+        "gbound": 0.025
+      },
+      "maruz değil": {
+        "grup": "maruz değil",
+        "n": 2731,
+        "en_kucuk": 0.0134503757634784,
+        "y1": 0.0200120043521115,
+        "y5": 0.0275535184557937,
+        "medyan": 0.0989235151451742,
+        "y95": 0.398170740311431,
+        "y99": 0.571586527654469,
+        "en_buyuk": 0.743150927166222,
+        "alt_sinir_alti": 82,
+        "ust_sinir_ustu": 0,
+        "alt_sinir_alti_agirlikli_pay": 0.0329231167292096,
+        "gbound": 0.025
+      }
+    },
+    "gbound_duyarlilik_gerekli": false
+  },
+  "duyarlilik": {
+    "01.bakim_aile.ATE (percentage points)": {
+      "analiz": "Main analysis (L1, TMLE)",
+      "tahmin": 6.01536044326141,
+      "alt": 2.24184813428693,
+      "ust": 9.78887275223588,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "01.dis12.ATE (percentage points)": {
+      "analiz": "Main analysis (L1, TMLE)",
+      "tahmin": -2.08169725485533,
+      "alt": -8.20569726227868,
+      "ust": 4.04230275256802,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "01.bakim_aile.ATT (percentage points)": {
+      "analiz": "Main analysis (L1, TMLE)",
+      "tahmin": 9.8529071706989,
+      "alt": 5.0465229502524,
+      "ust": 14.6592913911454,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "A1.bakim_aile.ATE (percentage points)": {
+      "analiz": "A. Adjustment set L0",
+      "tahmin": 9.40000092150409,
+      "alt": 5.39586517448067,
+      "ust": 13.4041366685275,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "A1.bakim_aile.ATT (percentage points)": {
+      "analiz": "A. Adjustment set L0",
+      "tahmin": 11.9614319853086,
+      "alt": 7.32527121957761,
+      "ust": 16.5975927510396,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "A1.dis12.ATE (percentage points)": {
+      "analiz": "A. Adjustment set L0",
+      "tahmin": -1.95688443674488,
+      "alt": -7.5047513842343,
+      "ust": 3.59098251074454,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "B1.bakim_aile.ATE (percentage points)": {
+      "analiz": "B. Adjustment set L2",
+      "tahmin": 3.95946582718086,
+      "alt": 0.552989769577016,
+      "ust": 7.36594188478471,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "B1.bakim_aile.ATT (percentage points)": {
+      "analiz": "B. Adjustment set L2",
+      "tahmin": 7.67729295054826,
+      "alt": 1.96907528763864,
+      "ust": 13.3855106134579,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "B1.dis12.ATE (percentage points)": {
+      "analiz": "B. Adjustment set L2",
+      "tahmin": -1.21787736864948,
+      "alt": -6.95911349525277,
+      "ust": 4.52335875795382,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "C1.bakim_aile.ATE (percentage points)": {
+      "analiz": "C. Exposure definition: any chewing difficulty",
+      "tahmin": 5.64588042946627,
+      "alt": 2.45315439437449,
+      "ust": 8.83860646455804,
+      "n": 3295,
+      "n_maruz": 1457
+    },
+    "C1.bakim_aile.ATT (percentage points)": {
+      "analiz": "C. Exposure definition: any chewing difficulty",
+      "tahmin": 5.82326102619064,
+      "alt": 1.61185464246026,
+      "ust": 10.034667409921,
+      "n": 3295,
+      "n_maruz": 1457
+    },
+    "C1.dis12.ATE (percentage points)": {
+      "analiz": "C. Exposure definition: any chewing difficulty",
+      "tahmin": 0.631788781191739,
+      "alt": -3.72014280866727,
+      "ust": 4.98372037105075,
+      "n": 3295,
+      "n_maruz": 1457
+    },
+    "C1.bakim_aile.Standardized risk, %, level 1": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 11.4442163385341,
+      "alt": 9.53436044970932,
+      "ust": 13.4819120555258,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.bakim_aile.Standardized risk, %, level 2": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 14.8787922278809,
+      "alt": 12.5092003467392,
+      "ust": 17.496909885979,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.bakim_aile.Standardized risk, %, level 3": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 19.6861930287934,
+      "alt": 16.1058550845867,
+      "ust": 23.4099883778347,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.bakim_aile.Standardized risk, %, level 4": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 22.0249104490048,
+      "alt": 15.3038053055632,
+      "ust": 28.8426801350369,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.dis12.Standardized risk, %, level 1": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 31.3327605902551,
+      "alt": 28.7872038442788,
+      "ust": 33.8942633546234,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.dis12.Standardized risk, %, level 2": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 33.712653486056,
+      "alt": 29.9972242111953,
+      "ust": 37.4638816076446,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.dis12.Standardized risk, %, level 3": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 27.1052637527269,
+      "alt": 22.3727442212722,
+      "ust": 32.1005911959986,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.dis12.Standardized risk, %, level 4": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 23.9042975266812,
+      "alt": 15.3570545052989,
+      "ust": 33.900258225973,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.bakim_aile.Risk difference vs level 1, percentage points, level 2": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 3.43457588934678,
+      "alt": 0.176418830299624,
+      "ust": 6.70339739932161,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.bakim_aile.Risk difference vs level 1, percentage points, level 3": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 8.24197669025929,
+      "alt": 4.21047280904469,
+      "ust": 12.3802882896686,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.bakim_aile.Risk difference vs level 1, percentage points, level 4": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 10.5806941104706,
+      "alt": 3.68056743640963,
+      "ust": 17.7035450264387,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.dis12.Risk difference vs level 1, percentage points, level 2": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": 2.37989289580084,
+      "alt": -2.17982660749056,
+      "ust": 7.05719411033494,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.dis12.Risk difference vs level 1, percentage points, level 3": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": -4.22749683752822,
+      "alt": -10.0549496263622,
+      "ust": 1.42229172533523,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "C1.dis12.Risk difference vs level 1, percentage points, level 4": {
+      "analiz": "C. Exposure definition: four levels of chewing difficulty, standardized risks (logistic model)",
+      "tahmin": -7.42846306357395,
+      "alt": -17.03668907257,
+      "ust": 2.80084979881924,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "D1.bakim_aile.ATE (percentage points)": {
+      "analiz": "D. Population aged ≥60 years",
+      "tahmin": 5.14943027411413,
+      "alt": 2.22782611684908,
+      "ust": 8.07103443137919,
+      "n": 4773,
+      "n_maruz": 688
+    },
+    "D1.bakim_aile.ATT (percentage points)": {
+      "analiz": "D. Population aged ≥60 years",
+      "tahmin": 9.32137807192625,
+      "alt": 5.19582865502782,
+      "ust": 13.4469274888247,
+      "n": 4773,
+      "n_maruz": 688
+    },
+    "D1.dis12.ATE (percentage points)": {
+      "analiz": "D. Population aged ≥60 years",
+      "tahmin": -3.69743693825172,
+      "alt": -8.78595305053354,
+      "ust": 1.39107917403009,
+      "n": 4773,
+      "n_maruz": 688
+    },
+    "E1.bakim_aile.ATE (percentage points)": {
+      "analiz": "E. Estimator: logistic regression with marginal standardization",
+      "tahmin": 6.84695683709672,
+      "alt": 3.7863539060566,
+      "ust": 10.3367432201153,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "E1.bakim_aile.TMLE minus logistic ATE (percentage points)": {
+      "analiz": "E. Estimator: logistic regression with marginal standardization",
+      "tahmin": -0.831596393835311,
+      "alt": -2.32899464701403,
+      "ust": 2.34044972914748,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "E1.dis12.ATE (percentage points)": {
+      "analiz": "E. Estimator: logistic regression with marginal standardization",
+      "tahmin": -6.03524793224815,
+      "alt": -10.9685366469594,
+      "ust": -0.822450039732575,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "E1.dis12.TMLE minus logistic ATE (percentage points)": {
+      "analiz": "E. Estimator: logistic regression with marginal standardization",
+      "tahmin": 3.95355067739282,
+      "alt": -0.481514440804362,
+      "ust": 7.35275636876329,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "F1.bakim_aile.ATE (percentage points)": {
+      "analiz": "F. Unweighted TMLE",
+      "tahmin": 5.61869843688199,
+      "alt": 2.24383472121678,
+      "ust": 8.99356215254721,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "F1.bakim_aile.ATT (percentage points)": {
+      "analiz": "F. Unweighted TMLE",
+      "tahmin": 8.51871849841815,
+      "alt": 4.17718183694125,
+      "ust": 12.860255159895,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "F1.dis12.ATE (percentage points)": {
+      "analiz": "F. Unweighted TMLE",
+      "tahmin": -1.82657847603156,
+      "alt": -7.55841694082137,
+      "ust": 3.90525998875825,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "G1.bakim_aile.Risk ratio (TMLE)": {
+      "analiz": "G. Unmeasured confounding: E-value for the risk ratio",
+      "tahmin": 1.46085634917763,
+      "alt": 1.22227707429424,
+      "ust": 1.85654327862367,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "G1.dis12.Risk ratio (TMLE)": {
+      "analiz": "G. Unmeasured confounding: E-value for the risk ratio",
+      "tahmin": 0.935407550837549,
+      "alt": 0.728779953447032,
+      "ust": 1.13151521465908,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "G1.bakim_aile.E-value, point estimate": {
+      "analiz": "G. Unmeasured confounding: E-value for the risk ratio",
+      "tahmin": 2.28137138484423,
+      "alt": null,
+      "ust": null,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "G1.dis12.E-value, point estimate": {
+      "analiz": "G. Unmeasured confounding: E-value for the risk ratio",
+      "tahmin": 1.34075296356037,
+      "alt": null,
+      "ust": null,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "G1.bakim_aile.E-value, confidence limit closest to 1 (percentile bootstrap interval)": {
+      "analiz": "G. Unmeasured confounding: E-value for the risk ratio",
+      "tahmin": 1.7435103925415,
+      "alt": null,
+      "ust": null,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "G1.dis12.E-value, confidence limit closest to 1 (percentile bootstrap interval)": {
+      "analiz": "G. Unmeasured confounding: E-value for the risk ratio",
+      "tahmin": 1,
+      "alt": null,
+      "ust": null,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "G1.bakim_aile.E-value, confidence limit closest to 1 (bias-corrected bootstrap interval)": {
+      "analiz": "G. Unmeasured confounding: E-value for the risk ratio",
+      "tahmin": 1.50766447272673,
+      "alt": null,
+      "ust": null,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "G1.dis12.E-value, confidence limit closest to 1 (bias-corrected bootstrap interval)": {
+      "analiz": "G. Unmeasured confounding: E-value for the risk ratio",
+      "tahmin": 1,
+      "alt": null,
+      "ust": null,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "G1.bakim_aile.E-value, confidence limit closest to 1 (influence-function interval)": {
+      "analiz": "G. Unmeasured confounding: E-value for the risk ratio",
+      "tahmin": 1.64946240567847,
+      "alt": null,
+      "ust": null,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "G1.dis12.E-value, confidence limit closest to 1 (influence-function interval)": {
+      "analiz": "G. Unmeasured confounding: E-value for the risk ratio",
+      "tahmin": 1,
+      "alt": null,
+      "ust": null,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "H1.cig_ciddi.E_cig_ciddi": {
+      "analiz": "H. Ranking variable: equivalized income (main)",
+      "tahmin": -0.09311569384104,
+      "alt": -0.127265444559941,
+      "ust": -0.0603243302357931,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "H2.cig_ciddi.E_cig_ciddi": {
+      "analiz": "H. Ranking variable: unadjusted household income band",
+      "tahmin": -0.0862487760733312,
+      "alt": -0.119880574419184,
+      "ust": -0.0534650981951252,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "H1.dis12.E_dis12": {
+      "analiz": "H. Ranking variable: equivalized income (main)",
+      "tahmin": 0.0248131357186569,
+      "alt": -0.0158382732806178,
+      "ust": 0.0693944023267997,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "H2.dis12.E_dis12": {
+      "analiz": "H. Ranking variable: unadjusted household income band",
+      "tahmin": 0.0287095341374811,
+      "alt": -0.012425458907317,
+      "ust": 0.0738827007022573,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "H1.dis_acik.E_dis_acik": {
+      "analiz": "H. Ranking variable: equivalized income (main)",
+      "tahmin": -0.0773393641883228,
+      "alt": -0.107424052657643,
+      "ust": -0.049119482159455,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "H2.dis_acik.E_dis_acik": {
+      "analiz": "H. Ranking variable: unadjusted household income band",
+      "tahmin": -0.077299240387551,
+      "alt": -0.108780839119134,
+      "ust": -0.0470300224369748,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "H1.dis12.HI_E": {
+      "analiz": "H. Ranking variable: equivalized income (main)",
+      "tahmin": 0.0212335022916029,
+      "alt": -0.0211834692347744,
+      "ust": 0.0669228427208275,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "H2.dis12.HI_E": {
+      "analiz": "H. Ranking variable: unadjusted household income band",
+      "tahmin": 0.0248351033739891,
+      "alt": -0.0193810774364894,
+      "ust": 0.0719977396584967,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "J1.bakim_aile.ATE (percentage points)": {
+      "analiz": "J. Exposure: body mass index <22 kg/m^{2}",
+      "tahmin": -1.31869497175987,
+      "alt": -5.30562307776378,
+      "ust": 2.66823313424403,
+      "n": 3295,
+      "n_maruz": 300
+    },
+    "J2.bakim_aile.ATE (percentage points)": {
+      "analiz": "J. Exposure: poor appetite or overeating on more than half the days (PHQ-8 item)",
+      "tahmin": 10.2306755893518,
+      "alt": 2.6525661726688,
+      "ust": 17.8087850060347,
+      "n": 3295,
+      "n_maruz": 409
+    },
+    "K1.bakim_aile.ATE (percentage points)": {
+      "analiz": "K. Truncation bound for the propensity score: 0.01 (main analysis: 0.025)",
+      "tahmin": 6.00633428984031,
+      "alt": 2.23291604912374,
+      "ust": 9.77975253055689,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "K1.bakim_aile.ATT (percentage points)": {
+      "analiz": "K. Truncation bound for the propensity score: 0.01 (main analysis: 0.025)",
+      "tahmin": 9.82477455298629,
+      "alt": 5.01839464336561,
+      "ust": 14.631154462607,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "K1.dis12.ATE (percentage points)": {
+      "analiz": "K. Truncation bound for the propensity score: 0.01 (main analysis: 0.025)",
+      "tahmin": -1.83358136651157,
+      "alt": -8.03443607662496,
+      "ust": 4.36727334360181,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "K2.bakim_aile.ATE (percentage points)": {
+      "analiz": "K. Truncation bound for the propensity score: 0.05 (main analysis: 0.025)",
+      "tahmin": 6.28641966683445,
+      "alt": 2.55854135685578,
+      "ust": 10.0142979768131,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "K2.bakim_aile.ATT (percentage points)": {
+      "analiz": "K. Truncation bound for the propensity score: 0.05 (main analysis: 0.025)",
+      "tahmin": 9.82267175812999,
+      "alt": 5.01602342653574,
+      "ust": 14.6293200897242,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "K2.dis12.ATE (percentage points)": {
+      "analiz": "K. Truncation bound for the propensity score: 0.05 (main analysis: 0.025)",
+      "tahmin": -2.64260316418514,
+      "alt": -8.04587098217414,
+      "ust": 2.76066465380387,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "L1.bki_dusuk.Standardized prevalence, %, level 1 (unweighted n = 1838)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 8.66854432122947,
+      "alt": 7.09807406392352,
+      "ust": 10.3450451414632,
+      "n": 1838,
+      "n_maruz": null
+    },
+    "L1.bki_dusuk.Standardized prevalence, %, level 2 (unweighted n = 893)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 8.44770823768941,
+      "alt": 6.38184336958658,
+      "ust": 10.9454734506948,
+      "n": 893,
+      "n_maruz": null
+    },
+    "L1.bki_dusuk.Standardized prevalence, %, level 3 (unweighted n = 433)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 12.3239644088031,
+      "alt": 8.99226073910146,
+      "ust": 15.8825897407949,
+      "n": 433,
+      "n_maruz": null
+    },
+    "L1.bki_dusuk.Standardized prevalence, %, level 4 (unweighted n = 131)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 16.4040187304266,
+      "alt": 10.4059626772828,
+      "ust": 23.0547364487869,
+      "n": 131,
+      "n_maruz": null
+    },
+    "L1.kirmizi_et_4.Standardized prevalence, %, level 1 (unweighted n = 1838)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 24.3061963879179,
+      "alt": 22.0361364376101,
+      "ust": 26.57418078776,
+      "n": 1838,
+      "n_maruz": null
+    },
+    "L1.kirmizi_et_4.Standardized prevalence, %, level 2 (unweighted n = 893)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 17.9901128283414,
+      "alt": 15.0539233471903,
+      "ust": 21.1328388262216,
+      "n": 893,
+      "n_maruz": null
+    },
+    "L1.kirmizi_et_4.Standardized prevalence, %, level 3 (unweighted n = 433)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 18.9066687473233,
+      "alt": 14.7918835048348,
+      "ust": 23.6867245820118,
+      "n": 433,
+      "n_maruz": null
+    },
+    "L1.kirmizi_et_4.Standardized prevalence, %, level 4 (unweighted n = 131)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 28.1754018390116,
+      "alt": 19.675911296663,
+      "ust": 37.7737476295796,
+      "n": 131,
+      "n_maruz": null
+    },
+    "L1.meyve_gunluk.Standardized prevalence, %, level 1 (unweighted n = 1838)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 36.5456690946686,
+      "alt": 33.8340297353221,
+      "ust": 39.2545668771239,
+      "n": 1838,
+      "n_maruz": null
+    },
+    "L1.meyve_gunluk.Standardized prevalence, %, level 2 (unweighted n = 893)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 28.656258705896,
+      "alt": 25.1185898862908,
+      "ust": 32.3844407532288,
+      "n": 893,
+      "n_maruz": null
+    },
+    "L1.meyve_gunluk.Standardized prevalence, %, level 3 (unweighted n = 433)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 35.6373877614643,
+      "alt": 30.2073179092246,
+      "ust": 41.112687588402,
+      "n": 433,
+      "n_maruz": null
+    },
+    "L1.meyve_gunluk.Standardized prevalence, %, level 4 (unweighted n = 131)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 47.3489522487506,
+      "alt": 38.2941760915339,
+      "ust": 56.0082987549459,
+      "n": 131,
+      "n_maruz": null
+    },
+    "L1.ms_hicbiri_gunluk.Standardized prevalence, %, level 1 (unweighted n = 1838)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 57.0700371061228,
+      "alt": 54.2319221283396,
+      "ust": 59.8368600710363,
+      "n": 1838,
+      "n_maruz": null
+    },
+    "L1.ms_hicbiri_gunluk.Standardized prevalence, %, level 2 (unweighted n = 893)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 65.4008189909478,
+      "alt": 61.4581050429536,
+      "ust": 69.2104609391525,
+      "n": 893,
+      "n_maruz": null
+    },
+    "L1.ms_hicbiri_gunluk.Standardized prevalence, %, level 3 (unweighted n = 433)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 57.2296204282429,
+      "alt": 52.0441379810321,
+      "ust": 62.2536271832446,
+      "n": 433,
+      "n_maruz": null
+    },
+    "L1.ms_hicbiri_gunluk.Standardized prevalence, %, level 4 (unweighted n = 131)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 51.1270792440095,
+      "alt": 42.4484522623806,
+      "ust": 60.4322285827126,
+      "n": 131,
+      "n_maruz": null
+    },
+    "L1.sebze_gunluk.Standardized prevalence, %, level 1 (unweighted n = 1838)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 37.0153553128771,
+      "alt": 34.3514743297848,
+      "ust": 39.9906250212455,
+      "n": 1838,
+      "n_maruz": null
+    },
+    "L1.sebze_gunluk.Standardized prevalence, %, level 2 (unweighted n = 893)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 27.9915512130339,
+      "alt": 24.2174964307556,
+      "ust": 31.8608585457588,
+      "n": 893,
+      "n_maruz": null
+    },
+    "L1.sebze_gunluk.Standardized prevalence, %, level 3 (unweighted n = 433)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 33.9725682920576,
+      "alt": 29.2089879200054,
+      "ust": 39.009657237869,
+      "n": 433,
+      "n_maruz": null
+    },
+    "L1.sebze_gunluk.Standardized prevalence, %, level 4 (unweighted n = 131)": {
+      "analiz": "L. Diet indicators and BMI <22 kg/m^{2} by level of chewing difficulty: standardized prevalence (logistic model, L1; added after the main results were seen)",
+      "tahmin": 39.9282640750238,
+      "alt": 31.192451314089,
+      "ust": 48.6642466955052,
+      "n": 131,
+      "n_maruz": null
+    },
+    "M1.karsilanmamis_adl.ATE (percentage points), main definition": {
+      "analiz": "M. Unmet need for help with personal care, alternative definition excluding difficulty feeding oneself (added after the main results were seen)",
+      "tahmin": 8.11848613925178,
+      "alt": 5.14493012998469,
+      "ust": 11.0920421485189,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "M1.karsilanmamis_adl.ATE (percentage points), definition excluding feeding": {
+      "analiz": "M. Unmet need for help with personal care, alternative definition excluding difficulty feeding oneself (added after the main results were seen)",
+      "tahmin": 7.36821549197637,
+      "alt": 4.50865434509173,
+      "ust": 10.227776638861,
+      "n": 3295,
+      "n_maruz": 564
+    },
+    "M1.karsilanmamis_adl.Older adults reporting difficulty only with feeding oneself, n": {
+      "analiz": "M. Unmet need for help with personal care, alternative definition excluding difficulty feeding oneself (added after the main results were seen)",
+      "tahmin": 37,
+      "alt": null,
+      "ust": null,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "M1.karsilanmamis_adl.Of these, needing (more) help, n": {
+      "analiz": "M. Unmet need for help with personal care, alternative definition excluding difficulty feeding oneself (added after the main results were seen)",
+      "tahmin": null,
+      "alt": null,
+      "ust": null,
+      "n": 3295,
+      "n_maruz": null
+    },
+    "N1.karsilanmamis_adl_b.ATE (percentage points), Model 1": {
+      "analiz": "N. Unmet need for help with personal care (current definition), older adults without difficulty feeding oneself (Model 1 and Model 2; added after the main results were seen)",
+      "tahmin": 5.28834966620489,
+      "alt": 2.13414843858119,
+      "ust": 8.44255089382859,
+      "n": 2850,
+      "n_maruz": 376
+    },
+    "N1.karsilanmamis_adl_b.ATT (percentage points), Model 1": {
+      "analiz": "N. Unmet need for help with personal care (current definition), older adults without difficulty feeding oneself (Model 1 and Model 2; added after the main results were seen)",
+      "tahmin": 7.60162051719368,
+      "alt": 3.81078064426951,
+      "ust": 11.3924603901179,
+      "n": 2850,
+      "n_maruz": 376
+    },
+    "N1.karsilanmamis_adl_b.ATE (percentage points), Model 2": {
+      "analiz": "N. Unmet need for help with personal care (current definition), older adults without difficulty feeding oneself (Model 1 and Model 2; added after the main results were seen)",
+      "tahmin": 2.87097047539126,
+      "alt": 0.564381530206393,
+      "ust": 5.17755942057614,
+      "n": 2850,
+      "n_maruz": 376
+    },
+    "N1.karsilanmamis_adl_b.ATT (percentage points), Model 2": {
+      "analiz": "N. Unmet need for help with personal care (current definition), older adults without difficulty feeding oneself (Model 1 and Model 2; added after the main results were seen)",
+      "tahmin": 5.67200307969214,
+      "alt": 1.78275027817081,
+      "ust": 9.56125588121346,
+      "n": 2850,
+      "n_maruz": 376
+    }
+  },
+  "evalue": {
+    "bakim_aile": {
+      "sonuc": "bakim_aile",
+      "RR": 1.46085634917763,
+      "RR_alt": 1.22227707429424,
+      "RR_ust": 1.85654327862367,
+      "E_nokta": 2.28137138484423,
+      "E_sinir": 1.7435103925415,
+      "RR_alt_if": 1.18347769109539,
+      "RR_ust_if": 1.80324588202194,
+      "E_sinir_if": 1.64946240567847,
+      "RR_alt_bc": 1.12788146443802,
+      "RR_ust_bc": 1.75060797117939,
+      "E_sinir_bc": 1.50766447272673
+    },
+    "dis12": {
+      "sonuc": "dis12",
+      "RR": 0.935407550837549,
+      "RR_alt": 0.728779953447032,
+      "RR_ust": 1.13151521465908,
+      "E_nokta": 1.34075296356037,
+      "E_sinir": 1,
+      "RR_alt_if": 0.764446090274665,
+      "RR_ust_if": 1.14460299724932,
+      "E_sinir_if": 1,
+      "RR_alt_bc": 0.750719951469192,
+      "RR_ust_bc": 1.14235066657769,
+      "E_sinir_bc": 1
+    }
+  },
+  "karsilanmamis_adl_beslenme": {
+    "beslenmede_guclugu_olan": 445,
+    "yalniz_beslenmede_guclugu_olan": 37,
+    "yalniz_beslenme_ek_yardim_isteyen": null,
+    "yalniz_beslenme_ciddi_cigneme": null,
+    "olay_ana": 352,
+    "maruz_olay_ana": 172
+  },
+  "kisit_besl": {
+    "not": "Added after the main results were seen (K111); restricted to older adults without difficulty feeding oneself; conditions on a variable that may follow the exposure",
+    "n": 2850,
+    "n_maruz": 376,
+    "paylar": {
+      "besl_guc_maruz": 0.325005933839162,
+      "besl_guc_maruz_degil": 0.0864375633406376,
+      "olaylarda_besl_guc_maruz": 0.706999392293051,
+      "olaylarda_besl_guc_maruz_degil": 0.51854773158031
+    },
+    "tmle": {
+      "Model 1": {
+        "ATE": {
+          "tahmin": 0.0528834966620489,
+          "se": 0.0160931591218188,
+          "alt": 0.0213414843858119,
+          "ust": 0.0844255089382859
+        },
+        "ATT": {
+          "tahmin": 0.0760162051719368,
+          "se": 0.0193413751621246,
+          "alt": 0.0381078064426951,
+          "ust": 0.113924603901179
+        },
+        "EY1": 0.0890464874250256,
+        "EY0": 0.0361629907629768,
+        "aralik_turu": "95% CI (influence function)",
+        "g_auc": 0.676548460326586,
+        "kirpilan_kisi": "<20",
+        "RR": 2.46236512927439
+      },
+      "Model 2": {
+        "ATE": {
+          "tahmin": 0.0287097047539127,
+          "se": 0.0117685271942697,
+          "alt": 0.00564381530206393,
+          "ust": 0.0517755942057614
+        },
+        "ATT": {
+          "tahmin": 0.0567200307969214,
+          "se": 0.0198434911671809,
+          "alt": 0.0178275027817081,
+          "ust": 0.0956125588121346
+        },
+        "EY1": 0.0673051411724873,
+        "EY0": 0.0385954364185746,
+        "aralik_turu": "95% CI (influence function)",
+        "g_auc": 0.740842514461107,
+        "kirpilan_kisi": 99,
+        "RR": 1.74386267958083
+      }
+    },
+    "tam_orneklem": {
+      "Model 1": {
+        "EY1": 0.218089150190925,
+        "EY0": 0.0731714158453586,
+        "RR": 2.98052385171605
+      },
+      "Model 2": {
+        "EY1": 0.155278114040827,
+        "EY0": 0.0815959591210637,
+        "RR": 1.90301230248966
+      }
+    }
+  },
+  "ek_deger": {
+    "tohum": 20261208,
+    "B": 1000,
+    "kat": 10,
+    "aralik_turu": "95% CI (household bootstrap, 1000 replicates; conditional on the fitted models, out-of-fold predictions held fixed)",
+    "aralik_turu_tek_soru": "95% CI (household bootstrap, 1000 replicates; single question)",
+    "aralik_turu_isaretlenen": "95% CI (survey-weighted proportion, logit; as for the descriptive prevalence estimates)",
+    "betimleyici_olculer": ["isaretlenen", "onsel", "ppd", "npd"],
+    "modeller": {
+      "B0": "age (natural spline, 3 df), sex, number of conditions, locomotor, cognitive, psychological and sensory limitations",
+      "B1": "B0 + severe chewing difficulty",
+      "B1b": "B0 + four levels of chewing difficulty"
+    },
+    "sonuclar": {
+      "bakim_aile": {
+        "olcu": {
+          "auc_B0": {
+            "tahmin": 0.781679357886245,
+            "se": 0.0112147936319123,
+            "alt": 0.759539426395671,
+            "ust": 0.804012317552907
+          },
+          "brier_B0": {
+            "tahmin": 0.108063254901419,
+            "se": 0.00472520958398035,
+            "alt": 0.0987152829535811,
+            "ust": 0.117525736110044
+          },
+          "brier_olcekli_B0": {
+            "tahmin": 0.137059376585582,
+            "se": 0.015374195904615,
+            "alt": 0.106683512164602,
+            "ust": 0.166419740450601
+          },
+          "kal_kesisim_B0": {
+            "tahmin": 0.00356330011402743,
+            "se": 0.0660781956705116,
+            "alt": -0.134371590682847,
+            "ust": 0.131388401170808
+          },
+          "kal_egim_B0": {
+            "tahmin": 0.962256589951429,
+            "se": 0.0570496519004866,
+            "alt": 0.859478681902233,
+            "ust": 1.08024435075698
+          },
+          "ust5_olay_B0": {
+            "tahmin": 0.49565915923774,
+            "se": 0.0233003687188896,
+            "alt": 0.449753782241188,
+            "ust": 0.540408033109037
+          },
+          "ust5_isaret_B0": {
+            "tahmin": 0.200121772295056,
+            "se": 0.000497684484635108,
+            "alt": 0.200014509409094,
+            "ust": 0.201956259316906
+          },
+          "auc_B1": {
+            "tahmin": 0.787885524312215,
+            "se": 0.0113182169508307,
+            "alt": 0.764978955295471,
+            "ust": 0.809627390343027
+          },
+          "brier_B1": {
+            "tahmin": 0.106988345816737,
+            "se": 0.00470974374301478,
+            "alt": 0.0981104288008245,
+            "ust": 0.116505095162943
+          },
+          "brier_olcekli_B1": {
+            "tahmin": 0.14564307801578,
+            "se": 0.0161123389037873,
+            "alt": 0.111711818092215,
+            "ust": 0.175383269051126
+          },
+          "kal_kesisim_B1": {
+            "tahmin": 0.00312552613190376,
+            "se": 0.066649330764102,
+            "alt": -0.139033930261548,
+            "ust": 0.13098192153632
+          },
+          "kal_egim_B1": {
+            "tahmin": 0.960563539858398,
+            "se": 0.0561889241721652,
+            "alt": 0.855153494092758,
+            "ust": 1.0792936866778
+          },
+          "ust5_olay_B1": {
+            "tahmin": 0.514332797308663,
+            "se": 0.0224968896136035,
+            "alt": 0.469855421550707,
+            "ust": 0.558749966327767
+          },
+          "ust5_isaret_B1": {
+            "tahmin": 0.200954551263631,
+            "se": 0.000402195091931275,
+            "alt": 0.20001194205071,
+            "ust": 0.201519977739032
+          },
+          "auc_B1b": {
+            "tahmin": 0.788191115631304,
+            "se": 0.0111039569670658,
+            "alt": 0.76505652493933,
+            "ust": 0.809496178485958
+          },
+          "brier_B1b": {
+            "tahmin": 0.107452991276553,
+            "se": 0.00470984074168627,
+            "alt": 0.0985714055136164,
+            "ust": 0.116808534556238
+          },
+          "brier_olcekli_B1b": {
+            "tahmin": 0.141932645240771,
+            "se": 0.0160598772081402,
+            "alt": 0.10819694113798,
+            "ust": 0.172281211270249
+          },
+          "kal_kesisim_B1b": {
+            "tahmin": 0.0036095689860383,
+            "se": 0.066973926253585,
+            "alt": -0.139358972528261,
+            "ust": 0.130179675221639
+          },
+          "kal_egim_B1b": {
+            "tahmin": 0.95189840911671,
+            "se": 0.0547063145661827,
+            "alt": 0.847280835275339,
+            "ust": 1.06614621313177
+          },
+          "ust5_olay_B1b": {
+            "tahmin": 0.51013198396285,
+            "se": 0.0230520943781784,
+            "alt": 0.463255022403773,
+            "ust": 0.551752744288147
+          },
+          "ust5_isaret_B1b": {
+            "tahmin": 0.200582058981644,
+            "se": 0.000412568523021659,
+            "alt": 0.200017731839388,
+            "ust": 0.201539681198709
+          },
+          "dauc_B1": {
+            "tahmin": 0.00620616642596983,
+            "se": 0.00264490834197826,
+            "alt": 0.00110326638629011,
+            "ust": 0.0113098831051932
+          },
+          "dbrier_B1": {
+            "tahmin": -0.00107490908468177,
+            "se": 0.000594446525783516,
+            "alt": -0.00216864587350699,
+            "ust": 0.000159918238436239
+          },
+          "dbrier_olcekli_B1": {
+            "tahmin": 0.00858370143019749,
+            "se": 0.00473556576077192,
+            "alt": -0.00129365986465513,
+            "ust": 0.0172094710674519
+          },
+          "dust5_olay_B1": {
+            "tahmin": 0.0186736380709226,
+            "se": 0.0151964643016503,
+            "alt": -0.00816129395349555,
+            "ust": 0.0497095407092015
+          },
+          "dauc_B1b": {
+            "tahmin": 0.00651175774505897,
+            "se": 0.0031250714828848,
+            "alt": 0.0003712646626507,
+            "ust": 0.01260406707556
+          },
+          "dbrier_B1b": {
+            "tahmin": -0.000610263624865756,
+            "se": 0.000639418713023586,
+            "alt": -0.00180258891992164,
+            "ust": 0.00064042807245451
+          },
+          "dbrier_olcekli_B1b": {
+            "tahmin": 0.00487326865518911,
+            "se": 0.00509628083950132,
+            "alt": -0.00498471601218205,
+            "ust": 0.0144110372995566
+          },
+          "dust5_olay_B1b": {
+            "tahmin": 0.0144728247251103,
+            "se": 0.0163185141707652,
+            "alt": -0.0194759099758474,
+            "ust": 0.0442703914098965
+          },
+          "isaretlenen": {
+            "tahmin": 0.165845441735933,
+            "se": null,
+            "alt": 0.152487543392383,
+            "ust": 0.180124794766855
+          },
+          "duyarlilik": {
+            "tahmin": 0.366454717406932,
+            "se": 0.0222392486858224,
+            "alt": 0.321050195606377,
+            "ust": 0.408593555139137
+          },
+          "ozgulluk": {
+            "tahmin": 0.868662045545513,
+            "se": 0.00681119122786332,
+            "alt": 0.854938190206304,
+            "ust": 0.881349974619481
+          },
+          "ppd": {
+            "tahmin": 0.324299659685005,
+            "se": 0.0219203678927325,
+            "alt": 0.282803836558774,
+            "ust": 0.368753609038306
+          },
+          "npd": {
+            "tahmin": 0.888529271014388,
+            "se": 0.00700297115072256,
+            "alt": 0.874038334441317,
+            "ust": 0.901540928137321
+          },
+          "onsel": {
+            "tahmin": 0.146767436554511,
+            "se": 0.00745871236536314,
+            "alt": 0.132736268975619,
+            "ust": 0.162004737870219
+          },
+          "lr_pozitif": {
+            "tahmin": 2.79016617038847,
+            "se": 0.221670608856714,
+            "alt": 2.37383558903863,
+            "ust": 3.23875924068341
+          },
+          "lr_negatif": {
+            "tahmin": 0.729334596626939,
+            "se": 0.026203604653212,
+            "alt": 0.680129357376297,
+            "ust": 0.783345624657208
+          }
+        },
+        "wald": {
+          "B1_cig_ciddi": {
+            "model": "B1",
+            "OR": 1.79547613232115,
+            "alt": 1.38816027796073,
+            "ust": 2.32230715207521,
+            "F": 19.8774276411942,
+            "sd_pay": 1,
+            "sd_payda": 2454,
+            "p": 8.6283453156856e-06
+          },
+          "B1b_cig4f2": {
+            "model": "B1b",
+            "OR": 1.35201675674264,
+            "alt": 0.98218343890971,
+            "ust": 1.86110785225826,
+            "F": 7.7512871046377,
+            "sd_pay": 3,
+            "sd_payda": 2452,
+            "p": 3.75956247614775e-05
+          },
+          "B1b_cig4f3": {
+            "model": "B1b",
+            "OR": 2.08664604319256,
+            "alt": 1.50339228305021,
+            "ust": 2.89617803593964,
+            "F": 7.7512871046377,
+            "sd_pay": 3,
+            "sd_payda": 2452,
+            "p": 3.75956247614775e-05
+          },
+          "B1b_cig4f4": {
+            "model": "B1b",
+            "OR": 2.21039413624482,
+            "alt": 1.3058670414027,
+            "ust": 3.74145459119435,
+            "F": 7.7512871046377,
+            "sd_pay": 3,
+            "sd_payda": 2452,
+            "p": 3.75956247614775e-05
+          }
+        },
+        "hucre_20_ve_uzeri": {
+          "tarama": true,
+          "ust5": true
+        }
+      },
+      "karsilanmamis_adl_b": {
+        "olcu": {
+          "auc_B0": {
+            "tahmin": 0.870972742492629,
+            "se": 0.00978538376053963,
+            "alt": 0.851344725251902,
+            "ust": 0.888476012781581
+          },
+          "brier_B0": {
+            "tahmin": 0.0710326269977075,
+            "se": 0.00356348641281279,
+            "alt": 0.0645602348182091,
+            "ust": 0.0788254962693463
+          },
+          "brier_olcekli_B0": {
+            "tahmin": 0.232404490206785,
+            "se": 0.0228023325287247,
+            "alt": 0.185847473821853,
+            "ust": 0.272480028282559
+          },
+          "kal_kesisim_B0": {
+            "tahmin": 0.00306068445173625,
+            "se": 0.0728205319973139,
+            "alt": -0.137380174523946,
+            "ust": 0.146889069595833
+          },
+          "kal_egim_B0": {
+            "tahmin": 0.957274742848732,
+            "se": 0.0580407454857275,
+            "alt": 0.847995304391161,
+            "ust": 1.07285836340002
+          },
+          "ust5_olay_B0": {
+            "tahmin": 0.6839624191948,
+            "se": 0.0249014534986537,
+            "alt": 0.632953919412149,
+            "ust": 0.731309321970448
+          },
+          "ust5_isaret_B0": {
+            "tahmin": 0.200169490654732,
+            "se": 0.000427473915847092,
+            "alt": 0.20001899312873,
+            "ust": 0.201586986704336
+          },
+          "auc_B1": {
+            "tahmin": 0.87745687427115,
+            "se": 0.0095327091095633,
+            "alt": 0.857206585652246,
+            "ust": 0.8952918431539
+          },
+          "brier_B1": {
+            "tahmin": 0.0689785236850872,
+            "se": 0.00348603571563975,
+            "alt": 0.0626641750528432,
+            "ust": 0.076443322229696
+          },
+          "brier_olcekli_B1": {
+            "tahmin": 0.254601620540562,
+            "se": 0.024132972096258,
+            "alt": 0.205635938668071,
+            "ust": 0.299144014111754
+          },
+          "kal_kesisim_B1": {
+            "tahmin": 0.00101427333690221,
+            "se": 0.073561545399351,
+            "alt": -0.144213092393738,
+            "ust": 0.139366955802595
+          },
+          "kal_egim_B1": {
+            "tahmin": 0.954161762115618,
+            "se": 0.054247984842274,
+            "alt": 0.855265836728662,
+            "ust": 1.06674696203195
+          },
+          "ust5_olay_B1": {
+            "tahmin": 0.699266179102283,
+            "se": 0.0247470949213267,
+            "alt": 0.651901331664605,
+            "ust": 0.750266480382348
+          },
+          "ust5_isaret_B1": {
+            "tahmin": 0.200141823324308,
+            "se": 0.000406352986770117,
+            "alt": 0.200012439039462,
+            "ust": 0.201454085765614
+          },
+          "auc_B1b": {
+            "tahmin": 0.878255642047694,
+            "se": 0.00938949534138225,
+            "alt": 0.858839197955108,
+            "ust": 0.895658363501926
+          },
+          "brier_B1b": {
+            "tahmin": 0.0686104752471934,
+            "se": 0.00347214337553458,
+            "alt": 0.0623240349202403,
+            "ust": 0.0761195968713395
+          },
+          "brier_olcekli_B1b": {
+            "tahmin": 0.258578839746081,
+            "se": 0.0240609776777956,
+            "alt": 0.210976804300964,
+            "ust": 0.302912767919593
+          },
+          "kal_kesisim_B1b": {
+            "tahmin": 0.00224835076014992,
+            "se": 0.0739773183342797,
+            "alt": -0.146946655253268,
+            "ust": 0.142612835945091
+          },
+          "kal_egim_B1b": {
+            "tahmin": 0.949543505640872,
+            "se": 0.0537859752877051,
+            "alt": 0.851140288831962,
+            "ust": 1.06283558864255
+          },
+          "ust5_olay_B1b": {
+            "tahmin": 0.715872690401099,
+            "se": 0.0243499445103739,
+            "alt": 0.662025906840103,
+            "ust": 0.757842247190948
+          },
+          "ust5_isaret_B1b": {
+            "tahmin": 0.20003574795343,
+            "se": 0.000367613675693387,
+            "alt": 0.200008003460825,
+            "ust": 0.201243239847821
+          },
+          "dauc_B1": {
+            "tahmin": 0.00648413177852114,
+            "se": 0.00290854863863474,
+            "alt": 0.00118463027045886,
+            "ust": 0.0124377616542201
+          },
+          "dbrier_B1": {
+            "tahmin": -0.00205410331262031,
+            "se": 0.000813849767441118,
+            "alt": -0.00364076540827265,
+            "ust": -0.000470849211856551
+          },
+          "dbrier_olcekli_B1": {
+            "tahmin": 0.0221971303337776,
+            "se": 0.00857773651242275,
+            "alt": 0.00510610996872357,
+            "ust": 0.038854400929507
+          },
+          "dust5_olay_B1": {
+            "tahmin": 0.0153037599074823,
+            "se": 0.0166176198435896,
+            "alt": -0.0134581316931267,
+            "ust": 0.0517026544239693
+          },
+          "dauc_B1b": {
+            "tahmin": 0.00728289955506511,
+            "se": 0.00340063528834258,
+            "alt": 0.000915593373913257,
+            "ust": 0.0142956419175212
+          },
+          "dbrier_B1b": {
+            "tahmin": -0.00242215175051413,
+            "se": 0.000831465412815395,
+            "alt": -0.0041582633623816,
+            "ust": -0.000892818853644802
+          },
+          "dbrier_olcekli_B1b": {
+            "tahmin": 0.026174349539296,
+            "se": 0.00874708094976849,
+            "alt": 0.00941744913607446,
+            "ust": 0.0437185403187241
+          },
+          "dust5_olay_B1b": {
+            "tahmin": 0.0319102712062982,
+            "se": 0.0170535682432288,
+            "alt": -0.00792297620330314,
+            "ust": 0.060255637894511
+          },
+          "isaretlenen": {
+            "tahmin": 0.165845441735933,
+            "se": null,
+            "alt": 0.152487543392383,
+            "ust": 0.180124794766855
+          },
+          "duyarlilik": {
+            "tahmin": 0.493333594950365,
+            "se": 0.0275880871829149,
+            "alt": 0.439671083055532,
+            "ust": 0.544576692395171
+          },
+          "ozgulluk": {
+            "tahmin": 0.871835080908512,
+            "se": 0.00645378790165257,
+            "alt": 0.859330928010088,
+            "ust": 0.883964333411509
+          },
+          "ppd": {
+            "tahmin": 0.306944975433841,
+            "se": 0.0216708145911605,
+            "alt": 0.26608794201803,
+            "ust": 0.351074503723892
+          },
+          "npd": {
+            "tahmin": 0.937324335076095,
+            "se": 0.00511468623656244,
+            "alt": 0.926512952963475,
+            "ust": 0.94663676127829
+          },
+          "onsel": {
+            "tahmin": 0.103186616279646,
+            "se": 0.00592501303527839,
+            "alt": 0.0921333034464459,
+            "ust": 0.115397449404397
+          },
+          "lr_pozitif": {
+            "tahmin": 3.84920927229867,
+            "se": 0.289550957934548,
+            "alt": 3.33086766171549,
+            "ust": 4.45717293206216
+          },
+          "lr_negatif": {
+            "tahmin": 0.581149366599993,
+            "se": 0.0318700472772096,
+            "alt": 0.521046619508264,
+            "ust": 0.644515058760674
+          }
+        },
+        "wald": {
+          "B1_cig_ciddi": {
+            "model": "B1",
+            "OR": 2.56940217839721,
+            "alt": 1.89884921590374,
+            "ust": 3.47675186584536,
+            "F": 37.402742346635,
+            "sd_pay": 1,
+            "sd_payda": 2454,
+            "p": 1.11477167572793e-09
+          },
+          "B1b_cig4f2": {
+            "model": "B1b",
+            "OR": 1.75648177821343,
+            "alt": 1.18229810063196,
+            "ust": 2.60951805263555,
+            "F": 15.4113211679171,
+            "sd_pay": 3,
+            "sd_payda": 2452,
+            "p": 6.2157914702827e-10
+          },
+          "B1b_cig4f3": {
+            "model": "B1b",
+            "OR": 3.3338361006606,
+            "alt": 2.21227121675761,
+            "ust": 5.02400567429415,
+            "F": 15.4113211679171,
+            "sd_pay": 3,
+            "sd_payda": 2452,
+            "p": 6.2157914702827e-10
+          },
+          "B1b_cig4f4": {
+            "model": "B1b",
+            "OR": 4.66699260936713,
+            "alt": 2.65081137396513,
+            "ust": 8.21666159644821,
+            "F": 15.4113211679171,
+            "sd_pay": 3,
+            "sd_payda": 2452,
+            "p": 6.2157914702827e-10
+          }
+        },
+        "hucre_20_ve_uzeri": {
+          "tarama": true,
+          "ust5": true
+        }
+      }
+    }
+  },
+  "sonuc_ek": {
+    "olay": {
+      "karsilanmamis_adl_b": {
+        "n": 3295,
+        "olay": null,
+        "maruz_n": 564,
+        "maruz_olay": null,
+        "maruz_degil_olay": null,
+        "maruz_olay_yok": null,
+        "tmle_kuruldu": true
+      },
+      "bki_dusuk": {
+        "n": 3295,
+        "olay": 300,
+        "maruz_n": 564,
+        "maruz_olay": 81,
+        "maruz_degil_olay": 219,
+        "maruz_olay_yok": 483,
+        "tmle_kuruldu": true
+      }
+    },
+    "bki_eksik": {
+      "BOY": 0,
+      "KILO": 0,
+      "bki_dusuk": 0
+    },
+    "not": "karsilanmamis_adl_b: unweighted event counts not reported (difference from the earlier definition would reveal fewer than 20 persons)"
+  },
+  "model1": {
+    "kume": "age (single years; natural spline in regression learners), sex, education, income quintile, marital status, living alone, SGK coverage, region",
+    "tmle": {
+      "bakim_aile.ATE": {
+        "tahmin": 0.122653417674717,
+        "se": 0.0216058748580787,
+        "alt": 0.0803066810984035,
+        "ust": 0.165000154251031,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "bakim_aile.ATT": {
+        "tahmin": 0.141785581936247,
+        "se": 0.0234636045253355,
+        "alt": 0.0957977621190983,
+        "ust": 0.187773401753395,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "bakim_aile.RR": {
+        "tahmin": 1.99473139452921,
+        "se": null,
+        "alt": 1.64597076651043,
+        "ust": 2.41739003953035,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "bakim_aile.EY1": {
+        "tahmin": 0.245956470488052,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "bakim_aile.EY0": {
+        "tahmin": 0.123303052813334,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "dis12.ATE": {
+        "tahmin": -0.0257313178634757,
+        "se": 0.0270473986525674,
+        "alt": -0.078743245098005,
+        "ust": 0.0272806093710537,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "dis12.ATT": {
+        "tahmin": -0.053030119338373,
+        "se": 0.0224387886806042,
+        "alt": -0.0970093370090622,
+        "ust": -0.00905090166768386,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "dis12.RR": {
+        "tahmin": 0.919810885559093,
+        "se": null,
+        "alt": 0.770001419913225,
+        "ust": 1.09876688966151,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "dis12.EY1": {
+        "tahmin": 0.29515161048508,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "dis12.EY0": {
+        "tahmin": 0.320882928348556,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "meyve_gunluk.ATE": {
+        "tahmin": 0.0399378157309356,
+        "se": 0.0276745567304962,
+        "alt": -0.0143033187489474,
+        "ust": 0.0941789502108187,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "meyve_gunluk.ATT": {
+        "tahmin": 0.0352753111468941,
+        "se": 0.0255571601954835,
+        "alt": -0.0148158023833743,
+        "ust": 0.0853664246771624,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "meyve_gunluk.EY1": {
+        "tahmin": 0.382028853431308,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "meyve_gunluk.EY0": {
+        "tahmin": 0.342091037700373,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "sebze_gunluk.ATE": {
+        "tahmin": -0.00384065695693209,
+        "se": 0.0265291185546353,
+        "alt": -0.0558367738656106,
+        "ust": 0.0481554599517464,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "sebze_gunluk.ATT": {
+        "tahmin": 0.0181652760907149,
+        "se": 0.0247196985267952,
+        "alt": -0.0302844427304915,
+        "ust": 0.0666149949119213,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "sebze_gunluk.EY1": {
+        "tahmin": 0.336902995848168,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "sebze_gunluk.EY0": {
+        "tahmin": 0.3407436528051,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "ms_hicbiri_gunluk.ATE": {
+        "tahmin": -0.0288007575784223,
+        "se": 0.0279329706968038,
+        "alt": -0.0835483741253703,
+        "ust": 0.0259468589685258,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "ms_hicbiri_gunluk.ATT": {
+        "tahmin": -0.0381231072264981,
+        "se": 0.0258226783778508,
+        "alt": -0.0887346268314468,
+        "ust": 0.0124884123784506,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "ms_hicbiri_gunluk.EY1": {
+        "tahmin": 0.568003177952073,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "ms_hicbiri_gunluk.EY0": {
+        "tahmin": 0.596803935530495,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "kirmizi_et_4.ATE": {
+        "tahmin": -0.0460134775958077,
+        "se": 0.0210345288381371,
+        "alt": -0.0872403965503256,
+        "ust": -0.00478655864128987,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "kirmizi_et_4.ATT": {
+        "tahmin": -0.0106172374907201,
+        "se": 0.0204384473995219,
+        "alt": -0.0506758582936993,
+        "ust": 0.0294413833122591,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "kirmizi_et_4.EY1": {
+        "tahmin": 0.177726045130774,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "kirmizi_et_4.EY0": {
+        "tahmin": 0.223739522726582,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "karsilanmamis_adl.ATE": {
+        "tahmin": 0.153888663559362,
+        "se": 0.0215113295826819,
+        "alt": 0.111727232317735,
+        "ust": 0.19605009480099,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "karsilanmamis_adl.ATT": {
+        "tahmin": 0.188625025713485,
+        "se": 0.0232378931244506,
+        "alt": 0.143079592112971,
+        "ust": 0.234170459313999,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "karsilanmamis_adl.EY1": {
+        "tahmin": 0.230298850009086,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "karsilanmamis_adl.EY0": {
+        "tahmin": 0.0764101864497233,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "karsilanmamis_iadl.ATE": {
+        "tahmin": 0.153234964180144,
+        "se": 0.0259236668619224,
+        "alt": 0.102425510783562,
+        "ust": 0.204044417576726,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "karsilanmamis_iadl.ATT": {
+        "tahmin": 0.176398107538168,
+        "se": 0.025976871038227,
+        "alt": 0.125484375872202,
+        "ust": 0.227311839204135,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "karsilanmamis_iadl.EY1": {
+        "tahmin": 0.358751960330811,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "karsilanmamis_iadl.EY0": {
+        "tahmin": 0.205516996150667,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "who5_dusuk.ATE": {
+        "tahmin": 0.171498450063301,
+        "se": 0.0281697049113641,
+        "alt": 0.116286842981906,
+        "ust": 0.226710057144695,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "who5_dusuk.ATT": {
+        "tahmin": 0.172872486942356,
+        "se": 0.0263588296353196,
+        "alt": 0.121210130182502,
+        "ust": 0.224534843702209,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "who5_dusuk.EY1": {
+        "tahmin": 0.461115903280908,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "who5_dusuk.EY0": {
+        "tahmin": 0.289617453217607,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "bb_temas4.ATE": {
+        "tahmin": 0.0315001229014308,
+        "se": 0.0239514178960686,
+        "alt": -0.0154437935535318,
+        "ust": 0.0784440393563934,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "bb_temas4.ATT": {
+        "tahmin": 0.0174074651459004,
+        "se": 0.0238882970414904,
+        "alt": -0.0294127367074156,
+        "ust": 0.0642276669992163,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "bb_temas4.EY1": {
+        "tahmin": 0.775927730697885,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "bb_temas4.EY0": {
+        "tahmin": 0.744427607796454,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "rehab12.ATE": {
+        "tahmin": 0.00377354116673788,
+        "se": 0.01622682331917,
+        "alt": -0.0280304481223301,
+        "ust": 0.0355775304558059,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "rehab12.ATT": {
+        "tahmin": 0.0070574103003444,
+        "se": 0.0150466473560321,
+        "alt": -0.0224334766055534,
+        "ust": 0.0365482972062422,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "rehab12.EY1": {
+        "tahmin": 0.0910026113688391,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "rehab12.EY0": {
+        "tahmin": 0.0872290702021012,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "karsilanmamis_adl_b.ATE": {
+        "tahmin": 0.144917734345567,
+        "se": 0.0212496955840523,
+        "alt": 0.103269096318384,
+        "ust": 0.186566372372749,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "karsilanmamis_adl_b.ATT": {
+        "tahmin": 0.181347093866418,
+        "se": 0.0231180650871929,
+        "alt": 0.136036518903268,
+        "ust": 0.226657668829569,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "karsilanmamis_adl_b.EY1": {
+        "tahmin": 0.218089150190925,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "karsilanmamis_adl_b.EY0": {
+        "tahmin": 0.0731714158453586,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "bki_dusuk.ATE": {
+        "tahmin": 0.0395991270138702,
+        "se": 0.0169282184327455,
+        "alt": 0.00642042856326198,
+        "ust": 0.0727778254644784,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "bki_dusuk.ATT": {
+        "tahmin": 0.050666402133749,
+        "se": 0.0182284523863067,
+        "alt": 0.0149392919626846,
+        "ust": 0.0863935123048133,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "bki_dusuk.EY1": {
+        "tahmin": 0.125678482210893,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "bki_dusuk.EY0": {
+        "tahmin": 0.086079355197023,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      }
+    },
+    "bootstrap_durum": "tamam",
+    "tmle_bootstrap": {
+      "bakim_aile": {
+        "ATE": {
+          "tahmin": 0.122653417674717,
+          "alt": 0.0805807435487227,
+          "ust": 0.169595765549482,
+          "se": 0.0232678744724026,
+          "aralik_turu": "95% CI (bootstrap)",
+          "sapma": 0.0012732434828107,
+          "bc_alt": 0.0804051255314409,
+          "bc_ust": 0.169471450315525
+        },
+        "ATT": {
+          "tahmin": 0.141785581936247,
+          "alt": 0.0950112972084047,
+          "ust": 0.193777801166106,
+          "se": 0.0251180698682299,
+          "aralik_turu": "95% CI (bootstrap)",
+          "sapma": 0.00189753488602321,
+          "bc_alt": 0.0906581447887475,
+          "bc_ust": 0.186196626844145
+        },
+        "RR": {
+          "tahmin": 1.99473139452921,
+          "alt": 1.62232978669203,
+          "ust": 2.44656781812349,
+          "se": 0.207857906788832,
+          "aralik_turu": "95% CI (bootstrap)",
+          "sapma": 0.0169764133081145,
+          "bc_alt": 1.61198433483405,
+          "bc_ust": 2.43704206617604
+        },
+        "B": 1000,
+        "if_bootstrap_se_orani_ATE": 0.9285710597977,
+        "if_bootstrap_se_orani_ATT": 0.934132465130726
+      },
+      "dis12": {
+        "ATE": {
+          "tahmin": -0.0257313178634757,
+          "alt": -0.0906119033653515,
+          "ust": 0.0243216690679994,
+          "se": 0.0295085545316926,
+          "aralik_turu": "95% CI (bootstrap)",
+          "sapma": -0.00833965238485573,
+          "bc_alt": -0.077074657306202,
+          "bc_ust": 0.03908363580782
+        },
+        "ATT": {
+          "tahmin": -0.053030119338373,
+          "alt": -0.10112630384978,
+          "ust": -0.0092910435045792,
+          "se": 0.0232057356556711,
+          "aralik_turu": "95% CI (bootstrap)",
+          "sapma": -0.0026532115209091,
+          "bc_alt": -0.0972628518301383,
+          "bc_ust": -0.0062933016032763
+        },
+        "RR": {
+          "tahmin": 0.919810885559093,
+          "alt": 0.720907075674255,
+          "ust": 1.07549971874179,
+          "se": 0.0910137839693078,
+          "aralik_turu": "95% CI (bootstrap)",
+          "sapma": -0.0251368785104669,
+          "bc_alt": 0.763884455301833,
+          "bc_ust": 1.12468286519727
+        },
+        "B": 1000,
+        "if_bootstrap_se_orani_ATE": 0.916595173224027,
+        "if_bootstrap_se_orani_ATT": 0.966950111539364
+      }
+    },
+    "evalue": {
+      "bakim_aile": {
+        "sonuc": "bakim_aile",
+        "RR": 1.99473139452921,
+        "RR_alt": 1.62232978669203,
+        "RR_ust": 2.44656781812349,
+        "E_nokta": 3.40335552530053,
+        "E_sinir": 2.62713033908847,
+        "RR_alt_if": 1.64597076651043,
+        "RR_ust_if": 2.41739003953035,
+        "E_sinir_if": 2.67711042615723,
+        "RR_alt_bc": 1.61198433483405,
+        "RR_ust_bc": 2.43704206617604,
+        "E_sinir_bc": 2.60521601018292,
+        "aralik_turu": "95% CI (bootstrap)"
+      },
+      "dis12": {
+        "sonuc": "dis12",
+        "RR": 0.919810885559093,
+        "RR_alt": 0.720907075674255,
+        "RR_ust": 1.07549971874179,
+        "E_nokta": 1.39504418303905,
+        "E_sinir": 1,
+        "RR_alt_if": 0.770001419913225,
+        "RR_ust_if": 1.09876688966151,
+        "E_sinir_if": 1,
+        "RR_alt_bc": 0.763884455301833,
+        "RR_ust_bc": 1.12468286519727,
+        "E_sinir_bc": 1,
+        "aralik_turu": "95% CI (bootstrap)"
+      }
+    },
+    "kurulum": {
+      "V": 10,
+      "gbound": 0.025,
+      "g_auc": 0.705136446873908,
+      "pozitiflik": {
+        "tümü": {
+          "grup": "tümü",
+          "n": 3295,
+          "en_kucuk": 0.0339886374069966,
+          "y1": 0.0421062589472705,
+          "y5": 0.055921333353463,
+          "medyan": 0.13252516128117,
+          "y95": 0.395447424716731,
+          "y99": 0.528059757399294,
+          "en_buyuk": 0.752160421487192,
+          "alt_sinir_alti": 0,
+          "ust_sinir_ustu": 0,
+          "alt_sinir_alti_agirlikli_pay": 0,
+          "gbound": 0.025
+        },
+        "maruz": {
+          "grup": "maruz",
+          "n": 564,
+          "en_kucuk": 0.044537390359155,
+          "y1": 0.056655925381055,
+          "y5": 0.0739990658479413,
+          "medyan": 0.204475750224624,
+          "y95": 0.495027919129107,
+          "y99": 0.666355027552937,
+          "en_buyuk": 0.752160421487192,
+          "alt_sinir_alti": 0,
+          "ust_sinir_ustu": 0,
+          "alt_sinir_alti_agirlikli_pay": 0,
+          "gbound": 0.025
+        },
+        "maruz değil": {
+          "grup": "maruz değil",
+          "n": 2731,
+          "en_kucuk": 0.0339886374069966,
+          "y1": 0.0417736396259331,
+          "y5": 0.054689764966583,
+          "medyan": 0.122967065973137,
+          "y95": 0.35369242912942,
+          "y99": 0.476301320111392,
+          "en_buyuk": 0.683469900186024,
+          "alt_sinir_alti": 0,
+          "ust_sinir_ustu": 0,
+          "alt_sinir_alti_agirlikli_pay": 0,
+          "gbound": 0.025
+        }
+      },
+      "gbound_duyarlilik_gerekli": false,
+      "ess": {
+        "ess_maruz": 343.076341020892,
+        "ess_maruz_degil": 2321.7111462039,
+        "en_buyuk_agirlik_maruz_ortalamaya_gore": 4.98790852906067,
+        "ess_att_maruz": 484.849617578886,
+        "ess_att_maruz_degil": 1330.34224795509,
+        "en_buyuk_agirlik_att_maruz_degil_ortalamaya_gore": 12.7086647781781
+      },
+      "g_sl_agirlik": {
+        "SL.mean": 0.0744224252766995,
+        "SL.glm.ns": 0,
+        "SL.glm.int.scr": 0.00314288328451392,
+        "SL.glmnet.5": 0.651349258463269,
+        "SL.gam": 0.271085432975518,
+        "SL.earth.u": 0,
+        "SL.ranger.t": 0,
+        "SL.xgb": 0
+      }
+    },
+    "tmle_tani": {
+      "bakim_aile": {
+        "ATE_baslangic": 0.115519916122963,
+        "ATE_tmle": 0.122653417674717,
+        "ATT_baslangic": 0.137313111190291,
+        "ATT_tmle": 0.141785581936247
+      },
+      "dis12": {
+        "ATE_baslangic": -0.0348862342174053,
+        "ATE_tmle": -0.0257313178634757,
+        "ATT_baslangic": -0.0453794745799303,
+        "ATT_tmle": -0.053030119338373
+      },
+      "meyve_gunluk": {
+        "ATE_baslangic": 0.0288854641804308,
+        "ATE_tmle": 0.0399378157309356,
+        "ATT_baslangic": 0.0282695550155744,
+        "ATT_tmle": 0.0352753111468941
+      },
+      "sebze_gunluk": {
+        "ATE_baslangic": 0.0160844253345125,
+        "ATE_tmle": -0.00384065695693209,
+        "ATT_baslangic": 0.0160062451234684,
+        "ATT_tmle": 0.0181652760907149
+      },
+      "ms_hicbiri_gunluk": {
+        "ATE_baslangic": -0.0335299447898834,
+        "ATE_tmle": -0.0288007575784223,
+        "ATT_baslangic": -0.0334067940289884,
+        "ATT_tmle": -0.0381231072264981
+      },
+      "kirmizi_et_4": {
+        "ATE_baslangic": -0.0176385531992038,
+        "ATE_tmle": -0.0460134775958077,
+        "ATT_baslangic": -0.0156889142041834,
+        "ATT_tmle": -0.0106172374907201
+      },
+      "karsilanmamis_adl": {
+        "ATE_baslangic": 0.138101426423669,
+        "ATE_tmle": 0.153888663559362,
+        "ATT_baslangic": 0.182342279443271,
+        "ATT_tmle": 0.188625025713485
+      },
+      "karsilanmamis_iadl": {
+        "ATE_baslangic": 0.148500721290518,
+        "ATE_tmle": 0.153234964180144,
+        "ATT_baslangic": 0.167496752093326,
+        "ATT_tmle": 0.176398107538168
+      },
+      "who5_dusuk": {
+        "ATE_baslangic": 0.159588182353715,
+        "ATE_tmle": 0.171498450063301,
+        "ATT_baslangic": 0.167169662655308,
+        "ATT_tmle": 0.172872486942356
+      },
+      "bb_temas4": {
+        "ATE_baslangic": 0.00572845316591325,
+        "ATE_tmle": 0.0315001229014308,
+        "ATT_baslangic": 0.00393181127052736,
+        "ATT_tmle": 0.0174074651459004
+      },
+      "rehab12": {
+        "ATE_baslangic": 0.00384046695449409,
+        "ATE_tmle": 0.00377354116673788,
+        "ATT_baslangic": 0.00347766406627317,
+        "ATT_tmle": 0.0070574103003444
+      },
+      "karsilanmamis_adl_b": {
+        "ATE_baslangic": 0.132384460402008,
+        "ATE_tmle": 0.144917734345567,
+        "ATT_baslangic": 0.177605760466306,
+        "ATT_tmle": 0.181347093866418
+      },
+      "bki_dusuk": {
+        "ATE_baslangic": 0.0288070274002895,
+        "ATE_tmle": 0.0395991270138702,
+        "ATT_baslangic": 0.0323714248212032,
+        "ATT_tmle": 0.050666402133749
+      }
+    }
+  },
+  "model2_ek": {
+    "tmle": {
+      "karsilanmamis_adl_b.ATE": {
+        "tahmin": 0.0736821549197637,
+        "se": 0.0145898657803944,
+        "alt": 0.0450865434509173,
+        "ust": 0.10227776638861,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "karsilanmamis_adl_b.ATT": {
+        "tahmin": 0.130812705545819,
+        "se": 0.023910517985349,
+        "alt": 0.0839489514428376,
+        "ust": 0.1776764596488,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "karsilanmamis_adl_b.EY1": {
+        "tahmin": 0.155278114040827,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "karsilanmamis_adl_b.EY0": {
+        "tahmin": 0.0815959591210637,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "bki_dusuk.ATE": {
+        "tahmin": 0.0455340973623816,
+        "se": 0.0219202324134426,
+        "alt": 0.00257123129928647,
+        "ust": 0.0884969634254766,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "bki_dusuk.ATT": {
+        "tahmin": 0.0597237164723839,
+        "se": 0.0187562252956279,
+        "alt": 0.0229621904070341,
+        "ust": 0.0964852425377337,
+        "aralik_turu": "95% CI (influence function)"
+      },
+      "bki_dusuk.EY1": {
+        "tahmin": 0.13012041506838,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      },
+      "bki_dusuk.EY0": {
+        "tahmin": 0.0845863177059989,
+        "se": null,
+        "alt": null,
+        "ust": null,
+        "aralik_turu": ""
+      }
+    },
+    "ess": {
+      "ess_maruz": 240.209997997548,
+      "ess_maruz_degil": 2284.74644812306,
+      "en_buyuk_agirlik_maruz_ortalamaya_gore": 9.78030993138841,
+      "ess_att_maruz": 484.849617578886,
+      "ess_att_maruz_degil": 968.421630274901,
+      "en_buyuk_agirlik_att_maruz_degil_ortalamaya_gore": 14.6337738282119
+    },
+    "glm": {
+      "karsilanmamis_adl_b": {
+        "ATE": 0.0715877833840243,
+        "ATE_alt": 0.0437198607501968,
+        "ATE_ust": 0.0995042535363539,
+        "ATT": 0.12710617213177,
+        "ATT_alt": 0.0803283648676797,
+        "ATT_ust": 0.172463130904801
+      },
+      "bki_dusuk": {
+        "ATE": 0.0472315761262779,
+        "ATE_alt": 0.0142580422222446,
+        "ATE_ust": 0.0799074543968909,
+        "ATT": 0.0512522968543613,
+        "ATT_alt": 0.0154805005107728,
+        "ATT_ust": 0.0838125744966602
+      }
+    },
+    "tmle_tani": {
+      "karsilanmamis_adl_b": {
+        "ATE_baslangic": 0.0731807765598156,
+        "ATE_tmle": 0.0736821549197637
+      },
+      "bki_dusuk": {
+        "ATE_baslangic": 0.0341041865971643,
+        "ATE_tmle": 0.0455340973623816
+      }
+    }
+  },
+  "parasal": {
+    "durum": "tamam",
+    "fiyat_yili": 2026,
+    "N_65": 9432119.4346905,
+    "N_maruz": 1564273.9884183,
+    "N_acik": 1201992.1353698,
+    "N_acik_sgk": 1146047.6046207,
+    "sgk_disi_pay": 0.0465431753693533,
+    "A_fazla": 154126.463974244,
+    "ATT_bakim": 0.0985290717069889,
+    "psa_cekilis": 10000,
+    "tohum_psa": 20261130,
+    "parametreler": {
+      "dis_muayene_tl": {
+        "alt": 115.1,
+        "temel": 115.1,
+        "ust": 115.1,
+        "psa_dagilim": "sabit",
+        "psa_min": null,
+        "psa_mod": null,
+        "psa_max": null
+      },
+      "dis_muayene_katilim_tl": {
+        "alt": 0,
+        "temel": 50,
+        "ust": 50,
+        "psa_dagilim": "sabit",
+        "psa_min": null,
+        "psa_mod": null,
+        "psa_max": null
+      },
+      "panoramik_tl": {
+        "alt": 213.22,
+        "temel": 213.22,
+        "ust": 213.22,
+        "psa_dagilim": "sabit",
+        "psa_min": null,
+        "psa_mod": null,
+        "psa_max": null
+      },
+      "panoramik_pay": {
+        "alt": 0.5,
+        "temel": 1,
+        "ust": 1,
+        "psa_dagilim": "ucgen",
+        "psa_min": 0.5,
+        "psa_mod": 1,
+        "psa_max": 1
+      },
+      "protez_cene_tl": {
+        "alt": 2559.15,
+        "temel": 2559.15,
+        "ust": 2559.15,
+        "psa_dagilim": "sabit",
+        "psa_min": null,
+        "psa_mod": null,
+        "psa_max": null
+      },
+      "protez_pay": {
+        "alt": 0.3,
+        "temel": 0.5,
+        "ust": 0.7,
+        "psa_dagilim": "ucgen",
+        "psa_min": 0.3,
+        "psa_mod": 0.5,
+        "psa_max": 0.7
+      },
+      "protez_cene_sayisi": {
+        "alt": 1,
+        "temel": 1.5,
+        "ust": 2,
+        "psa_dagilim": "ucgen",
+        "psa_min": 1,
+        "psa_mod": 1.5,
+        "psa_max": 2
+      },
+      "protez_katilim_orani": {
+        "alt": 0.1,
+        "temel": 0.1,
+        "ust": 0.2,
+        "psa_dagilim": "sabit",
+        "psa_min": null,
+        "psa_mod": null,
+        "psa_max": null
+      },
+      "erisim_orani": {
+        "alt": 0.25,
+        "temel": 0.5,
+        "ust": 1,
+        "psa_dagilim": "senaryo",
+        "psa_min": null,
+        "psa_mod": null,
+        "psa_max": null
+      },
+      "bakim_haftalik_saat": {
+        "alt": 7.5,
+        "temel": 16,
+        "ust": 33.6,
+        "psa_dagilim": "ucgen",
+        "psa_min": 7.5,
+        "psa_mod": 16,
+        "psa_max": 33.6
+      },
+      "bakim_saatlik_ucret_tl": {
+        "alt": 146.8,
+        "temel": 181.67,
+        "ust": 212.49,
+        "psa_dagilim": "ucgen",
+        "psa_min": 146.8,
+        "psa_mod": 181.67,
+        "psa_max": 212.49
+      },
+      "hafta_yil": {
+        "alt": 52,
+        "temel": 52,
+        "ust": 52,
+        "psa_dagilim": "sabit",
+        "psa_min": null,
+        "psa_mod": null,
+        "psa_max": null
+      },
+      "tufe_2026_2025": {
+        "alt": 1.3123,
+        "temel": 1.3123,
+        "ust": 1.3123,
+        "psa_dagilim": "sabit",
+        "psa_min": null,
+        "psa_mod": null,
+        "psa_max": null
+      },
+      "ppp_2025_gdp": {
+        "alt": 16.203626,
+        "temel": 16.203626,
+        "ust": 16.203626,
+        "psa_dagilim": "sabit",
+        "psa_min": null,
+        "psa_mod": null,
+        "psa_max": null
+      }
+    },
+    "kisi_basi_dis_temel": {
+      "toplam": 2247.6825,
+      "sgk": 2005.74625
+    },
+    "degerleme": {
+      "dis.veri.N_acik (kişi)": {
+        "TRY": 1201992.1353698,
+        "PPP": null,
+        "alt": 1089961.35926107,
+        "ust": 1323893.61769944,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": 127.436059699263,
+        "maruz_kisi_basina": 0.76840255880313,
+        "aralik_turu": "95% CI (bootstrap)"
+      },
+      "dis.veri.N_acik_sgk (kişi)": {
+        "TRY": 1146047.6046207,
+        "PPP": null,
+        "alt": 1040124.38022646,
+        "ust": 1263720.99237355,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": 121.504780824301,
+        "maruz_kisi_basina": 0.732638663754496,
+        "aralik_turu": "95% CI (bootstrap)"
+      },
+      "bakim.veri.N_maruz (kişi)": {
+        "TRY": 1564273.9884183,
+        "PPP": null,
+        "alt": 1436261.75587949,
+        "ust": 1704271.78507379,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": 165.845439007593,
+        "maruz_kisi_basina": 1,
+        "aralik_turu": "95% CI (bootstrap)"
+      },
+      "bakim.veri.ATT (oran)": {
+        "TRY": 0.0985290717069889,
+        "PPP": null,
+        "alt": 0.047319041098993,
+        "ust": 0.152738196348926,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": null,
+        "maruz_kisi_basina": null,
+        "aralik_turu": "95% CI (bootstrap)"
+      },
+      "bakim.veri.A_fazla (kişi)": {
+        "TRY": 154126.463974244,
+        "PPP": null,
+        "alt": 72374.8902260833,
+        "ust": 239650.774309764,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": 16.3405971522562,
+        "maruz_kisi_basina": 0.0985290717069889,
+        "aralik_turu": "95% CI (bootstrap)"
+      },
+      "dis.temel; erişim 0.25.Toplam bedel (SUT)": {
+        "TRY": 675424171.952083,
+        "PPP": 31763712.7307243,
+        "alt": 444396761.669075,
+        "ust": 936694755.091875,
+        "alt_PPP": 20899001.9343312,
+        "ust_PPP": 44050693.4051884,
+        "bin_yasli_basina": 71608.9503137474,
+        "maruz_kisi_basina": 431.781246094254,
+        "aralik_turu": "95% uncertainty interval (PSA)"
+      },
+      "dis.temel; erişim 0.25.SGK net": {
+        "TRY": 574670171.322363,
+        "PPP": 27025473.761242,
+        "alt": 375541849.242423,
+        "ust": 796436225.084442,
+        "alt_PPP": 17660906.8982914,
+        "ust_PPP": 37454643.337401,
+        "bin_yasli_basina": 60926.9396238535,
+        "maruz_kisi_basina": 367.371813107648,
+        "aralik_turu": "95% uncertainty interval (PSA)"
+      },
+      "dis.temel; erişim 0.5.Toplam bedel (SUT)": {
+        "TRY": 1350848343.90417,
+        "PPP": 63527425.4614486,
+        "alt": 888793523.33815,
+        "ust": 1873389510.18375,
+        "alt_PPP": 41798003.8686624,
+        "ust_PPP": 88101386.8103769,
+        "bin_yasli_basina": 143217.900627495,
+        "maruz_kisi_basina": 863.562492188509,
+        "aralik_turu": "95% uncertainty interval (PSA)"
+      },
+      "dis.temel; erişim 0.5.SGK net": {
+        "TRY": 1149340342.64473,
+        "PPP": 54050947.5224841,
+        "alt": 751083698.484847,
+        "ust": 1592872450.16888,
+        "alt_PPP": 35321813.7965828,
+        "ust_PPP": 74909286.6748021,
+        "bin_yasli_basina": 121853.879247707,
+        "maruz_kisi_basina": 734.743626215296,
+        "aralik_turu": "95% uncertainty interval (PSA)"
+      },
+      "dis.temel; erişim 1.Toplam bedel (SUT)": {
+        "TRY": 2701696687.80833,
+        "PPP": 127054850.922897,
+        "alt": 1777587046.6763,
+        "ust": 3746779020.3675,
+        "alt_PPP": 83596007.7373249,
+        "ust_PPP": 176202773.620754,
+        "bin_yasli_basina": 286435.801254989,
+        "maruz_kisi_basina": 1727.12498437702,
+        "aralik_turu": "95% uncertainty interval (PSA)"
+      },
+      "dis.temel; erişim 1.SGK net": {
+        "TRY": 2298680685.28945,
+        "PPP": 108101895.044968,
+        "alt": 1502167396.96969,
+        "ust": 3185744900.33777,
+        "alt_PPP": 70643627.5931657,
+        "ust_PPP": 149818573.349604,
+        "bin_yasli_basina": 243707.758495414,
+        "maruz_kisi_basina": 1469.48725243059,
+        "aralik_turu": "95% uncertainty interval (PSA)"
+      },
+      "dis.alt parametreler; erişim 1.Toplam bedel (SUT)": {
+        "TRY": 1189317128.30233,
+        "PPP": 55930967.7945685,
+        "alt": null,
+        "ust": null,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": 126092.246449735,
+        "maruz_kisi_basina": 760.299753820551,
+        "aralik_turu": ""
+      },
+      "dis.ust parametreler; erişim 1.Toplam bedel (SUT)": {
+        "TRY": 4701147500.40889,
+        "PPP": 221084623.424381,
+        "alt": null,
+        "ust": null,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": 498418.99617158,
+        "maruz_kisi_basina": 3005.32229981169,
+        "aralik_turu": ""
+      },
+      "dis.alt parametreler; erişim 1.SGK net": {
+        "TRY": 900685688.757036,
+        "PPP": 42357266.2430309,
+        "alt": null,
+        "ust": null,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": 95491.3362785032,
+        "maruz_kisi_basina": 575.785121676641,
+        "aralik_turu": ""
+      },
+      "dis.ust parametreler; erişim 1.SGK net": {
+        "TRY": 4071734086.02905,
+        "PPP": 191484695.388871,
+        "alt": null,
+        "ust": null,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": 431688.139046837,
+        "maruz_kisi_basina": 2602.9545438815,
+        "aralik_turu": ""
+      },
+      "bakim.alt parametreler.Yıllık yerine koyma değeri": {
+        "TRY": 8824048315.45343,
+        "PPP": 414975577.501213,
+        "alt": null,
+        "ust": null,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": 935531.868160974,
+        "maruz_kisi_basina": 5640.98641336853,
+        "aralik_turu": ""
+      },
+      "bakim.ust parametreler.Yıllık yerine koyma değeri": {
+        "TRY": 57221380646.7789,
+        "PPP": 2690995632.66542,
+        "alt": null,
+        "ust": null,
+        "alt_PPP": null,
+        "ust_PPP": null,
+        "bin_yasli_basina": 6066651.40777625,
+        "maruz_kisi_basina": 36580.15224343,
+        "aralik_turu": ""
+      },
+      "bakim.temel.Yıllık yerine koyma değeri": {
+        "TRY": 23296128718.8872,
+        "PPP": 1095565677.23372,
+        "alt": 10440254280.3334,
+        "ust": 54175017935.9322,
+        "alt_PPP": 490982188.034204,
+        "ust_PPP": 2547731897.01725,
+        "bin_yasli_basina": 2469872.10882912,
+        "maruz_kisi_basina": 14892.6140122312,
+        "aralik_turu": "95% uncertainty interval (PSA)"
+      }
+    },
+    "psa": {
+      "dis_toplam": {
+        "ortalama": 2666680812.27349,
+        "medyan": 2633098398.18219,
+        "alt": 1777587046.6763,
+        "ust": 3746779020.3675,
+        "ortalama_ppp": 125408131.338834,
+        "alt_ppp": 83596007.7373249,
+        "ust_ppp": 176202773.620754
+      },
+      "dis_sgk": {
+        "ortalama": 2264603643.91628,
+        "medyan": 2237580125.51055,
+        "alt": 1502167396.96969,
+        "ust": 3185744900.33777,
+        "ortalama_ppp": 106499326.765894,
+        "alt_ppp": 70643627.5931657,
+        "ust_ppp": 149818573.349604
+      },
+      "bakim": {
+        "ortalama": 28030343669.6075,
+        "medyan": 26535768321.0655,
+        "alt": 10440254280.3334,
+        "ust": 54175017935.9322,
+        "ortalama_ppp": 1318205390.09085,
+        "alt_ppp": 490982188.034204,
+        "ust_ppp": 2547731897.01725
+      }
+    },
+    "bakim_saat_capasi": {
+      "1": {
+        "n": 618,
+        "pay": 0.48678415090527
+      },
+      "2": {
+        "n": 227,
+        "pay": 0.177240538684579
+      },
+      "3": {
+        "n": 112,
+        "pay": 0.0870234892551824
+      },
+      "4": {
+        "n": 78,
+        "pay": 0.0496411443094018
+      },
+      "5": {
+        "n": 61,
+        "pay": 0.0420442829502262
+      },
+      "6": {
+        "n": 204,
+        "pay": 0.157266393895341
+      }
+    }
+  },
+  "dis_grubu": {
+    "acik.DIS_DURUM.1|2|3": {
+      "n": 141,
+      "sutun_n": 434,
+      "agirlikli_yuzde": 32.5757586138145
+    },
+    "ciddi_dis.DIS_DURUM.1|2|3": {
+      "n": 52,
+      "sutun_n": 130,
+      "agirlikli_yuzde": 38.555411423354
+    },
+    "ciddi_degil.DIS_DURUM.1|2|3": {
+      "n": 2264,
+      "sutun_n": 2731,
+      "agirlikli_yuzde": 83.0245859618149
+    },
+    "toplam.DIS_DURUM.1|2|3": {
+      "n": 2457,
+      "sutun_n": 3295,
+      "agirlikli_yuzde": 74.8875527957612
+    },
+    "acik.DIS_DURUM.4|5": {
+      "n": 293,
+      "sutun_n": 434,
+      "agirlikli_yuzde": 67.4242413861855
+    },
+    "ciddi_dis.DIS_DURUM.4|5": {
+      "n": 78,
+      "sutun_n": 130,
+      "agirlikli_yuzde": 61.444588576646
+    },
+    "ciddi_degil.DIS_DURUM.4|5": {
+      "n": 467,
+      "sutun_n": 2731,
+      "agirlikli_yuzde": 16.9754140381851
+    },
+    "toplam.DIS_DURUM.4|5": {
+      "n": 838,
+      "sutun_n": 3295,
+      "agirlikli_yuzde": 25.1124472042388
+    },
+    "acik.DIS_HEK_HIZALMAZAMAN.1": {
+      "n": 0,
+      "sutun_n": 434,
+      "agirlikli_yuzde": 0
+    },
+    "ciddi_dis.DIS_HEK_HIZALMAZAMAN.1": {
+      "n": 68,
+      "sutun_n": 130,
+      "agirlikli_yuzde": 51.8360112939081
+    },
+    "ciddi_degil.DIS_HEK_HIZALMAZAMAN.1": {
+      "n": 438,
+      "sutun_n": 2731,
+      "agirlikli_yuzde": 16.0734572443792
+    },
+    "toplam.DIS_HEK_HIZALMAZAMAN.1": {
+      "n": 506,
+      "sutun_n": 3295,
+      "agirlikli_yuzde": 15.398736690934
+    },
+    "acik.DIS_HEK_HIZALMAZAMAN.2": {
+      "n": 0,
+      "sutun_n": 434,
+      "agirlikli_yuzde": 0
+    },
+    "ciddi_dis.DIS_HEK_HIZALMAZAMAN.2": {
+      "n": 62,
+      "sutun_n": 130,
+      "agirlikli_yuzde": 48.1639887060919
+    },
+    "ciddi_degil.DIS_HEK_HIZALMAZAMAN.2": {
+      "n": 455,
+      "sutun_n": 2731,
+      "agirlikli_yuzde": 16.7273868444145
+    },
+    "toplam.DIS_HEK_HIZALMAZAMAN.2": {
+      "n": 517,
+      "sutun_n": 3295,
+      "agirlikli_yuzde": 15.8031749409671
+    },
+    "acik.DIS_HEK_HIZALMAZAMAN.5": {
+      "n": 398,
+      "sutun_n": 434,
+      "agirlikli_yuzde": 92.2187950846014
+    },
+    "ciddi_dis.DIS_HEK_HIZALMAZAMAN.5": {
+      "n": 0,
+      "sutun_n": 130,
+      "agirlikli_yuzde": 0
+    },
+    "ciddi_degil.DIS_HEK_HIZALMAZAMAN.5": {
+      "n": 1706,
+      "sutun_n": 2731,
+      "agirlikli_yuzde": 62.2789425997601
+    },
+    "toplam.DIS_HEK_HIZALMAZAMAN.5": {
+      "n": 2104,
+      "sutun_n": 3295,
+      "agirlikli_yuzde": 63.7022638991695
+    },
+    "acik.DIS_HEK_HIZALMAZAMAN.15": {
+      "n": 36,
+      "sutun_n": 434,
+      "agirlikli_yuzde": 7.78120491539864
+    },
+    "ciddi_dis.DIS_HEK_HIZALMAZAMAN.15": {
+      "n": 0,
+      "sutun_n": 130,
+      "agirlikli_yuzde": 0
+    },
+    "ciddi_degil.DIS_HEK_HIZALMAZAMAN.15": {
+      "n": 132,
+      "sutun_n": 2731,
+      "agirlikli_yuzde": 4.92021331144622
+    },
+    "toplam.DIS_HEK_HIZALMAZAMAN.15": {
+      "n": 168,
+      "sutun_n": 3295,
+      "agirlikli_yuzde": 5.09582446892936
+    }
+  },
+  "tmle": {
+    "bakim_aile.ATE": {
+      "tahmin": 0.0601536044326141,
+      "se": 0.019252967599096,
+      "alt": 0.0224184813428693,
+      "ust": 0.0978887275223588,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "bakim_aile.ATT": {
+      "tahmin": 0.0985290717069889,
+      "se": 0.0245228190842211,
+      "alt": 0.050465229502524,
+      "ust": 0.146592913911454,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "bakim_aile.RR": {
+      "tahmin": 1.46085634917763,
+      "se": null,
+      "alt": 1.18347769109539,
+      "ust": 1.80324588202194,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "bakim_aile.EY1": {
+      "tahmin": 0.190679319310916,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "bakim_aile.EY0": {
+      "tahmin": 0.130525714878302,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "dis12.ATE": {
+      "tahmin": -0.0208169725485533,
+      "se": 0.0312454721399407,
+      "alt": -0.0820569726227868,
+      "ust": 0.0404230275256802,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "dis12.ATT": {
+      "tahmin": -0.0621675995987839,
+      "se": 0.0239362436518035,
+      "alt": -0.109081775081494,
+      "ust": -0.0152534241160737,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "dis12.RR": {
+      "tahmin": 0.935407550837549,
+      "se": null,
+      "alt": 0.764446090274665,
+      "ust": 1.14460299724932,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "dis12.EY1": {
+      "tahmin": 0.301464854793191,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "dis12.EY0": {
+      "tahmin": 0.322281827341744,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "meyve_gunluk.ATE": {
+      "tahmin": 0.0585324597188518,
+      "se": 0.0330699785525963,
+      "alt": -0.00628350721374892,
+      "ust": 0.123348426651453,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "meyve_gunluk.ATT": {
+      "tahmin": 0.049943953603833,
+      "se": 0.0266064377940653,
+      "alt": -0.00220370622944029,
+      "ust": 0.102091613437106,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "meyve_gunluk.EY1": {
+      "tahmin": 0.398246662394949,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "meyve_gunluk.EY0": {
+      "tahmin": 0.339714202676097,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "sebze_gunluk.ATE": {
+      "tahmin": -0.0172669255129992,
+      "se": 0.0306212996012886,
+      "alt": -0.0772835698913355,
+      "ust": 0.0427497188653371,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "sebze_gunluk.ATT": {
+      "tahmin": 0.0347324109196469,
+      "se": 0.0258040186585559,
+      "alt": -0.0158425363075222,
+      "ust": 0.085307358146816,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "sebze_gunluk.EY1": {
+      "tahmin": 0.320776095012785,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "sebze_gunluk.EY0": {
+      "tahmin": 0.338043020525784,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "ms_hicbiri_gunluk.ATE": {
+      "tahmin": -0.0542939257248974,
+      "se": 0.0328755527130946,
+      "alt": -0.118728825014411,
+      "ust": 0.010140973564616,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "ms_hicbiri_gunluk.ATT": {
+      "tahmin": -0.053417108313026,
+      "se": 0.026818721011455,
+      "alt": -0.105980835606905,
+      "ust": -0.000853381019146504,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "ms_hicbiri_gunluk.EY1": {
+      "tahmin": 0.544987668312587,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "ms_hicbiri_gunluk.EY0": {
+      "tahmin": 0.599281594037484,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "kirmizi_et_4.ATE": {
+      "tahmin": -0.0400406496028144,
+      "se": 0.0260217550608307,
+      "alt": -0.0910423523365655,
+      "ust": 0.0109610531309367,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "kirmizi_et_4.ATT": {
+      "tahmin": 0.00148070058678538,
+      "se": 0.0211294233049728,
+      "alt": -0.0399322081050625,
+      "ust": 0.0428936092786333,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "kirmizi_et_4.EY1": {
+      "tahmin": 0.181655952878442,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "kirmizi_et_4.EY0": {
+      "tahmin": 0.221696602481257,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "karsilanmamis_adl.ATE": {
+      "tahmin": 0.0811848613925178,
+      "se": 0.0151714829084724,
+      "alt": 0.0514493012998469,
+      "ust": 0.110920421485189,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "karsilanmamis_adl.ATT": {
+      "tahmin": 0.136472935468945,
+      "se": 0.0240578386343748,
+      "alt": 0.0893204381996944,
+      "ust": 0.183625432738196,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "karsilanmamis_adl.EY1": {
+      "tahmin": 0.166285352712196,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "karsilanmamis_adl.EY0": {
+      "tahmin": 0.085100491319678,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "karsilanmamis_iadl.ATE": {
+      "tahmin": 0.0654347691716774,
+      "se": 0.0227674916102188,
+      "alt": 0.0208113055973307,
+      "ust": 0.110058232746024,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "karsilanmamis_iadl.ATT": {
+      "tahmin": 0.100514247559217,
+      "se": 0.0269265035775403,
+      "alt": 0.0477392703176485,
+      "ust": 0.153289224800784,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "karsilanmamis_iadl.EY1": {
+      "tahmin": 0.283564864636391,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "karsilanmamis_iadl.EY0": {
+      "tahmin": 0.218130095464714,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "who5_dusuk.ATE": {
+      "tahmin": 0.0614376201530398,
+      "se": 0.0306762518539858,
+      "alt": 0.00131327133854752,
+      "ust": 0.121561968967532,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "who5_dusuk.ATT": {
+      "tahmin": 0.0556439855431447,
+      "se": 0.0258410538472851,
+      "alt": 0.00499645067990572,
+      "ust": 0.106291520406384,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "who5_dusuk.EY1": {
+      "tahmin": 0.370471708942072,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "who5_dusuk.EY0": {
+      "tahmin": 0.309034088789032,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "bb_temas4.ATE": {
+      "tahmin": 0.00014862508823954,
+      "se": 0.0288887047845535,
+      "alt": -0.0564721958494953,
+      "ust": 0.0567694460259744,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "bb_temas4.ATT": {
+      "tahmin": -0.0116518022620702,
+      "se": 0.0240866665740934,
+      "alt": -0.0588608012549179,
+      "ust": 0.0355571967307776,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "bb_temas4.EY1": {
+      "tahmin": 0.749359344655657,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "bb_temas4.EY0": {
+      "tahmin": 0.749210719567417,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "rehab12.ATE": {
+      "tahmin": -0.012626745104867,
+      "se": 0.0169383283891439,
+      "alt": -0.0458252587059014,
+      "ust": 0.0205717684961673,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "rehab12.ATT": {
+      "tahmin": -0.0255783336276037,
+      "se": 0.01729113306661,
+      "alt": -0.059468331690049,
+      "ust": 0.00831166443484159,
+      "aralik_turu": "95% CI (influence function)"
+    },
+    "rehab12.EY1": {
+      "tahmin": 0.0800077798373991,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    },
+    "rehab12.EY0": {
+      "tahmin": 0.0926345249422662,
+      "se": null,
+      "alt": null,
+      "ust": null,
+      "aralik_turu": ""
+    }
+  },
+  "tmle_bootstrap": {
+    "bakim_aile": {
+      "ATE": {
+        "tahmin": 0.0601536044326141,
+        "alt": 0.0298171616617385,
+        "ust": 0.109081776731768,
+        "se": 0.0204836212386852,
+        "aralik_turu": "95% CI (bootstrap)",
+        "sapma": 0.00662481310024964,
+        "bc_alt": 0.0179434327833403,
+        "bc_ust": 0.0954963744233944
+      },
+      "ATT": {
+        "tahmin": 0.0985290717069889,
+        "alt": 0.047319041098993,
+        "ust": 0.152738196348926,
+        "se": 0.0266036103693614,
+        "aralik_turu": "95% CI (bootstrap)",
+        "sapma": 0.00151755191286995,
+        "bc_alt": 0.0447460110119133,
+        "bc_ust": 0.146972328475844
+      },
+      "RR": {
+        "tahmin": 1.46085634917763,
+        "alt": 1.22227707429424,
+        "ust": 1.85654327862367,
+        "se": 0.166510721172564,
+        "aralik_turu": "95% CI (bootstrap)",
+        "sapma": 0.0552301796089298,
+        "bc_alt": 1.12788146443802,
+        "bc_ust": 1.75060797117939
+      },
+      "B": 1000,
+      "if_bootstrap_se_orani_ATE": 0.939920113477544,
+      "if_bootstrap_se_orani_ATT": 0.921785379643936
+    },
+    "dis12": {
+      "ATE": {
+        "tahmin": -0.0208169725485533,
+        "alt": -0.088643555939706,
+        "ust": 0.0407336495991945,
+        "se": 0.0335649150510454,
+        "aralik_turu": "95% CI (bootstrap)",
+        "sapma": -0.00403482745652878,
+        "bc_alt": -0.08177009450845,
+        "bc_ust": 0.0437656362151063
+      },
+      "ATT": {
+        "tahmin": -0.0621675995987839,
+        "alt": -0.111484190427401,
+        "ust": -0.0153098035972259,
+        "se": 0.0246124306476339,
+        "aralik_turu": "95% CI (bootstrap)",
+        "sapma": 0.0017243385234133,
+        "bc_alt": -0.119796075754456,
+        "bc_ust": -0.0205207968949158
+      },
+      "RR": {
+        "tahmin": 0.935407550837549,
+        "alt": 0.728779953447032,
+        "ust": 1.13151521465908,
+        "se": 0.103651796007822,
+        "aralik_turu": "95% CI (bootstrap)",
+        "sapma": -0.0117499436232193,
+        "bc_alt": 0.750719951469192,
+        "bc_ust": 1.14235066657769
+      },
+      "B": 1000,
+      "if_bootstrap_se_orani_ATE": 0.930896803773307,
+      "if_bootstrap_se_orani_ATT": 0.972526606351436
+    }
+  },
+  "glm": {
+    "bakim_aile": {
+      "ATE": 0.0684695683709672,
+      "ATE_alt": 0.037863539060566,
+      "ATE_ust": 0.103367432201153,
+      "ATT": 0.100594897493447,
+      "ATT_alt": 0.0564877844838709,
+      "ATT_ust": 0.148632387727917
+    },
+    "dis12": {
+      "ATE": -0.0603524793224815,
+      "ATE_alt": -0.109685366469594,
+      "ATE_ust": -0.00822450039732575,
+      "ATT": -0.0561949375342814,
+      "ATT_alt": -0.102311744048191,
+      "ATT_ust": -0.00741409195726201
+    },
+    "meyve_gunluk": {
+      "ATE": 0.0562556935218085,
+      "ATE_alt": 0.00346559022102422,
+      "ATE_ust": 0.111394753024282,
+      "ATT": 0.0545121326398417,
+      "ATT_alt": 0.00336426672422466,
+      "ATT_ust": 0.1059259148353
+    },
+    "sebze_gunluk": {
+      "ATE": 0.0265794799121559,
+      "ATE_alt": -0.0212284769155098,
+      "ATE_ust": 0.0757428131698514,
+      "ATT": 0.0259307787373372,
+      "ATT_alt": -0.0206802647393754,
+      "ATT_ust": 0.0731051961803566
+    },
+    "ms_hicbiri_gunluk": {
+      "ATE": -0.0525186241448043,
+      "ATE_alt": -0.103359785920371,
+      "ATE_ust": 0.00151299024669249,
+      "ATT": -0.0516492296053247,
+      "ATT_alt": -0.101155809509245,
+      "ATT_ust": 0.00149190774534052
+    },
+    "kirmizi_et_4": {
+      "ATE": -0.00429665512037804,
+      "ATE_alt": -0.0470873035631454,
+      "ATE_ust": 0.0412701134390846,
+      "ATT": -0.003827184959808,
+      "ATT_alt": -0.0421621017735044,
+      "ATT_ust": 0.0367311793807571
+    },
+    "karsilanmamis_adl": {
+      "ATE": 0.0763883417542112,
+      "ATE_alt": 0.0478127247712817,
+      "ATE_ust": 0.104629109526722,
+      "ATT": 0.132589861309401,
+      "ATT_alt": 0.0845063667292637,
+      "ATT_ust": 0.177797020898365
+    },
+    "karsilanmamis_iadl": {
+      "ATE": 0.0774406843598587,
+      "ATE_alt": 0.0349870589674244,
+      "ATE_ust": 0.119071836949736,
+      "ATT": 0.100836697536773,
+      "ATT_alt": 0.0467468053955538,
+      "ATT_ust": 0.150592890723886
+    },
+    "who5_dusuk": {
+      "ATE": 0.0484269753607692,
+      "ATE_alt": 0.0026657669786239,
+      "ATE_ust": 0.0946990718436305,
+      "ATT": 0.0541550085252167,
+      "ATT_alt": 0.00307990904310936,
+      "ATT_ust": 0.10435839337418
+    },
+    "bb_temas4": {
+      "ATE": -0.0255205172074644,
+      "ATE_alt": -0.0737685234440244,
+      "ATE_ust": 0.019370069854522,
+      "ATT": -0.0241436261968315,
+      "ATT_alt": -0.0689997987833296,
+      "ATT_ust": 0.0189244159992452
+    },
+    "rehab12": {
+      "ATE": -0.0143785316208874,
+      "ATE_alt": -0.0406326348139057,
+      "ATE_ust": 0.0125394404482522,
+      "ATT": -0.016765688118686,
+      "ATT_alt": -0.0489541676056338,
+      "ATT_ust": 0.0139730597969687
+    }
+  },
+  "ulke": {
+    "N_65": 9432119.4346905,
+    "N_maruz": 1564273.9884183,
+    "N_acik": 1201992.1353698,
+    "N_maruz_alt": 1436261.75587949,
+    "N_maruz_ust": 1704271.78507379,
+    "N_acik_alt": 1089961.35926107,
+    "N_acik_ust": 1323893.61769944,
+    "N_acik_sgk": 1146047.6046207,
+    "A_fazla": 154126.463974244,
+    "A_fazla_alt": 72374.8902260833,
+    "A_fazla_ust": 239650.774309764,
+    "A_fazla_1000": 16.3405971522562
+  },
+  "figur1": {
+    "a_ciddi_yuzde": {
+      "gelir5.1": {
+        "n": 194,
+        "grup_n": 691,
+        "yuzde": 26.708338988077
+      },
+      "gelir5.2": {
+        "n": 104,
+        "grup_n": 704,
+        "yuzde": 14.3589036071733
+      },
+      "gelir5.3": {
+        "n": 113,
+        "grup_n": 685,
+        "yuzde": 16.26518976175
+      },
+      "gelir5.4": {
+        "n": 78,
+        "grup_n": 640,
+        "yuzde": 12.3053764179966
+      },
+      "gelir5.5": {
+        "n": 75,
+        "grup_n": 575,
+        "yuzde": 13.1185762062225
+      },
+      "yas_cins.1_0": {
+        "n": 100,
+        "grup_n": 1025,
+        "yuzde": 8.87599415967725
+      },
+      "yas_cins.1_1": {
+        "n": 144,
+        "grup_n": 1077,
+        "yuzde": 12.6805221642686
+      },
+      "yas_cins.2_0": {
+        "n": 116,
+        "grup_n": 500,
+        "yuzde": 23.5975017689039
+      },
+      "yas_cins.2_1": {
+        "n": 204,
+        "grup_n": 693,
+        "yuzde": 28.2601200409688
+      }
+    },
+    "c_diyet": {
+      "meyve_gunluk.1": {
+        "n": 1838,
+        "tahmin": 37.7868679484323,
+        "alt": 35.1184084877007,
+        "ust": 40.5314242883663
+      },
+      "meyve_gunluk.2": {
+        "n": 893,
+        "tahmin": 27.6124818560794,
+        "alt": 24.2717839254648,
+        "ust": 31.2234025793607
+      },
+      "sebze_gunluk.1": {
+        "n": 1838,
+        "tahmin": 37.7281018413823,
+        "alt": 35.059309904561,
+        "ust": 40.4734348296659
+      },
+      "sebze_gunluk.2": {
+        "n": 893,
+        "tahmin": 27.4119745244941,
+        "alt": 24.0955781566613,
+        "ust": 30.9984138666838
+      },
+      "ms_hicbiri_gunluk.1": {
+        "n": 1838,
+        "tahmin": 55.7961641584043,
+        "alt": 52.9858449249361,
+        "ust": 58.5698464894712
+      },
+      "ms_hicbiri_gunluk.2": {
+        "n": 893,
+        "tahmin": 66.5718962093585,
+        "alt": 62.803568374164,
+        "ust": 70.1399696767984
+      },
+      "kirmizi_et_4.1": {
+        "n": 1838,
+        "tahmin": 25.7495893784507,
+        "alt": 23.344847666671,
+        "ust": 28.310556765015
+      },
+      "kirmizi_et_4.2": {
+        "n": 893,
+        "tahmin": 16.859069186759,
+        "alt": 14.2704065933542,
+        "ust": 19.8088140122896
+      },
+      "islenmis_et_1.1": {
+        "n": 1838,
+        "tahmin": 30.0774546043695,
+        "alt": 27.5602603918022,
+        "ust": 32.7207072520972
+      },
+      "islenmis_et_1.2": {
+        "n": 893,
+        "tahmin": 25.5765468517806,
+        "alt": 22.2920201107858,
+        "ust": 29.163396694988
+      },
+      "seker_icecek_4.1": {
+        "n": 1838,
+        "tahmin": 9.15914288235758,
+        "alt": 7.6099737005965,
+        "ust": 10.9861774122496
+      },
+      "seker_icecek_4.2": {
+        "n": 893,
+        "tahmin": 6.24332825520452,
+        "alt": 4.61776576833163,
+        "ust": 8.39078738109558
+      },
+      "meyve_gunluk.3": {
+        "n": 564,
+        "tahmin": 36.0599286238845,
+        "alt": 31.7031066482141,
+        "ust": 40.6590437336993
+      },
+      "sebze_gunluk.3": {
+        "n": 564,
+        "tahmin": 34.0450448629002,
+        "alt": 29.8849121268445,
+        "ust": 38.4665767623616
+      },
+      "ms_hicbiri_gunluk.3": {
+        "n": 564,
+        "tahmin": 58.1233245466184,
+        "alt": 53.4948045246605,
+        "ust": 62.6131334851216
+      },
+      "kirmizi_et_4.3": {
+        "n": 564,
+        "tahmin": 18.5556969370966,
+        "alt": 15.2030909663782,
+        "ust": 22.4518723041425
+      },
+      "islenmis_et_1.3": {
+        "n": 564,
+        "tahmin": 15.4046230596211,
+        "alt": 12.3241415710358,
+        "ust": 19.0874576874563
+      },
+      "seker_icecek_4.3": {
+        "n": 564,
+        "tahmin": 7.07623233716178,
+        "alt": 4.88972041243542,
+        "ust": 10.1362752165722
+      }
+    }
+  },
+  "sureler": {
+    "okuma": 1.6,
+    "doğrulama kapısı": 0.8,
+    "eksik veri dökümü": 0.1,
+    "değişken kurulumu": 22,
+    "Table 1 verisi": 0.2,
+    "yaygınlıklar ve diyet dağılımı": 3.2,
+    "eşitlik ölçüleri ve bootstrap": 0.5,
+    "TMLE ana uyumlar": 18.7,
+    "TMLE özet, GLM, pozitiflik": 1.8,
+    "GLM standardizasyon bootstrap": 0,
+    "duyarlılık analizleri: uyumlar": 26.9,
+    "TMLE bootstrap": 1.4,
+    "duyarlılık analizleri": 5.7,
+    "sonuç sonrası ek analizler (Ek B 4a, 4b)": 1.2,
+    "v1.1: yeni ikincil sonuçlar (Model 2)": 2,
+    "v1.1: Model 1 TMLE ve tanılar": 16.9,
+    "v1.1: Model 1 hane bootstrap'ı (tamam)": 1.8,
+    "v1.1: yemek yemede güçlüğü olmayanlarla sınırlı duyarlılık": 2.8,
+    "v1.1: lojistik karşılaştırıcı, yeni sonuçlar": 0.2,
+    "v1.1: ek ayırt edicilik": 3.1,
+    "parasal değerleme ve PSA": 1.5,
+    "tablolar": 28.7
+  }
+}
